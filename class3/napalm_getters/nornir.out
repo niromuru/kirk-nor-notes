@@ -1,0 +1,14 @@
+2026-09-21 06:20:18,384 -  nornir.core -     INFO -        run() - Running task 'napalm_get' with args {'getters': ['config']} on 1 hosts
+2026-09-21 06:21:16,077 -  nornir.core -     INFO -        run() - Running task 'napalm_get' with args {'getters': ['config'], 'retrieve': 'running'} on 1 hosts
+2026-09-21 06:23:14,102 -  nornir.core -     INFO -        run() - Running task 'napalm_get' with args {'getters': ['config', 'facts'], 'retrieve': 'running'} on 1 hosts
+2026-09-21 06:23:14,228 - nornir.core.task -    ERROR -      start() - Host 'srx2': task 'napalm_get' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_napalm/plugins/tasks/napalm_get.py", line 41, in napalm_get
+    result[g] = method(**options)
+                ^^^^^^^^^^^^^^^^^
+TypeError: JunOSDriver.get_facts() got an unexpected keyword argument 'retrieve'
+
+2026-09-21 06:24:32,382 -  nornir.core -     INFO -        run() - Running task 'napalm_get' with args {'getters': ['config', 'facts'], 'getters_options': {'config': {'retrieve': 'running'}}} on 1 hosts

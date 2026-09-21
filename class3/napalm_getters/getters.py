@@ -8,7 +8,7 @@ from nornir_utils.plugins.functions import print_result
 def main():
     nr = InitNornir(config_file="config.yaml")
 
-    # pdbr.set_trace()
+    pdbr.set_trace()
 
     nr = nr.filter(name="srx2")
     print(nr.inventory.hosts)
