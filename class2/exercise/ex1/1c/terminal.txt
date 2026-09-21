@@ -1,0 +1,143 @@
+(py3_venv) [niroshen@norn19a ex1]$ pwd
+/home/niroshen/kirk-nor-notes/class2/exercise/ex1
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$ ls
+1a  1b
+(py3_venv) [niroshen@norn19a ex1]$ mkdir 1c
+(py3_venv) [niroshen@norn19a ex1]$ cp 1b/* 1c
+(py3_venv) [niroshen@norn19a ex1]$ ls
+1a  1b  1c
+(py3_venv) [niroshen@norn19a ex1]$ ls 1c
+config.yaml  ex1b.py  hosts.yaml  nornir.log  terminal.txt
+(py3_venv) [niroshen@norn19a ex1]$ cd 1c
+(py3_venv) [niroshen@norn19a 1c]$ ls
+config.yaml  ex1b.py  hosts.yaml  nornir.log  terminal.txt
+(py3_venv) [niroshen@norn19a 1c]$
+(py3_venv) [niroshen@norn19a 1c]$
+(py3_venv) [niroshen@norn19a 1c]$ mv ex1b.py ex1c.py
+(py3_venv) [niroshen@norn19a 1c]$ ls
+config.yaml  ex1c.py  hosts.yaml  nornir.log  terminal.txt
+(py3_venv) [niroshen@norn19a 1c]$
+(py3_venv) [niroshen@norn19a 1c]$
+(py3_venv) [niroshen@norn19a 1c]$
+(py3_venv) [niroshen@norn19a 1c]$
+(py3_venv) [niroshen@norn19a 1c]$
+(py3_venv) [niroshen@norn19a 1c]$
+(py3_venv) [niroshen@norn19a 1c]$
+(py3_venv) [niroshen@norn19a 1c]$ vi env
+(py3_venv) [niroshen@norn19a 1c]$
+(py3_venv) [niroshen@norn19a 1c]$
+(py3_venv) [niroshen@norn19a 1c]$ rm *.yaml
+(py3_venv) [niroshen@norn19a 1c]$ rm *.txt
+(py3_venv) [niroshen@norn19a 1c]$ rm *.log
+(py3_venv) [niroshen@norn19a 1c]$ rm *.py
+(py3_venv) [niroshen@norn19a 1c]$ ls
+env
+(py3_venv) [niroshen@norn19a 1c]$ cp ../ex1/* .
+cp: cannot stat '../ex1/*': No such file or directory
+(py3_venv) [niroshen@norn19a 1c]$ cp ../1a/* .
+(py3_venv) [niroshen@norn19a 1c]$ ls
+env  ex1a.py  hosts.yaml  nornir.log  terminal.txt
+(py3_venv) [niroshen@norn19a 1c]$ rm nornir.log
+(py3_venv) [niroshen@norn19a 1c]$
+(py3_venv) [niroshen@norn19a 1c]$
+(py3_venv) [niroshen@norn19a 1c]$ mv ex1a.py ex1c.py
+(py3_venv) [niroshen@norn19a 1c]$ ls
+env  ex1c.py  hosts.yaml  terminal.txt
+(py3_venv) [niroshen@norn19a 1c]$ rm terminal.txt
+(py3_venv) [niroshen@norn19a 1c]$ ls
+env  ex1c.py  hosts.yaml
+(py3_venv) [niroshen@norn19a 1c]$
+(py3_venv) [niroshen@norn19a 1c]$
+(py3_venv) [niroshen@norn19a 1c]$ cat env
+export NORNIR_RUNNER_OPTIONS='{"num_workers": 100}'
+
+(py3_venv) [niroshen@norn19a 1c]$ export NORNIR_RUNNER_OPTIONS='{"num_workers": 100}'
+(py3_venv) [niroshen@norn19a 1c]$ printevn | grep NORNIR
+-bash: printevn: command not found
+(py3_venv) [niroshen@norn19a 1c]$ printenv | grep NORNIR
+NORNIR_PASSWORD=88newclass
+NORNIR_RUNNER_OPTIONS={"num_workers": 100}
+(py3_venv) [niroshen@norn19a 1c]$
+(py3_venv) [niroshen@norn19a 1c]$
+(py3_venv) [niroshen@norn19a 1c]$
+(py3_venv) [niroshen@norn19a 1c]$ cat hosts.yaml
+---
+localhost:
+  hostname: localhost
+(py3_venv) [niroshen@norn19a 1c]$ cat ex1c.py
+from nornir import InitNornir
+
+def main():
+    nr = InitNornir()
+    worker = nr.config.runner.options
+    if worker == {}:
+        worker = 20
+        print(f"Number of workers is {worker}")
+    else:
+        print(f"Number of workers is {worker["num_workers"]}!")
+
+if __name__ == "__main__":
+    main()
+(py3_venv) [niroshen@norn19a 1c]$
+(py3_venv) [niroshen@norn19a 1c]$
+(py3_venv) [niroshen@norn19a 1c]$ python ex1c.py
+  File "/home/niroshen/kirk-nor-notes/class2/exercise/ex1/1c/ex1c.py", line 10
+    print(f"Number of workers is {worker["num_workers"]}!")
+                                          ^^^^^^^^^^^
+SyntaxError: f-string: unmatched '['
+(py3_venv) [niroshen@norn19a 1c]$ vi ex1c.py
+(py3_venv) [niroshen@norn19a 1c]$
+(py3_venv) [niroshen@norn19a 1c]$
+(py3_venv) [niroshen@norn19a 1c]$ python ex1c.py
+Number of workers is 100!
+(py3_venv) [niroshen@norn19a 1c]$
+(py3_venv) [niroshen@norn19a 1c]$
+(py3_venv) [niroshen@norn19a 1c]$
+(py3_venv) [niroshen@norn19a 1c]$ cat ex1c.py
+from nornir import InitNornir
+
+def main():
+    nr = InitNornir()
+    worker = nr.config.runner.options
+    if worker == {}:
+        worker = 20
+        print(f"Number of workers is {worker}")
+    else:
+        print(f"Number of workers is {worker['num_workers']}!")
+
+if __name__ == "__main__":
+    main()
+(py3_venv) [niroshen@norn19a 1c]$
+(py3_venv) [niroshen@norn19a 1c]$
+(py3_venv) [niroshen@norn19a 1c]$
+(py3_venv) [niroshen@norn19a 1c]$ cd ..
+(py3_venv) [niroshen@norn19a ex1]$ cd 1c
+(py3_venv) [niroshen@norn19a 1c]$ cd ..
+(py3_venv) [niroshen@norn19a ex1]$ cd 1a
+(py3_venv) [niroshen@norn19a 1a]$ ls
+ex1a.py  hosts.yaml  nornir.log  terminal.txt
+(py3_venv) [niroshen@norn19a 1a]$
+(py3_venv) [niroshen@norn19a 1a]$
+(py3_venv) [niroshen@norn19a 1a]$ cat ex1a.py
+from nornir import InitNornir
+
+def main():
+    nr = InitNornir()
+    worker = nr.config.runner.options
+    if worker == {}:
+        worker = 20
+        print(f"Number of workers is {worker}")
+    else:
+        print(f"Number of workers is {worker["num_workers"]}!")
+
+if __name__ == "__main__":
+    main()
+(py3_venv) [niroshen@norn19a 1a]$ vi ex1a.py
+(py3_venv) [niroshen@norn19a 1a]$
+(py3_venv) [niroshen@norn19a 1a]$
+(py3_venv) [niroshen@norn19a 1a]$ python ex1a.py
+Number of workers is 100!
+(py3_venv) [niroshen@norn19a 1a]$
+

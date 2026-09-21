@@ -1,0 +1,8 @@
+---
+inventory:
+  plugin: SimpleInventory
+  options:
+    host_file: "hosts.yaml"
+runner:
+  options:
+    num_workers: 5

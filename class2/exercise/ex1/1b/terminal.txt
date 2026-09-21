@@ -1,0 +1,299 @@
+(py3_venv) [niroshen@norn19a exercise]$ mkdir ex2
+(py3_venv) [niroshen@norn19a exercise]$ cp ex1/* ex2
+(py3_venv) [niroshen@norn19a exercise]$ ls ex2
+ex1a.py  hosts.yaml  nornir.log
+(py3_venv) [niroshen@norn19a exercise]$ rm ex2/nornir.log
+(py3_venv) [niroshen@norn19a exercise]$ ls ex2
+ex1a.py  hosts.yaml
+(py3_venv) [niroshen@norn19a exercise]$ cd ex2
+(py3_venv) [niroshen@norn19a ex2]$ mv ex1b.py
+mv: missing destination file operand after 'ex1b.py'
+Try 'mv --help' for more information.
+(py3_venv) [niroshen@norn19a ex2]$ mv ex1a.py ex1b.py
+(py3_venv) [niroshen@norn19a ex2]$ ls
+ex1b.py  hosts.yaml
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ vi config. yaml
+2 files to edit
+(py3_venv) [niroshen@norn19a ex2]$ cat config.
+---
+inventory:
+  plugin: SimpleInventory
+  host_file: hosts.yaml
+runner:
+  options:
+    num_workers: 5
+(py3_venv) [niroshen@norn19a ex2]$ vi ex1b.py
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ python ex1b.py
+  File "/home/niroshen/kirk-nor-notes/class2/exercise/ex2/ex1b.py", line 10
+    print(f"Number of workers is {worker["num_workers"]}!")
+                                          ^^^^^^^^^^^
+SyntaxError: f-string: unmatched '['
+(py3_venv) [niroshen@norn19a ex2]$ cat ex1b.py
+from nornir import InitNornir
+
+def main():
+    nr = InitNornir(config_file=="config.yaml")
+    worker = nr.config.runner.options
+    if worker == {}:
+        worker = 20
+        print(f"Number of workers is {worker}")
+    else:
+        print(f"Number of workers is {worker["num_workers"]}!")
+
+if __name__ == "__main__":
+    main()
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ python
+Python 3.11.16 (main, Aug 24 2026, 00:00:00) [GCC 11.5.0 20240719 (Red Hat 11.5.0-5)] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> nr = InitNornir(config_file=="config.yaml")
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+NameError: name 'InitNornir' is not defined
+>>> worker = nr.config.runner.options
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+NameError: name 'nr' is not defined
+>>> if worker == {}:
+...     worker = 20
+...     print(f"Number of workers is {worker}")
+... else:
+...     print(f"Number of workers is {worker["num_workers"]}!")
+  File "<stdin>", line 5
+    print(f"Number of workers is {worker["num_workers"]}!")
+                                          ^^^^^^^^^^^
+SyntaxError: f-string: unmatched '['
+>>>
+>>> from nornir import InitNornir
+>>>
+>>>
+>>> nr = InitNornir(config_file=="config.yaml")
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+NameError: name 'config_file' is not defined
+>>> worker = nr.config.runner.options
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+NameError: name 'nr' is not defined
+>>> if worker == {}:
+...     worker = 20
+...     print(f"Number of workers is {worker}")
+... else:
+...     print(f"Number of workers is {worker["num_workers"]}!")
+  File "<stdin>", line 5
+    print(f"Number of workers is {worker["num_workers"]}!")
+                                          ^^^^^^^^^^^
+SyntaxError: f-string: unmatched '['
+>>> nr = InitNornir(config_file=="config.yaml")
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+NameError: name 'config_file' is not defined
+>>> nr = InitNornir(config_file="config1a.yaml")
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/init_nornir.py", line 64, in InitNornir
+    config = Config.from_file(config_file, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/configuration.py", line 296, in from_file
+    with open(config_file, "r") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'config1a.yaml'
+>>>
+>>> nr = InitNornir(config_file="config1a.yaml")
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/init_nornir.py", line 64, in InitNornir
+    config = Config.from_file(config_file, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/configuration.py", line 296, in from_file
+    with open(config_file, "r") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'config1a.yaml'
+>>>
+>>>
+>>>
+>>>
+>>> nr = InitNornir(config_file="config.yaml")
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/init_nornir.py", line 64, in InitNornir
+    config = Config.from_file(config_file, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/configuration.py", line 296, in from_file
+    with open(config_file, "r") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'config.yaml'
+>>> worker = nr.config.runner.options
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+NameError: name 'nr' is not defined
+>>> if worker == {}:
+...     worker = 20
+...     print(f"Number of workers is {worker}")
+... else:
+...     print(f"Number of workers is {worker["num_workers"]}!")
+  File "<stdin>", line 5
+    print(f"Number of workers is {worker["num_workers"]}!")
+                                          ^^^^^^^^^^^
+SyntaxError: f-string: unmatched '['
+>>>
+>>>
+>>>
+>>>
+>>> from nornir import InitNornir
+>>> nr = InitNornir(config_file="config.yaml")
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/init_nornir.py", line 64, in InitNornir
+    config = Config.from_file(config_file, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/configuration.py", line 296, in from_file
+    with open(config_file, "r") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'config.yaml'
+>>> worker = nr.config.runner.options
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+NameError: name 'nr' is not defined
+>>> if worker == {}:
+...     worker = 20
+...     print(f"Number of workers is {worker}")
+... else:
+...     print(f"Number of workers is {worker["num_workers"]}!")
+  File "<stdin>", line 5
+    print(f"Number of workers is {worker["num_workers"]}!")
+                                          ^^^^^^^^^^^
+SyntaxError: f-string: unmatched '['
+>>>
+(py3_venv) [niroshen@norn19a ex2]$ ls
+config.  ex1b.py  hosts.yaml
+(py3_venv) [niroshen@norn19a ex2]$ cat config.
+---
+inventory:
+  plugin: SimpleInventory
+  host_file: hosts.yaml
+runner:
+  options:
+    num_workers: 5
+(py3_venv) [niroshen@norn19a ex2]$ mv config. config.yaml
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ python
+Python 3.11.16 (main, Aug 24 2026, 00:00:00) [GCC 11.5.0 20240719 (Red Hat 11.5.0-5)] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> from nornir import InitNornir
+>>> nr = InitNornir(config_file="config.yaml")
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/init_nornir.py", line 64, in InitNornir
+    config = Config.from_file(config_file, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/configuration.py", line 300, in from_file
+    inventory=InventoryConfig(**{**data.get("inventory", {}), **inventory}),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: InventoryConfig.__init__() got an unexpected keyword argument 'host_file'
+>>>
+(py3_venv) [niroshen@norn19a ex2]$ vi config.yaml
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ cat config.yaml
+---
+inventory:
+  plugin: SimpleInventory
+  host_file: "hosts.yaml"
+runner:
+  options:
+    num_workers: 5
+(py3_venv) [niroshen@norn19a ex2]$ python
+Python 3.11.16 (main, Aug 24 2026, 00:00:00) [GCC 11.5.0 20240719 (Red Hat 11.5.0-5)] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>>
+>>>
+>>>
+>>> from nornir import InitNornir
+>>> nr = InitNornir(config_file="config.yaml")
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/init_nornir.py", line 64, in InitNornir
+    config = Config.from_file(config_file, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/configuration.py", line 300, in from_file
+    inventory=InventoryConfig(**{**data.get("inventory", {}), **inventory}),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: InventoryConfig.__init__() got an unexpected keyword argument 'host_file'
+>>> worker = nr.config.runner.options
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+NameError: name 'nr' is not defined
+>>>
+(py3_venv) [niroshen@norn19a ex2]$ vi config.yaml
+(py3_venv) [niroshen@norn19a ex2]$ vi config.yaml
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ python
+Python 3.11.16 (main, Aug 24 2026, 00:00:00) [GCC 11.5.0 20240719 (Red Hat 11.5.0-5)] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>>
+(py3_venv) [niroshen@norn19a ex2]$ cat config.yaml
+---
+inventory:
+  plugin: SimpleInventory
+  options:
+    host_file: "hosts.yaml"
+runner:
+  options:
+    num_workers: 5
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ python
+Python 3.11.16 (main, Aug 24 2026, 00:00:00) [GCC 11.5.0 20240719 (Red Hat 11.5.0-5)] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> from nornir import InitNornir
+>>> nr = InitNornir(config_file="config.yaml")
+>>> worker = nr.config.runner.options
+>>>
+>>>
+>>> worker
+{'num_workers': 5}
+>>> print(f"Number of workers is {worker["num_workers"]}!")
+  File "<stdin>", line 1
+    print(f"Number of workers is {worker["num_workers"]}!")
+                                          ^^^^^^^^^^^
+SyntaxError: f-string: unmatched '['
+>>>
+>>>
+>>> worker['num_workers']
+5
+>>> print(f"Number of workers is {worker['num_workers']}!")
+Number of workers is 5!
+>>>
+(py3_venv) [niroshen@norn19a ex2]$ ls
+config.yaml  ex1b.py  hosts.yaml  nornir.log
+(py3_venv) [niroshen@norn19a ex2]$ vi ex1b.py
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ cat ex1b.py
+from nornir import InitNornir
+
+def main():
+    nr = InitNornir(config_file="config.yaml")
+    worker = nr.config.runner.options
+    if worker == {}:
+        worker = 20
+        print(f"Number of workers is {worker}")
+    else:
+        print(f"Number of workers is {worker['num_workers']}!")
+
+if __name__ == "__main__":
+    main()
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ python ex1b.py
+Number of workers is 5!
+(py3_venv) [niroshen@norn19a ex2]$

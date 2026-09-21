@@ -1,0 +1,312 @@
+
+(py3_venv) [niroshen@norn19a ~]$
+(py3_venv) [niroshen@norn19a ~]$
+(py3_venv) [niroshen@norn19a ~]$
+(py3_venv) [niroshen@norn19a ~]$ ls
+VENV               collateral    config_old.yaml  netmiko_tools     notes          tmp_ansible
+ansible-extras     config.yaml   inventory        nornir.log        ntc-templates
+ansible-hosts.ini  config2.yaml  kirk-nor-notes   nornir_inventory  python-libs
+(py3_venv) [niroshen@norn19a ~]$
+(py3_venv) [niroshen@norn19a ~]$
+(py3_venv) [niroshen@norn19a ~]$ cd kirk-nor-notes/
+(py3_venv) [niroshen@norn19a kirk-nor-notes]$ ls
+README.md  class1  class2  requirements.txt
+(py3_venv) [niroshen@norn19a kirk-nor-notes]$ cd class2
+(py3_venv) [niroshen@norn19a class2]$ ls
+configuration_options  netmiko_enable       nornir_napalm_plugins   results
+failed_tasks           netmiko_save_config  nornir_netmiko_plugins
+(py3_venv) [niroshen@norn19a class2]$
+(py3_venv) [niroshen@norn19a class2]$
+(py3_venv) [niroshen@norn19a class2]$ mkdir exercise
+(py3_venv) [niroshen@norn19a class2]$ cd exercise/
+(py3_venv) [niroshen@norn19a exercise]$ mkdir ex1
+(py3_venv) [niroshen@norn19a exercise]$ cd ex1
+(py3_venv) [niroshen@norn19a ex1]$ ls ../../configuration_options/
+base_example.py           base_example_cfg_in_code.py  environment_vars.txt  nornir.log
+base_example_cfg_file.py  config.yaml                  inventory.yaml
+(py3_venv) [niroshen@norn19a ex1]$ cat ../../configuration_options/inventory.yaml
+---
+localhost:
+  hostname: localhost
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$ vi hosts.yaml
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$ cat hosts.yaml
+---
+localhost:
+  hostname: localhost
+(py3_venv) [niroshen@norn19a ex1]$ cat ../../configuration_options/environment_vars.txt
+export NORNIR_INVENTORY_PLUGIN="SimpleInventory"
+export NORNIR_INVENTORY_OPTIONS='{"host_file": "inventory.yaml"}'
+(py3_venv) [niroshen@norn19a ex1]$ export NORNIR_INVENTORY_OPTIONS='{"host_file": "hosts.yaml"}
+> ^C
+(py3_venv) [niroshen@norn19a ex1]$ export NORNIR_INVENTORY_OPTIONS='{"host_file": "hosts.yaml"}
+> ^C
+(py3_venv) [niroshen@norn19a ex1]$ envprint
+-bash: envprint: command not found
+(py3_venv) [niroshen@norn19a ex1]$ printenv
+SHELL=/bin/bash
+NETBOX_TOKEN=63aa375e2590159ca3171c5269931043b85d33cf
+HISTCONTROL=ignoredups
+SYSTEMD_COLORS=false
+HISTSIZE=1000
+HOSTNAME=norn19a
+PWD=/home/niroshen/kirk-nor-notes/class2/exercise/ex1
+LOGNAME=niroshen
+XDG_SESSION_TYPE=tty
+MOTD_SHOWN=pam
+HOME=/home/niroshen
+LANG=C.UTF-8
+LS_COLORS=rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=01;37;41:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=01;36:*.au=01;36:*.flac=01;36:*.m4a=01;36:*.mid=01;36:*.midi=01;36:*.mka=01;36:*.mp3=01;36:*.mpc=01;36:*.ogg=01;36:*.ra=01;36:*.wav=01;36:*.oga=01;36:*.opus=01;36:*.spx=01;36:*.xspf=01;36:
+VIRTUAL_ENV=/home/niroshen/VENV/py3_venv
+SSH_CONNECTION=87.194.116.67 47948 172.30.0.126 22
+NORNIR_PASSWORD=88newclass
+DJANGO_SETTINGS_MODULE=djproject.settings
+XDG_SESSION_CLASS=user
+SELINUX_ROLE_REQUESTED=
+PYTHONPATH=/home/niroshen/python-libs:/home/niroshen/DJANGOX/djproject/
+TERM=xterm
+LESSOPEN=||/usr/bin/lesspipe.sh %s
+USER=niroshen
+SELINUX_USE_CURRENT_RANGE=
+SHLVL=1
+XDG_SESSION_ID=43
+VIRTUAL_ENV_PROMPT=(py3_venv)
+XDG_RUNTIME_DIR=/run/user/1005
+S_COLORS=auto
+PS1=(py3_venv) [\u@\h \W]\$
+SSH_CLIENT=87.194.116.67 47948 22
+which_declare=declare -f
+PATH=/home/niroshen/VENV/py3_venv/bin:/home/niroshen/netmiko_tools/netmiko_tools:/home/niroshen/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin
+SELINUX_LEVEL_REQUESTED=
+PYTHONWARNINGS=ignore::Warning
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1005/bus
+MAIL=/var/spool/mail/niroshen
+SSH_TTY=/dev/pts/0
+BASH_FUNC_which%%=() {  ( alias;
+ eval ${which_declare} ) | /usr/bin/which --tty-only --read-alias --read-functions --show-tilde --show-dot "$@"
+}
+_=/usr/bin/printenv
+OLDPWD=/home/niroshen/kirk-nor-notes/class2/exercise
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$ printenv | grep NORNIR
+NORNIR_PASSWORD=88newclass
+(py3_venv) [niroshen@norn19a ex1]$ pwd
+/home/niroshen/kirk-nor-notes/class2/exercise/ex1
+(py3_venv) [niroshen@norn19a ex1]$ cd ~
+(py3_venv) [niroshen@norn19a ~]$ export NORNIR_INVENTORY_OPTIONS='{"host_file": "hosts.yaml"}
+> ^C
+(py3_venv) [niroshen@norn19a ~]$ export NORNIR_INVENTORY_OPTIONS='{"host_file": "hosts.yaml"}
+>
+>
+-bash: unexpected EOF while looking for matching `''
+>
+logout
+Connection to norn19a.lasthop.io closed.
+murugin4@mnct0-luas-vm-101:~$ ssh niroshen@norn19a.lasthop.io
+niroshen@norn19a.lasthop.io's password:
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+Last login: Tue Sep  8 02:27:49 2026 from 87.194.116.67
+(py3_venv) [niroshen@norn19a ~]$
+(py3_venv) [niroshen@norn19a ~]$
+(py3_venv) [niroshen@norn19a ~]$ export NORNIR_INVENTORY_OPTIONS='{"host_file": "hosts.yaml"}'
+(py3_venv) [niroshen@norn19a ~]$ printenv | grep NORNIR
+NORNIR_INVENTORY_OPTIONS={"host_file": "hosts.yaml"}
+NORNIR_PASSWORD=88newclass
+(py3_venv) [niroshen@norn19a ~]$
+(py3_venv) [niroshen@norn19a ~]$
+(py3_venv) [niroshen@norn19a ~]$ cd /home/niroshen/kirk-nor-notes/class2/exercise/ex1
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$ ls ../../configuration_options/
+base_example.py           base_example_cfg_in_code.py  environment_vars.txt  nornir.log
+base_example_cfg_file.py  config.yaml                  inventory.yaml
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$ cat ../../configuration_options/config.yaml
+---
+inventory:
+  plugin: SimpleInventory
+  options:
+    host_file: inventory.yaml
+(py3_venv) [niroshen@norn19a ex1]$ cat ../../configuration_options/base_example.py
+"""This code will fail due to missing hosts.yaml file."""
+import pdbr
+from nornir import InitNornir
+
+
+def main():
+    nr = InitNornir()
+    print(nr)
+    pdbr.set_trace()
+
+
+if __name__ == "__main__":
+    main()
+(py3_venv) [niroshen@norn19a ex1]$ python
+Python 3.11.16 (main, Aug 24 2026, 00:00:00) [GCC 11.5.0 20240719 (Red Hat 11.5.0-5)] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> from nornir import InitNornir
+>>> nr=InitNornir()
+>>> dir(nr)
+['__class__', '__delattr__', '__dict__', '__dir__', '__doc__', '__enter__', '__eq__', '__exit__', '__format__', '__ge__', '__getattribute__', '__getstate__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', '__weakref__', '_clone_parameters', '_runner', 'close_connections', 'config', 'data', 'dict', 'filter', 'get_validators', 'inventory', 'processors', 'run', 'runner', 'validate', 'with_processors', 'with_runner']
+>>>
+>>>
+>>> nr.config
+<nornir.core.configuration.Config object at 0x7f54d4d0a700>
+>>> dir(nr.config)
+['__class__', '__delattr__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getstate__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__slots__', '__str__', '__subclasshook__', 'core', 'dict', 'from_dict', 'from_file', 'inventory', 'logging', 'runner', 'ssh', 'user_defined']
+>>> nr.config.runner
+<nornir.core.configuration.RunnerConfig object at 0x7f54d0d2f8e0>
+>>> nr.config.runner()
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: 'RunnerConfig' object is not callable
+>>> dir(nr.config.runner)
+['Parameters', '__class__', '__delattr__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getstate__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__slots__', '__str__', '__subclasshook__', 'dict', 'options', 'plugin']
+>>> nr.config.runner.options
+{}
+>>> nr.config.runner.plugin
+'threaded'
+>>> nr.config.inventory.
+  File "<stdin>", line 1
+    nr.config.inventory.
+                        ^
+SyntaxError: invalid syntax
+>>> nr.config.inventory
+<nornir.core.configuration.InventoryConfig object at 0x7f54dadf7200>
+>>> dir(nr.config.inventory)
+['Parameters', '__class__', '__delattr__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getstate__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__slots__', '__str__', '__subclasshook__', 'dict', 'options', 'plugin', 'transform_function', 'transform_function_options']
+>>> nr.config.inventory.options
+{'host_file': 'hosts.yaml'}
+>>> nr.config.inventory.plugin
+'SimpleInventory'
+>>> nr.config.inventory.Parameters()
+<nornir.core.configuration.InventoryConfig.Parameters object at 0x7f54d1142c90>
+>>> nr.inventory
+<nornir.core.inventory.Inventory object at 0x7f54d5599ec0>
+>>> dir(nr.inventory)
+['__class__', '__delattr__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getstate__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__len__', '__lt__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__slots__', '__str__', '__subclasshook__', 'children_of_group', 'defaults', 'dict', 'filter', 'groups', 'hosts', 'schema']
+>>>
+>>>
+>>> nr.inventory.schema()
+{'hosts': {'$name': {'name': 'str', 'connection_options': {'$connection_type': {'extras': {'$key': '$value'}, 'hostname': 'str', 'port': 'int', 'username': 'str', 'password': 'str', 'platform': 'str'}}, 'groups': ['$group_name'], 'data': {'$key': '$value'}, 'hostname': 'str', 'port': 'int', 'username': 'str', 'password': 'str', 'platform': 'str'}}, 'groups': {'$group': {'name': 'str', 'connection_options': {'$connection_type': {'extras': {'$key': '$value'}, 'hostname': 'str', 'port': 'int', 'username': 'str', 'password': 'str', 'platform': 'str'}}, 'groups': ['$group_name'], 'data': {'$key': '$value'}, 'hostname': 'str', 'port': 'int', 'username': 'str', 'password': 'str', 'platform': 'str'}}, 'defaults': {'data': {'$key': '$value'}, 'connection_options': {'$connection_type': {'extras': {'$key': '$value'}, 'hostname': 'str', 'port': 'int', 'username': 'str', 'password': 'str', 'platform': 'str'}}, 'hostname': 'str', 'port': 'int', 'username': 'str', 'password': 'str', 'platform': 'str'}}
+>>>
+>>>
+>>>
+>>> nr.config.runner.options
+{}
+>>> nr.config.runner.options
+{}
+>>> workers = nr.config.runner.options
+>>> type(workers)
+<class 'dict'>
+>>> workers = {"num_workers":20}
+>>> workers[num_workers]
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+NameError: name 'num_workers' is not defined
+>>> workers["num_workers"]
+20
+>>> type(workers)
+<class 'dict'>
+>>> nr.config.runner.options
+{}
+>>>
+>>>
+(py3_venv) [niroshen@norn19a ex1]$ ls
+hosts.yaml  nornir.log
+(py3_venv) [niroshen@norn19a ex1]$ cat nornir.log
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$ vi ex1a.py
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$ python ex1a.py
+(py3_venv) [niroshen@norn19a ex1]$ ls
+ex1a.py  hosts.yaml  nornir.log
+(py3_venv) [niroshen@norn19a ex1]$ cat hosts.yaml
+---
+localhost:
+  hostname: localhost
+(py3_venv) [niroshen@norn19a ex1]$ cat ex1a.py
+from nornir import InitNornir
+
+def main():
+    nr = InitNornir()
+    worker = nr.config.runner.options
+    if worker == {}:
+        worker = 20
+        print(f"Number of workers is {worker}")
+    else:
+        print(f"Number of workers is {worker[num_workers]}!")
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$ vi ex1a.py
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$ python ex1a.py
+  File "/home/niroshen/kirk-nor-notes/class2/exercise/ex1/ex1a.py", line 12
+    if __name__ = "__main__":
+       ^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$ vi ex1a.py
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$ python ex1a.py
+Number of workers is 20
+(py3_venv) [niroshen@norn19a ex1]$ cat ex1a.py
+from nornir import InitNornir
+
+def main():
+    nr = InitNornir()
+    worker = nr.config.runner.options
+    if worker == {}:
+        worker = 20
+        print(f"Number of workers is {worker}")
+    else:
+        print(f"Number of workers is {worker[num_workers]}!")
+
+if __name__ == "__main__":
+    main()
+(py3_venv) [niroshen@norn19a ex1]$ vi ex1a.py
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$ cat ex1a.py
+from nornir import InitNornir
+
+def main():
+    nr = InitNornir()
+    worker = nr.config.runner.options
+    if worker == {}:
+        worker = 20
+        print(f"Number of workers is {worker}")
+    else:
+        print(f"Number of workers is {worker["num_workers"]}!")
+
+if __name__ == "__main__":
+    main()
+(py3_venv) [niroshen@norn19a ex1]$ ls
+ex1a.py  hosts.yaml  nornir.log
+(py3_venv) [niroshen@norn19a ex1]$ cd ..
+(py3_venv) [niroshen@norn19a exercise]$ ls
+ex1
+
+
+

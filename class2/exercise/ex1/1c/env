@@ -1,0 +1,2 @@
+export NORNIR_RUNNER_OPTIONS='{"num_workers": 100}'
+
