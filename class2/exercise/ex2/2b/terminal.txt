@@ -1,0 +1,235 @@
+
+(py3_venv) [niroshen@norn19a ex2]$ ls
+1a  config.yaml
+(py3_venv) [niroshen@norn19a ex2]$ mv config.yaml 1a
+(py3_venv) [niroshen@norn19a ex2]$ cd 1a
+(py3_venv) [niroshen@norn19a 1a]$ pwd
+/home/niroshen/kirk-nor-notes/class2/exercise/ex2/1a
+(py3_venv) [niroshen@norn19a 1a]$ cat config.yaml
+---
+inventory:
+  plugin: SimpleInventory
+  options:
+    host_file: "~/nornir_inventory/hosts.yaml"
+    group_file: "~/nornir_inventory/groups.yaml"
+    defaults_file: "~/nornir_inventory/defaults.yaml"
+(py3_venv) [niroshen@norn19a 1a]$
+(py3_venv) [niroshen@norn19a 1a]$
+(py3_venv) [niroshen@norn19a 1a]$ cat ~/nornir_inventory/hosts.yaml
+---
+cisco3:
+    hostname: cisco3.lasthop.io
+    groups:
+      - ios
+
+cisco4:
+    hostname: cisco4.lasthop.io
+    groups:
+      - ios
+
+nxos1:
+    hostname: nxos1.lasthop.io
+    groups:
+      - nxos
+
+nxos2:
+    hostname: nxos2.lasthop.io
+    groups:
+      - nxos
+
+arista1:
+    hostname: arista1.lasthop.io
+    groups:
+      - eos
+
+arista2:
+    hostname: arista2.lasthop.io
+    groups:
+      - eos
+
+arista3:
+    hostname: arista3.lasthop.io
+    groups:
+      - eos
+
+arista4:
+    hostname: arista4.lasthop.io
+    groups:
+      - eos
+
+srx2:
+    hostname: srx2.lasthop.io
+    groups:
+      - junos
+(py3_venv) [niroshen@norn19a 1a]$
+(py3_venv) [niroshen@norn19a 1a]$
+(py3_venv) [niroshen@norn19a 1a]$ cat ~/nornir_inventory/groups.yaml
+---
+ios:
+  platform: ios
+  connection_options:
+    netmiko:
+      platform: cisco_ios
+      extras: {}
+    napalm:
+      extras:
+        optional_args: {}
+
+nxos:
+  platform: nxos
+  connection_options:
+    netmiko:
+      platform: cisco_nxos
+      extras: {}
+    napalm:
+      port: 8443
+      extras:
+        optional_args: {}
+
+eos:
+  platform: eos
+  connection_options:
+    netmiko:
+      platform: arista_eos
+      extras:
+        global_delay_factor: 1
+    napalm:
+      extras:
+        optional_args: {}
+
+junos:
+  platform: junos
+  connection_options:
+    netmiko:
+      platform: juniper_junos
+      extras: {}
+    napalm:
+      extras:
+        optional_args: {}
+(py3_venv) [niroshen@norn19a 1a]$
+(py3_venv) [niroshen@norn19a 1a]$
+(py3_venv) [niroshen@norn19a 1a]$
+(py3_venv) [niroshen@norn19a 1a]$ cat ~/nornir_inventory/defaults.yaml
+---
+username: pyclass
+password: 88newclass
+(py3_venv) [niroshen@norn19a 1a]$ pwd
+/home/niroshen/kirk-nor-notes/class2/exercise/ex2/1a
+(py3_venv) [niroshen@norn19a 1a]$ vi ex2a.py
+(py3_venv) [niroshen@norn19a 1a]$
+(py3_venv) [niroshen@norn19a 1a]$
+(py3_venv) [niroshen@norn19a 1a]$ cat ex2a.py
+from nornir import InitNornir
+nr = InitNornir(config_file="config.yaml")
+from nornir.core.filter import F
+filt = F(groups__contains="ios")
+nr = nr.filter(filt)
+print(nr.inventory.hosts)
+(py3_venv) [niroshen@norn19a 1a]$
+(py3_venv) [niroshen@norn19a 1a]$
+(py3_venv) [niroshen@norn19a 1a]$ python ex2a.py
+{'cisco3': Host: cisco3, 'cisco4': Host: cisco4}
+(py3_venv) [niroshen@norn19a 1a]$
+(py3_venv) [niroshen@norn19a 1a]$
+(py3_venv) [niroshen@norn19a 1a]$ cd ..
+(py3_venv) [niroshen@norn19a ex2]$ ls
+1a
+(py3_venv) [niroshen@norn19a ex2]$ mv 1a 2a
+(py3_venv) [niroshen@norn19a ex2]$ ls
+2a
+(py3_venv) [niroshen@norn19a ex2]$ ls 2a
+config.yaml  ex2a.py  nornir.log
+(py3_venv) [niroshen@norn19a ex2]$ cd ..
+(py3_venv) [niroshen@norn19a exercise]$ ls
+ex1  ex2
+(py3_venv) [niroshen@norn19a exercise]$ vi ex2/2a/terminal.txt
+(py3_venv) [niroshen@norn19a exercise]$
+(py3_venv) [niroshen@norn19a exercise]$
+(py3_venv) [niroshen@norn19a exercise]$
+(py3_venv) [niroshen@norn19a exercise]$
+(py3_venv) [niroshen@norn19a exercise]$ ls -l ex2/2a/terminal.txt
+-rw-r--r--. 1 niroshen niroshen 3308 Nov 18 06:33 ex2/2a/terminal.txt
+(py3_venv) [niroshen@norn19a exercise]$ ls
+ex1  ex2
+(py3_venv) [niroshen@norn19a exercise]$ cd ex2
+(py3_venv) [niroshen@norn19a ex2]$ ls
+2a
+(py3_venv) [niroshen@norn19a ex2]$ mkdir 2b
+(py3_venv) [niroshen@norn19a ex2]$ mkdir 2c
+(py3_venv) [niroshen@norn19a ex2]$ mkdir 2d
+(py3_venv) [niroshen@norn19a ex2]$ mkdir 2e
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ cd 2b
+(py3_venv) [niroshen@norn19a 2b]$ cp ../2a/config.yaml .
+(py3_venv) [niroshen@norn19a 2b]$ ls
+config.yaml
+(py3_venv) [niroshen@norn19a 2b]$ vi ex2b.py
+(py3_venv) [niroshen@norn19a 2b]$ python ex2b.py
+Traceback (most recent call last):
+  File "/home/niroshen/kirk-nor-notes/class2/exercise/ex2/2b/ex2b.py", line 2, in <module>
+    from nornir_netmika import netmiko_send_command
+ModuleNotFoundError: No module named 'nornir_netmika'
+(py3_venv) [niroshen@norn19a 2b]$
+(py3_venv) [niroshen@norn19a 2b]$
+(py3_venv) [niroshen@norn19a 2b]$ vi ex2b.py
+(py3_venv) [niroshen@norn19a 2b]$ python ex2b.py
+Printing the type of the results object: <class 'nornir.core.task.AggregatedResult'>
+Printing the keys of the results object: dict_keys(['cisco3', 'cisco4'])
+Printing the items of the results object: dict_items([('cisco3', MultiResult: [Result: "netmiko_send_command"]), ('cisco4', MultiResult: [Result: "netmiko_send_command"])])
+Printing the values of the results object: <built-in method values of AggregatedResult object at 0x7fcd9f3e9490>
+
+--------------------------------------------------
+cisco3
+hostname cisco3
+--------------------------------------------------
+--------------------------------------------------
+cisco4
+hostname cisco4
+--------------------------------------------------
+
+(py3_venv) [niroshen@norn19a 2b]$ vi ex2b.py
+(py3_venv) [niroshen@norn19a 2b]$
+(py3_venv) [niroshen@norn19a 2b]$
+(py3_venv) [niroshen@norn19a 2b]$ cat ex2b.py
+from nornir import InitNornir
+from nornir_netmiko import netmiko_send_command
+from nornir.core.filter import F
+
+nr = InitNornir(config_file="config.yaml")
+filt = F(groups__contains="ios")
+nr = nr.filter(filt)
+
+results = nr.run(task=netmiko_send_command, command_string="show run | in hostname")
+
+print(f"Printing the type of the results object: {type(results)}")
+
+print(f"Printing the keys of the results object: {results.keys()}")
+print(f"Printing the items of the results object: {results.items()}")
+print(f"Printing the values of the results object: {results.values()}")
+
+print()
+for k, v in results.items():
+    print("-" * 50)
+    print(k)
+    print(v[0].result)
+    print("-" * 50)
+print()
+(py3_venv) [niroshen@norn19a 2b]$
+(py3_venv) [niroshen@norn19a 2b]$
+(py3_venv) [niroshen@norn19a 2b]$ python ex2b.py
+Printing the type of the results object: <class 'nornir.core.task.AggregatedResult'>
+Printing the keys of the results object: dict_keys(['cisco3', 'cisco4'])
+Printing the items of the results object: dict_items([('cisco3', MultiResult: [Result: "netmiko_send_command"]), ('cisco4', MultiResult: [Result: "netmiko_send_command"])])
+Printing the values of the results object: dict_values([MultiResult: [Result: "netmiko_send_command"], MultiResult: [Result: "netmiko_send_command"]])
+
+--------------------------------------------------
+cisco3
+hostname cisco3
+--------------------------------------------------
+--------------------------------------------------
+cisco4
+hostname cisco4
+--------------------------------------------------
+
+(py3_venv) [niroshen@norn19a 2b]$
+

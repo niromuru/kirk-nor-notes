@@ -1,1 +1,2 @@
 2026-09-06 01:20:32,366 -  nornir.core -     INFO -        run() - Running task 'napalm_get' with args {'getters': ['bgp_neighbors']} on 2 hosts
+2026-11-17 07:09:20,988 -  nornir.core -     INFO -        run() - Running task 'napalm_get' with args {'getters': ['bgp_neighbors']} on 2 hosts

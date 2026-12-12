@@ -12,7 +12,7 @@ def main():
 
     result = nr.run(task=netmiko_send_command, command_string="show run | i pid")
     print_result(result)
-    # pdbr.set_trace()
+    pdbr.set_trace()
     result = nr.run(
         task=netmiko_send_command,
         on_failed=True,

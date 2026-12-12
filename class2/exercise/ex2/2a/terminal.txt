@@ -1,0 +1,146 @@
+
+(py3_venv) [niroshen@norn19a ex2]$ ls
+1a  config.yaml
+(py3_venv) [niroshen@norn19a ex2]$ mv config.yaml 1a
+(py3_venv) [niroshen@norn19a ex2]$ cd 1a
+(py3_venv) [niroshen@norn19a 1a]$ pwd
+/home/niroshen/kirk-nor-notes/class2/exercise/ex2/1a
+(py3_venv) [niroshen@norn19a 1a]$ cat config.yaml
+---
+inventory:
+  plugin: SimpleInventory
+  options:
+    host_file: "~/nornir_inventory/hosts.yaml"
+    group_file: "~/nornir_inventory/groups.yaml"
+    defaults_file: "~/nornir_inventory/defaults.yaml"
+(py3_venv) [niroshen@norn19a 1a]$
+(py3_venv) [niroshen@norn19a 1a]$
+(py3_venv) [niroshen@norn19a 1a]$ cat ~/nornir_inventory/hosts.yaml
+---
+cisco3:
+    hostname: cisco3.lasthop.io
+    groups:
+      - ios
+
+cisco4:
+    hostname: cisco4.lasthop.io
+    groups:
+      - ios
+
+nxos1:
+    hostname: nxos1.lasthop.io
+    groups:
+      - nxos
+
+nxos2:
+    hostname: nxos2.lasthop.io
+    groups:
+      - nxos
+
+arista1:
+    hostname: arista1.lasthop.io
+    groups:
+      - eos
+
+arista2:
+    hostname: arista2.lasthop.io
+    groups:
+      - eos
+
+arista3:
+    hostname: arista3.lasthop.io
+    groups:
+      - eos
+
+arista4:
+    hostname: arista4.lasthop.io
+    groups:
+      - eos
+
+srx2:
+    hostname: srx2.lasthop.io
+    groups:
+      - junos
+(py3_venv) [niroshen@norn19a 1a]$
+(py3_venv) [niroshen@norn19a 1a]$
+(py3_venv) [niroshen@norn19a 1a]$ cat ~/nornir_inventory/groups.yaml
+---
+ios:
+  platform: ios
+  connection_options:
+    netmiko:
+      platform: cisco_ios
+      extras: {}
+    napalm:
+      extras:
+        optional_args: {}
+
+nxos:
+  platform: nxos
+  connection_options:
+    netmiko:
+      platform: cisco_nxos
+      extras: {}
+    napalm:
+      port: 8443
+      extras:
+        optional_args: {}
+
+eos:
+  platform: eos
+  connection_options:
+    netmiko:
+      platform: arista_eos
+      extras:
+        global_delay_factor: 1
+    napalm:
+      extras:
+        optional_args: {}
+
+junos:
+  platform: junos
+  connection_options:
+    netmiko:
+      platform: juniper_junos
+      extras: {}
+    napalm:
+      extras:
+        optional_args: {}
+(py3_venv) [niroshen@norn19a 1a]$
+(py3_venv) [niroshen@norn19a 1a]$
+(py3_venv) [niroshen@norn19a 1a]$
+(py3_venv) [niroshen@norn19a 1a]$ cat ~/nornir_inventory/defaults.yaml
+---
+username: pyclass
+password: 88newclass
+(py3_venv) [niroshen@norn19a 1a]$ pwd
+/home/niroshen/kirk-nor-notes/class2/exercise/ex2/1a
+(py3_venv) [niroshen@norn19a 1a]$ vi ex2a.py
+(py3_venv) [niroshen@norn19a 1a]$
+(py3_venv) [niroshen@norn19a 1a]$
+(py3_venv) [niroshen@norn19a 1a]$ cat ex2a.py
+from nornir import InitNornir
+nr = InitNornir(config_file="config.yaml")
+from nornir.core.filter import F
+filt = F(groups__contains="ios")
+nr = nr.filter(filt)
+print(nr.inventory.hosts)
+(py3_venv) [niroshen@norn19a 1a]$
+(py3_venv) [niroshen@norn19a 1a]$
+(py3_venv) [niroshen@norn19a 1a]$ python ex2a.py
+{'cisco3': Host: cisco3, 'cisco4': Host: cisco4}
+(py3_venv) [niroshen@norn19a 1a]$
+(py3_venv) [niroshen@norn19a 1a]$
+(py3_venv) [niroshen@norn19a 1a]$ cd ..
+(py3_venv) [niroshen@norn19a ex2]$ ls
+1a
+(py3_venv) [niroshen@norn19a ex2]$ mv 1a 2a
+(py3_venv) [niroshen@norn19a ex2]$ ls
+2a
+(py3_venv) [niroshen@norn19a ex2]$ ls 2a
+config.yaml  ex2a.py  nornir.log
+(py3_venv) [niroshen@norn19a ex2]$ cd ..
+(py3_venv) [niroshen@norn19a exercise]$ ls
+ex1  ex2
+(py3_venv) [niroshen@norn19a exercise]$ vi ex2/2a/terminal.txt
+
