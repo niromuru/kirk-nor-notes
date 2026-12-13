@@ -1,0 +1,17 @@
+(py3_venv) [niroshen@norn19a kirk-nor-notes]$ eval "$(ssh-agent -s)"
+Agent pid 147846
+(py3_venv) [niroshen@norn19a kirk-nor-notes]$ ssh-add ~/.ssh/student_key
+Identity added: /home/niroshen/.ssh/student_key (/home/niroshen/.ssh/student_key)
+(py3_venv) [niroshen@norn19a kirk-nor-notes]$ ssh -T git@github.com
+Hi niromuru! You've successfully authenticated, but GitHub does not provide shell access.
+(py3_venv) [niroshen@norn19a kirk-nor-notes]$ git push origin main
+Enumerating objects: 110, done.
+Counting objects: 100% (110/110), done.
+Delta compression using up to 2 threads
+Compressing objects: 100% (78/78), done.
+Writing objects: 100% (91/91), 15.02 KiB | 1.37 MiB/s, done.
+Total 91 (delta 26), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (26/26), completed with 10 local objects.
+To github.com:niromuru/kirk-nor-notes.git
+   c7f9782..f59af43  main -> main
+
