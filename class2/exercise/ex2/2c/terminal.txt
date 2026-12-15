@@ -1,0 +1,591 @@
+niroshen@norn19a.lasthop.io's password:
+    ┌──────────────────────────────────────────────────────────────────────┐
+    │                 • MobaXterm Personal Edition v26.2 •                 │
+    │               (SSH client, X server and network tools)               │
+    │                                                                      │
+    │ ⮞ SSH session to niroshen@norn19a.lasthop.io                         │
+    │   • Direct SSH      :  ✓                                             │
+    │   • SSH compression :  ✓                                             │
+    │   • SSH-browser     :  ✓                                             │
+    │   • X11-forwarding  :  ✗  (disabled or not supported by server)      │
+    │                                                                      │
+    │ ⮞ For more info, ctrl+click on help or visit our website.            │
+    └──────────────────────────────────────────────────────────────────────┘
+
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+Last login: Sat Dec 12 01:55:01 2026 from 62.56.17.140
+(py3_venv) [niroshen@norn19a ~]$ cd kirk-nor-notes/class2/exercise/ex2/ex2c
+-bash: cd: kirk-nor-notes/class2/exercise/ex2/ex2c: No such file or directory
+(py3_venv) [niroshen@norn19a ~]$ cd kirk-nor-notes/class2/exercise/ex2/2x
+-bash: cd: kirk-nor-notes/class2/exercise/ex2/2x: No such file or directory
+(py3_venv) [niroshen@norn19a ~]$ cd kirk-nor-notes/class2/exercise/ex2/2c
+(py3_venv) [niroshen@norn19a 2c]$ ls
+config.yaml
+(py3_venv) [niroshen@norn19a 2c]$ vi ex2c.py
+(py3_venv) [niroshen@norn19a 2c]$ vi ex2c.py
+(py3_venv) [niroshen@norn19a 2c]$ vi ex2c.py
+(py3_venv) [niroshen@norn19a 2c]$ python ex2c.py
+hostname cisco3
+hostname cisco3
+(py3_venv) [niroshen@norn19a 2c]$ vi ex2c.py
+(py3_venv) [niroshen@norn19a 2c]$ rm ex2c.py
+(py3_venv) [niroshen@norn19a 2c]$ vi ex2c.py
+(py3_venv) [niroshen@norn19a 2c]$ vi ex2cc.py
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$ python ex2cc.py
+  File "/home/niroshen/kirk-nor-notes/class2/exercise/ex2/2c/ex2cc.py", line 1
+    1 from nornir import InitNornir
+IndentationError: unexpected indent
+(py3_venv) [niroshen@norn19a 2c]$ vi ex2cc.py
+(py3_venv) [niroshen@norn19a 2c]$ python ex2cc.py
+hostname cisco3
+hostname cisco3
+(py3_venv) [niroshen@norn19a 2c]$ vi ex2cc.py
+(py3_venv) [niroshen@norn19a 2c]$ python ex2cc.py
+> /home/niroshen/kirk-nor-notes/class2/exercise/ex2/2c/ex2cc.py(11)<module>()
+     10 import ipdb; ipdb.set_trace()
+---> 11 host_results = agg_result["cisco3"]
+     12
+
+ipdb> dir()
+['F', 'InitNornir', '__annotations__', '__builtins__', '__cached__', '__doc__', '__file__', '__loader__', '__name__', '__package__', '__spec__', 'agg_result', 'filt', 'ios_dev', 'ipdb', 'netmiko_send_command', 'nr']
+ipdb> ls
+*** NameError: name 'ls' is not defined
+ipdb> agg_result
+AggregatedResult (netmiko_send_command): {'cisco3': MultiResult: [Result: "netmiko_send_command"], 'cisco4': MultiResult: [Result: "netmiko_send_command"], 'nxos1': MultiResult: [Result: "netmiko_send_command"], 'nxos2': MultiResult: [Result: "netmiko_send_command"], 'arista1': MultiResult: [Result: "netmiko_send_command"], 'arista2': MultiResult: [Result: "netmiko_send_command"], 'arista3': MultiResult: [Result: "netmiko_send_command"], 'arista4': MultiResult: [Result: "netmiko_send_command"], 'srx2': MultiResult: [Result: "netmiko_send_command"]}
+ipdb>
+AggregatedResult (netmiko_send_command): {'cisco3': MultiResult: [Result: "netmiko_send_command"], 'cisco4': MultiResult: [Result: "netmiko_send_command"], 'nxos1': MultiResult: [Result: "netmiko_send_command"], 'nxos2': MultiResult: [Result: "netmiko_send_command"], 'arista1': MultiResult: [Result: "netmiko_send_command"], 'arista2': MultiResult: [Result: "netmiko_send_command"], 'arista3': MultiResult: [Result: "netmiko_send_command"], 'arista4': MultiResult: [Result: "netmiko_send_command"], 'srx2': MultiResult: [Result: "netmiko_send_command"]}
+ipdb>
+AggregatedResult (netmiko_send_command): {'cisco3': MultiResult: [Result: "netmiko_send_command"], 'cisco4': MultiResult: [Result: "netmiko_send_command"], 'nxos1': MultiResult: [Result: "netmiko_send_command"], 'nxos2': MultiResult: [Result: "netmiko_send_command"], 'arista1': MultiResult: [Result: "netmiko_send_command"], 'arista2': MultiResult: [Result: "netmiko_send_command"], 'arista3': MultiResult: [Result: "netmiko_send_command"], 'arista4': MultiResult: [Result: "netmiko_send_command"], 'srx2': MultiResult: [Result: "netmiko_send_command"]}
+ipdb>
+
+Traceback (most recent call last):
+  File "/home/niroshen/kirk-nor-notes/class2/exercise/ex2/2c/ex2cc.py", line 11, in <module>
+    host_results = agg_result["cisco3"]
+                   ^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+                      ^^^^^^^^^^^^^
+bdb.BdbQuit
+
+If you suspect this is an IPython 7.31.1 bug, please report it at:
+    https://github.com/ipython/ipython/issues
+or send an email to the mailing list at ipython-dev@python.org
+
+You can print a more detailed traceback right now with "%tb", or use "%debug"
+to interactively debug it.
+
+Extra-detailed tracebacks for bug-reporting purposes can be enabled via:
+    %config Application.verbose_crash=True
+
+(py3_venv) [niroshen@norn19a 2c]$ ls
+config.yaml  ex2cc.py  nornir.log
+(py3_venv) [niroshen@norn19a 2c]$ cat ex2cc.py
+from nornir import InitNornir
+from nornir_netmiko import netmiko_send_command
+from nornir.core.filter import F
+
+nr = InitNornir(config_file="config.yaml")
+filt = F(group__contains="ios")
+ios_dev= nr.filter(filt)
+
+agg_result = nr.run(task=netmiko_send_command, command_string="show run | i hostname")
+import ipdb; ipdb.set_trace()
+host_results = agg_result["cisco3"]
+
+print(host_results[0])
+
+for i in host_results:
+    print(i)
+(py3_venv) [niroshen@norn19a 2c]$ vi ex2cc.py
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$ python ex2cc.py
+> /home/niroshen/kirk-nor-notes/class2/exercise/ex2/2c/ex2cc.py(11)<module>()
+     10 import ipdb; ipdb.set_trace()
+---> 11 host_results = agg_result["cisco3"]
+     12
+
+ipdb> agg_result
+AggregatedResult (netmiko_send_command): {}
+ipdb> dir()
+['F', 'InitNornir', '__annotations__', '__builtins__', '__cached__', '__doc__', '__file__', '__loader__', '__name__', '__package__', '__spec__', 'agg_result', 'filt', 'ios_dev', 'ipdb', 'netmiko_send_command', 'nr']
+ipdb> agg_result
+AggregatedResult (netmiko_send_command): {}
+ipdb> dir(agg_result)
+['__class__', '__class_getitem__', '__contains__', '__delattr__', '__delitem__', '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getitem__', '__getstate__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__ior__', '__iter__', '__le__', '__len__', '__lt__', '__module__', '__ne__', '__new__', '__or__', '__orig_bases__', '__reduce__', '__reduce_ex__', '__repr__', '__reversed__', '__ror__', '__setattr__', '__setitem__', '__sizeof__', '__str__', '__subclasshook__', '__weakref__', 'clear', 'copy', 'failed', 'failed_hosts', 'fromkeys', 'get', 'items', 'keys', 'name', 'pop', 'popitem', 'raise_on_error', 'setdefault', 'update', 'values']
+ipdb> agg_result.items
+<built-in method items of AggregatedResult object at 0x7f2389bd7e90>
+ipdb> agg_result.items()
+dict_items([])
+ipdb> n
+KeyError: 'cisco3'
+> /home/niroshen/kirk-nor-notes/class2/exercise/ex2/2c/ex2cc.py(11)<module>()
+     10 import ipdb; ipdb.set_trace()
+---> 11 host_results = agg_result["cisco3"]
+     12
+
+ipdb> n
+--Return--
+None
+> /home/niroshen/kirk-nor-notes/class2/exercise/ex2/2c/ex2cc.py(11)<module>()
+     10 import ipdb; ipdb.set_trace()
+---> 11 host_results = agg_result["cisco3"]
+     12
+
+ipdb> n
+--Call--
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/IPython/core/application.py(253)excepthook()
+    252
+--> 253     def excepthook(self, etype, evalue, tb):
+    254         """this is sys.excepthook after init_crashhandler
+
+ipdb> d
+*** Newest frame
+ipdb>
+
+Error in sys.excepthook:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/IPython/core/application.py", line 253, in excepthook
+    def excepthook(self, etype, evalue, tb):
+
+  File "/usr/lib64/python3.11/bdb.py", line 92, in trace_dispatch
+    return self.dispatch_call(frame, arg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 137, in dispatch_call
+    if self.quitting: raise BdbQuit
+                      ^^^^^^^^^^^^^
+bdb.BdbQuit
+
+Original exception was:
+Traceback (most recent call last):
+  File "/home/niroshen/kirk-nor-notes/class2/exercise/ex2/2c/ex2cc.py", line 11, in <module>
+    host_results = agg_result["cisco3"]
+                   ~~~~~~~~~~^^^^^^^^^^
+KeyError: 'cisco3'
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$ vi ex2cc.py
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$ python ex2cc.py
+Traceback (most recent call last):
+  File "/home/niroshen/kirk-nor-notes/class2/exercise/ex2/2c/ex2cc.py", line 11, in <module>
+    host_results = agg_result["cisco3"]
+                   ~~~~~~~~~~^^^^^^^^^^
+KeyError: 'cisco3'
+(py3_venv) [niroshen@norn19a 2c]$ cat ex2cc.py
+from nornir import InitNornir
+from nornir_netmiko import netmiko_send_command
+from nornir.core.filter import F
+
+nr = InitNornir(config_file="config.yaml")
+filt = F(group__contains="ios")
+ios_dev= nr.filter(filt)
+
+agg_result = ios_dev.run(task=netmiko_send_command, command_string="show run | i hostname")
+#import ipdb; ipdb.set_trace()
+host_results = agg_result["cisco3"]
+import ipdb; ipdb.set_trace()
+
+print(host_results[0])
+
+for i in host_results:
+    print(i)
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$ ls
+config.yaml  ex2cc.py  nornir.log
+(py3_venv) [niroshen@norn19a 2c]$ vi ex2cc.py
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$ python ex2cc.py
+> /home/niroshen/kirk-nor-notes/class2/exercise/ex2/2c/ex2cc.py(11)<module>()
+     10 import ipdb; ipdb.set_trace()
+---> 11 host_results = agg_result["cisco3"]
+     12 #import ipdb; ipdb.set_trace()
+
+ipdb> agg_result
+AggregatedResult (netmiko_send_command): {'cisco3': MultiResult: [Result: "netmiko_send_command"], 'cisco4': MultiResult: [Result: "netmiko_send_command"]}
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class2/exercise/ex2/2c/ex2cc.py(14)<module>()
+     13
+---> 14 print(host_results[0])
+     15
+
+ipdb> dir()
+['F', 'InitNornir', '__annotations__', '__builtins__', '__cached__', '__doc__', '__file__', '__loader__', '__name__', '__package__', '__spec__', 'agg_result', 'filt', 'host_results', 'ios_dev', 'ipdb', 'netmiko_send_command', 'nr']
+ipdb> host_results
+MultiResult: [Result: "netmiko_send_command"]
+ipdb> host_results[0]
+Result: "netmiko_send_command"
+ipdb> host_results[0].result
+'hostname cisco3'
+ipdb> print(host_results[0])
+hostname cisco3
+ipdb>
+
+Traceback (most recent call last):
+  File "/home/niroshen/kirk-nor-notes/class2/exercise/ex2/2c/ex2cc.py", line 14, in <module>
+    print(host_results[0])
+    ^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+                      ^^^^^^^^^^^^^
+bdb.BdbQuit
+
+If you suspect this is an IPython 7.31.1 bug, please report it at:
+    https://github.com/ipython/ipython/issues
+or send an email to the mailing list at ipython-dev@python.org
+
+You can print a more detailed traceback right now with "%tb", or use "%debug"
+to interactively debug it.
+
+Extra-detailed tracebacks for bug-reporting purposes can be enabled via:
+    %config Application.verbose_crash=True
+
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$ vi ex2cc.py
+(py3_venv) [niroshen@norn19a 2c]$ python ex2cc.py
+> /home/niroshen/kirk-nor-notes/class2/exercise/ex2/2c/ex2cc.py(11)<module>()
+     10 import ipdb; ipdb.set_trace()
+---> 11 host_results = agg_result["cisco3"]
+     12 #import ipdb; ipdb.set_trace()
+
+ipdb>
+
+Traceback (most recent call last):
+  File "/home/niroshen/kirk-nor-notes/class2/exercise/ex2/2c/ex2cc.py", line 11, in <module>
+    host_results = agg_result["cisco3"]
+                   ^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+                      ^^^^^^^^^^^^^
+bdb.BdbQuit
+
+If you suspect this is an IPython 7.31.1 bug, please report it at:
+    https://github.com/ipython/ipython/issues
+or send an email to the mailing list at ipython-dev@python.org
+
+You can print a more detailed traceback right now with "%tb", or use "%debug"
+to interactively debug it.
+
+Extra-detailed tracebacks for bug-reporting purposes can be enabled via:
+    %config Application.verbose_crash=True
+
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$ vi ex2cc.py
+(py3_venv) [niroshen@norn19a 2c]$ python ex2cc.py
+Printing host_results[0]
+--------------------------------------------------
+hostname cisco3
+--------------------------------------------------
+Iterating over host_results
+--------------------------------------------------
+hostname cisco3
+(py3_venv) [niroshen@norn19a 2c]$ ls
+config.yaml  ex2cc.py  nornir.log
+(py3_venv) [niroshen@norn19a 2c]$ more nornir.log
+2026-12-12 02:26:59,885 -  nornir.core -     INFO -        run() - Running task 'netmiko_send_command'
+ with args {'command_string': 'show run | i hostname'} on 9 hosts
+2026-12-12 02:27:11,963 - nornir.core.task -    ERROR -      start() - Host 'srx2': task 'netmiko_send
+_command' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in
+ start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_netmiko/tasks/netmiko_send_
+command.py", line 32, in netmiko_send_command
+    result = net_connect.send_command(command_string, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/utilities.py", line 653, i
+n wrapper_decorator
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/base_connection.py", line
+1776, in send_command
+    new_data = self.command_echo_read(cmd=cmd, read_timeout=10)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/base_connection.py", line
+1485, in command_echo_read
+    new_data = self.read_until_pattern(pattern=re.escape(cmd), read_timeout=read_timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/base_connection.py", line
+750, in read_until_pattern
+    raise ReadTimeout(msg)
+netmiko.exceptions.ReadTimeout:
+
+Pattern not detected: 'show\\ run\\ \\|\\ i\\ hostname' in output.
+
+Things you might try to fix this:
+1. Adjust the regex pattern to better identify the terminating string. Note, in
+many situations the pattern is automatically based on the network device's prompt.
+2. Increase the read_timeout to a larger value.
+
+You can also look at the Netmiko session_log or debug log for more information.
+
+
+
+2026-12-12 02:30:11,415 -  nornir.core -     INFO -        run() - Running task 'netmiko_send_command'
+ with args {'command_string': 'show run | i hostname'} on 9 hosts
+2026-12-12 02:30:23,477 - nornir.core.task -    ERROR -      start() - Host 'srx2': task 'netmiko_send
+_command' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in
+ start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_netmiko/tasks/netmiko_send_
+command.py", line 32, in netmiko_send_command
+    result = net_connect.send_command(command_string, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/utilities.py", line 653, i
+n wrapper_decorator
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/base_connection.py", line
+1776, in send_command
+    new_data = self.command_echo_read(cmd=cmd, read_timeout=10)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/base_connection.py", line
+1485, in command_echo_read
+    new_data = self.read_until_pattern(pattern=re.escape(cmd), read_timeout=read_timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/base_connection.py", line
+750, in read_until_pattern
+    raise ReadTimeout(msg)
+netmiko.exceptions.ReadTimeout:
+
+Pattern not detected: 'show\\ run\\ \\|\\ i\\ hostname' in output.
+
+Things you might try to fix this:
+1. Adjust the regex pattern to better identify the terminating string. Note, in
+many situations the pattern is automatically based on the network device's prompt.
+2. Increase the read_timeout to a larger value.
+
+You can also look at the Netmiko session_log or debug log for more information.
+
+
+
+2026-12-12 02:32:27,812 -  nornir.core -     INFO -        run() - Running task 'netmiko_send_command'
+ with args {'command_string': 'show run | i hostname'} on 9 hosts
+2026-12-12 02:32:39,871 - nornir.core.task -    ERROR -      start() - Host 'srx2': task 'netmiko_send
+_command' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in
+ start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_netmiko/tasks/netmiko_send_
+command.py", line 32, in netmiko_send_command
+    result = net_connect.send_command(command_string, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/utilities.py", line 653, i
+n wrapper_decorator
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/base_connection.py", line
+1776, in send_command
+    new_data = self.command_echo_read(cmd=cmd, read_timeout=10)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/base_connection.py", line
+1485, in command_echo_read
+    new_data = self.read_until_pattern(pattern=re.escape(cmd), read_timeout=read_timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/base_connection.py", line
+750, in read_until_pattern
+    raise ReadTimeout(msg)
+netmiko.exceptions.ReadTimeout:
+
+Pattern not detected: 'show\\ run\\ \\|\\ i\\ hostname' in output.
+
+Things you might try to fix this:
+1. Adjust the regex pattern to better identify the terminating string. Note, in
+many situations the pattern is automatically based on the network device's prompt.
+2. Increase the read_timeout to a larger value.
+
+You can also look at the Netmiko session_log or debug log for more information.
+
+
+
+2026-12-12 02:35:06,850 -  nornir.core -  WARNING -        run() - Task 'netmiko_send_command' has not
+ been run – 0 hosts selected
+2026-12-12 02:39:07,179 -  nornir.core -  WARNING -        run() - Task 'netmiko_send_command' has not
+ been run – 0 hosts selected
+2026-12-12 02:41:05,050 -  nornir.core -     INFO -        run() - Running task 'netmiko_send_command'
+ with args {'command_string': 'show run | i hostname'} on 2 hosts
+2026-12-12 02:44:46,262 -  nornir.core -     INFO -        run() - Running task 'netmiko_send_command'
+ with args {'command_string': 'show run | i hostname'} on 2 hosts
+2026-12-12 02:45:10,208 -  nornir.core -     INFO -        run() - Running task 'netmiko_send_command'
+ with args {'command_string': 'show run | i hostname'} on 2 hosts
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$ ls
+config.yaml  ex2cc.py  nornir.log
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$ cat ex2cc.py
+from nornir import InitNornir
+from nornir_netmiko import netmiko_send_command
+from nornir.core.filter import F
+
+nr = InitNornir(config_file="config.yaml")
+filt = F(groups__contains="ios")
+ios_dev= nr.filter(filt)
+
+agg_result = ios_dev.run(task=netmiko_send_command, command_string="show run | i hostname")
+#import ipdb; ipdb.set_trace()
+host_results = agg_result["cisco3"]
+#import ipdb; ipdb.set_trace()
+
+print("Printing host_results[0]")
+print("-" * 50)
+print(host_results[0])
+print("-" * 50)
+
+print("Iterating over host_results")
+print("-" * 50)
+for i in host_results:
+    print(i)
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$ cat config.yaml
+---
+inventory:
+  plugin: SimpleInventory
+  options:
+    host_file: "~/nornir_inventory/hosts.yaml"
+    group_file: "~/nornir_inventory/groups.yaml"
+    defaults_file: "~/nornir_inventory/defaults.yaml"
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$ vi terminal.log
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$ vi ex2cc.py
+(py3_venv) [niroshen@norn19a 2c]$ python ex2cc.py
+Printing host_results[0]
+--------------------------------------------------
+hostname cisco3
+--------------------------------------------------
+Printing host_results.__iter__
+--------------------------------------------------
+<method-wrapper '__iter__' of MultiResult object at 0x7f95d8355fe0>
+--------------------------------------------------
+Iterating over host_results
+--------------------------------------------------
+hostname cisco3
+(py3_venv) [niroshen@norn19a 2c]$ vi ex2cc.py
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$ python ex2cc.py
+Printing host_results[0]
+--------------------------------------------------
+hostname cisco3
+--------------------------------------------------
+Printing repr(host_results[0]
+--------------------------------------------------
+Result: "netmiko_send_command"
+Printing host_results.__iter__
+--------------------------------------------------
+<method-wrapper '__iter__' of MultiResult object at 0x7f868cd43980>
+--------------------------------------------------
+Iterating over host_results
+--------------------------------------------------
+hostname cisco3
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$ vi ex2cc.py
+(py3_venv) [niroshen@norn19a 2c]$ python ex2cc.py
+Printing host_results[0]
+--------------------------------------------------
+hostname cisco3
+--------------------------------------------------
+Printing repr(host_results[0]
+--------------------------------------------------
+Result: "netmiko_send_command"
+--------------------------------------------------
+Printing host_results.__iter__
+--------------------------------------------------
+<method-wrapper '__iter__' of MultiResult object at 0x7fe50f557840>
+--------------------------------------------------
+Iterating over host_results
+--------------------------------------------------
+hostname cisco3
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$ cat ex2cc.py
+from nornir import InitNornir
+from nornir_netmiko import netmiko_send_command
+from nornir.core.filter import F
+
+nr = InitNornir(config_file="config.yaml")
+filt = F(groups__contains="ios")
+ios_dev= nr.filter(filt)
+
+agg_result = ios_dev.run(task=netmiko_send_command, command_string="show run | i hostname")
+#import ipdb; ipdb.set_trace()
+host_results = agg_result["cisco3"]
+#import ipdb; ipdb.set_trace()
+
+print("Printing host_results[0]")
+print("-" * 50)
+print(host_results[0])
+print("-" * 50)
+print("Printing repr(host_results[0]")
+print("-" * 50)
+print(repr(host_results[0]))
+print("-" * 50)
+print("Printing host_results.__iter__")
+print("-" * 50)
+print(host_results.__iter__)
+print("-" * 50)
+
+print("Iterating over host_results")
+print("-" * 50)
+for i in host_results:
+    print(i)
+(py3_venv) [niroshen@norn19a 2c]$ ls
+config.yaml  ex2cc.py  nornir.log  terminal.log
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$
+(py3_venv) [niroshen@norn19a 2c]$ rm terminal.log
+(py3_venv) [niroshen@norn19a 2c]$
+

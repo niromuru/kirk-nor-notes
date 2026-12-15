@@ -1,0 +1,141 @@
+niroshen@norn19a.lasthop.io's password:
+    ┌──────────────────────────────────────────────────────────────────────┐
+    │                 • MobaXterm Personal Edition v26.2 •                 │
+    │               (SSH client, X server and network tools)               │
+    │                                                                      │
+    │ ⮞ SSH session to niroshen@norn19a.lasthop.io                         │
+    │   • Direct SSH      :  ✓                                             │
+    │   • SSH compression :  ✓                                             │
+    │   • SSH-browser     :  ✓                                             │
+    │   • X11-forwarding  :  ✗  (disabled or not supported by server)      │
+    │                                                                      │
+    │ ⮞ For more info, ctrl+click on help or visit our website.            │
+    └──────────────────────────────────────────────────────────────────────┘
+
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+Last login: Sat Dec 12 02:33:42 2026 from 62.56.17.140
+(py3_venv) [niroshen@norn19a ~]$
+(py3_venv) [niroshen@norn19a ~]$
+(py3_venv) [niroshen@norn19a ~]$
+(py3_venv) [niroshen@norn19a ~]$ cd kirk-nor-notes/class2/exercise/
+(py3_venv) [niroshen@norn19a exercise]$ ls
+ex1  ex2
+(py3_venv) [niroshen@norn19a exercise]$ cd ex2
+(py3_venv) [niroshen@norn19a ex2]$ cp 2c/ex2cc.py 2d/
+(py3_venv) [niroshen@norn19a ex2]$ cp 2c/config.yaml 2d/
+(py3_venv) [niroshen@norn19a ex2]$ cd 2d
+(py3_venv) [niroshen@norn19a 2d]$ ls
+config.yaml  ex2cc.py
+(py3_venv) [niroshen@norn19a 2d]$
+(py3_venv) [niroshen@norn19a 2d]$
+(py3_venv) [niroshen@norn19a 2d]$ mv ex2cc.py ex2d.py
+(py3_venv) [niroshen@norn19a 2d]$ ls
+config.yaml  ex2d.py
+(py3_venv) [niroshen@norn19a 2d]$ vi ex2d.py
+(py3_venv) [niroshen@norn19a 2d]$ python ex2d.py
+Printing type of task_result
+--------------------------------------------------
+--------------------------------------------------
+printing task_result.host
+--------------------------------------------------
+cisco3
+--------------------------------------------------
+printing task_result.name
+--------------------------------------------------
+netmiko_send_command
+--------------------------------------------------
+printing task_result.result
+--------------------------------------------------
+hostname cisco3
+--------------------------------------------------
+printing task_result.failed
+--------------------------------------------------
+False
+--------------------------------------------------
+(py3_venv) [niroshen@norn19a 2d]$ vi ex2d.py
+(py3_venv) [niroshen@norn19a 2d]$
+(py3_venv) [niroshen@norn19a 2d]$
+(py3_venv) [niroshen@norn19a 2d]$ python ex2d.py
+Printing type of task_result
+--------------------------------------------------
+<class 'nornir.core.task.Result'>
+--------------------------------------------------
+printing task_result.host
+--------------------------------------------------
+cisco3
+--------------------------------------------------
+printing task_result.name
+--------------------------------------------------
+netmiko_send_command
+--------------------------------------------------
+printing task_result.result
+--------------------------------------------------
+hostname cisco3
+--------------------------------------------------
+printing task_result.failed
+--------------------------------------------------
+False
+--------------------------------------------------
+(py3_venv) [niroshen@norn19a 2d]$
+(py3_venv) [niroshen@norn19a 2d]$
+(py3_venv) [niroshen@norn19a 2d]$
+(py3_venv) [niroshen@norn19a 2d]$
+(py3_venv) [niroshen@norn19a 2d]$ ls
+config.yaml  ex2d.py  nornir.log
+(py3_venv) [niroshen@norn19a 2d]$ cat ex2d.py
+from nornir import InitNornir
+from nornir_netmiko import netmiko_send_command
+from nornir.core.filter import F
+
+nr = InitNornir(config_file="config.yaml")
+filt = F(groups__contains="ios")
+ios_dev= nr.filter(filt)
+
+agg_result = ios_dev.run(task=netmiko_send_command, command_string="show run | i hostname")
+#import ipdb; ipdb.set_trace()
+host_results = agg_result["cisco3"]
+#import ipdb; ipdb.set_trace()
+
+task_result = host_results[0]
+
+print("Printing type of task_result")
+print("-" * 50)
+print(type(task_result))
+print("-" * 50)
+print("printing task_result.host")
+print("-" * 50)
+print(task_result.host)
+print("-" * 50)
+print("printing task_result.name")
+print("-" * 50)
+print(task_result.name)
+print("-" * 50)
+print("printing task_result.result")
+print("-" * 50)
+print(task_result.result)
+print("-" * 50)
+print("printing task_result.failed")
+print("-" * 50)
+print(task_result.failed)
+print("-" * 50)
+
+
+(py3_venv) [niroshen@norn19a 2d]$
+(py3_venv) [niroshen@norn19a 2d]$
+(py3_venv) [niroshen@norn19a 2d]$ cat nornir.log
+2026-12-12 23:09:59,893 -  nornir.core -     INFO -        run() - Running task 'netmiko_send_command' with args {'command_string': 'show run | i hostname'} on 2 hosts
+2026-12-12 23:12:22,893 -  nornir.core -     INFO -        run() - Running task 'netmiko_send_command' with args {'command_string': 'show run | i hostname'} on 2 hosts
+(py3_venv) [niroshen@norn19a 2d]$
+(py3_venv) [niroshen@norn19a 2d]$
+(py3_venv) [niroshen@norn19a 2d]$
+(py3_venv) [niroshen@norn19a 2d]$
+

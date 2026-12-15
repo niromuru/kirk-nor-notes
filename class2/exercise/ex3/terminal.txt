@@ -1,0 +1,942 @@
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Session stopped
+    - Press <Return> to exit tab
+    - Press R to restart session
+    - Press S to save terminal output to file
+niroshen@norn19a.lasthop.io's password:
+    ┌──────────────────────────────────────────────────────────────────────┐
+    │                 • MobaXterm Personal Edition v26.2 •                 │
+    │               (SSH client, X server and network tools)               │
+    │                                                                      │
+    │ ⮞ SSH session to niroshen@norn19a.lasthop.io                         │
+    │   • Direct SSH      :  ✓                                             │
+    │   • SSH compression :  ✓                                             │
+    │   • SSH-browser     :  ✓                                             │
+    │   • X11-forwarding  :  ✗  (disabled or not supported by server)      │
+    │                                                                      │
+    │ ⮞ For more info, ctrl+click on help or visit our website.            │
+    └──────────────────────────────────────────────────────────────────────┘
+
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+Last login: Sat Dec 12 22:58:54 2026 from 62.56.17.140
+(py3_venv) [niroshen@norn19a ~]$ cd kirk-nor-notes/class2/exercise/
+(py3_venv) [niroshen@norn19a exercise]$ ls
+ex1  ex2  ex3
+(py3_venv) [niroshen@norn19a exercise]$ cd ex3
+(py3_venv) [niroshen@norn19a ex3]$ ls
+config.yaml  ex3.py
+(py3_venv) [niroshen@norn19a ex3]$ rm ex3.py
+(py3_venv) [niroshen@norn19a ex3]$ vi ex3.py
+(py3_venv) [niroshen@norn19a ex3]$ ipython -m ex3.py
+---------------------------------------------------------------------------
+AttributeError                            Traceback (most recent call last)
+/usr/lib64/python3.11/importlib/util.py in find_spec(name, package)
+
+AttributeError: module 'ex3' has no attribute '__path__'
+
+The above exception was the direct cause of the following exception:
+
+ModuleNotFoundError                       Traceback (most recent call last)
+/usr/lib64/python3.11/runpy.py in _get_module_details(mod_name, error)
+
+/usr/lib64/python3.11/importlib/util.py in find_spec(name, package)
+
+ModuleNotFoundError: __path__ attribute not found on 'ex3' while trying to find 'ex3.py'
+
+The above exception was the direct cause of the following exception:
+
+ImportError                               Traceback (most recent call last)
+/usr/lib64/python3.11/runpy.py in run_module(mod_name, init_globals, run_name, alter_sys)
+
+/usr/lib64/python3.11/runpy.py in _get_module_details(mod_name, error)
+
+ImportError: Error while finding module specification for 'ex3.py' (ModuleNotFoundError: __path__ attribute not found on 'ex3' while trying to find 'ex3.py'). Try using 'ex3' instead of 'ex3.py' as the module name.
+(py3_venv) [niroshen@norn19a ex3]$ ls
+__pycache__  config.yaml  ex3.py  nornir.log
+(py3_venv) [niroshen@norn19a ex3]$ ipython -i ex3.py
+Python 3.11.18 (main, Nov 30 2026, 00:00:00) [GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]
+Type 'copyright', 'credits' or 'license' for more information
+IPython 7.31.1 -- An enhanced Interactive Python. Type '?' for help.
+
+In [1]: aggregate_result
+---------------------------------------------------------------------------
+NameError                                 Traceback (most recent call last)
+<ipython-input-1-d2de6a13404b> in <module>
+----> 1 aggregate_result
+
+NameError: name 'aggregate_result' is not defined
+
+In [2]: agg_result
+Out[2]: AggregatedResult (netmiko_send_command): {}
+
+In [3]: nr = nr.filter(ios_filt)
+
+In [4]: agg_result = nr.run(task=netmiko_send_command, command_string="show ip arp")
+
+In [5]: agg_result
+Out[5]: AggregatedResult (netmiko_send_command): {}
+
+In [6]: print(agg_result)
+AggregatedResult (netmiko_send_command): {}
+
+In [7]: dir(agg_result)
+Out[7]:
+['__class__',
+ '__class_getitem__',
+ '__contains__',
+ '__delattr__',
+ '__delitem__',
+ '__dict__',
+ '__dir__',
+ '__doc__',
+ '__eq__',
+ '__format__',
+ '__ge__',
+ '__getattribute__',
+ '__getitem__',
+ '__getstate__',
+ '__gt__',
+ '__hash__',
+ '__init__',
+ '__init_subclass__',
+ '__ior__',
+ '__iter__',
+ '__le__',
+ '__len__',
+ '__lt__',
+ '__module__',
+ '__ne__',
+ '__new__',
+ '__or__',
+ '__orig_bases__',
+ '__reduce__',
+ '__reduce_ex__',
+ '__repr__',
+ '__reversed__',
+ '__ror__',
+ '__setattr__',
+ '__setitem__',
+ '__sizeof__',
+ '__str__',
+ '__subclasshook__',
+ '__weakref__',
+ 'clear',
+ 'copy',
+ 'failed',
+ 'failed_hosts',
+ 'fromkeys',
+ 'get',
+ 'items',
+ 'keys',
+ 'name',
+ 'pop',
+ 'popitem',
+ 'raise_on_error',
+ 'setdefault',
+ 'update',
+ 'values']
+
+In [8]: agg_result.failed_hosts
+Out[8]: {}
+
+In [9]:
+Do you really want to exit ([y]/n)? y
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$ vi ex3.py
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$ cat ex3.py
+from nornir import InitNornir
+from nornir_netmiko import netmiko_send_command
+from nornir.core.filter import F
+
+
+nr = InitNornir(config_file="config.yaml")
+ios_filt = F(groups__contains="ios")
+eos_filt = F(groups__contains="eos")
+
+nr = nr.filter(ios_filt|eos_filt)
+
+agg_result = nr.run(task=netmiko_send_command, command_string="show ip arp")
+
+
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$ ipython -i ex3.py
+Python 3.11.18 (main, Nov 30 2026, 00:00:00) [GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]
+Type 'copyright', 'credits' or 'license' for more information
+IPython 7.31.1 -- An enhanced Interactive Python. Type '?' for help.
+
+In [1]: dir()
+Out[1]:
+['F',
+ 'In',
+ 'InitNornir',
+ 'Out',
+ '_',
+ '__',
+ '___',
+ '__builtin__',
+ '__builtins__',
+ '__doc__',
+ '__loader__',
+ '__name__',
+ '__package__',
+ '__spec__',
+ '_dh',
+ '_i',
+ '_i1',
+ '_ih',
+ '_ii',
+ '_iii',
+ '_oh',
+ 'agg_result',
+ 'eos_filt',
+ 'exit',
+ 'get_ipython',
+ 'ios_filt',
+ 'netmiko_send_command',
+ 'nr',
+ 'quit']
+
+In [2]: agg_result
+Out[2]: AggregatedResult (netmiko_send_command): {'cisco3': MultiResult: [Result: "netmiko_send_command"], 'cisco4': MultiResult: [Result: "netmiko_send_command"], 'arista1': MultiResult: [Result: "netmiko_send_command"], 'arista2': MultiResult: [Result: "netmiko_send_command"], 'arista3': MultiResult: [Result: "netmiko_send_command"], 'arista4': MultiResult: [Result: "netmiko_send_command"]}
+
+In [3]: agg_result['cisco3']
+Out[3]: MultiResult: [Result: "netmiko_send_command"]
+
+In [4]: agg_result['cisco3'][0]
+Out[4]: Result: "netmiko_send_command"
+
+In [5]: agg_result['cisco3'][0].results
+---------------------------------------------------------------------------
+AttributeError                            Traceback (most recent call last)
+<ipython-input-5-047ac1c3e5ee> in <module>
+----> 1 agg_result['cisco3'][0].results
+
+AttributeError: 'Result' object has no attribute 'results'
+
+In [6]: agg_result['cisco3'][0].result
+Out[6]: 'Protocol  Address          Age (min)  Hardware Addr   Type   Interface\nInternet  10.220.88.1            18   0024.c4e9.48ae  ARPA   GigabitEthernet0/0/0\nInternet  10.220.88.20          192   c89c.1dea.0eb6  ARPA   GigabitEthernet0/0/0\nInternet  10.220.88.22            -   a093.5141.b780  ARPA   GigabitEthernet0/0/0\nInternet  10.220.88.23          110   502f.a8b1.6900  ARPA   GigabitEthernet0/0/0\nInternet  10.220.88.28          150   00aa.fc05.b513  ARPA   GigabitEthernet0/0/0\nInternet  10.220.88.31           88   00ac.fc59.97f2  ARPA   GigabitEthernet0/0/0\nInternet  10.220.88.37           43   0001.00ff.0001  ARPA   GigabitEthernet0/0/0\nInternet  10.220.88.38           16   0002.00ff.0001  ARPA   GigabitEthernet0/0/0'
+
+In [7]: print(agg_result['cisco3'][0].result)
+Protocol  Address          Age (min)  Hardware Addr   Type   Interface
+Internet  10.220.88.1            18   0024.c4e9.48ae  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.20          192   c89c.1dea.0eb6  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.22            -   a093.5141.b780  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.23          110   502f.a8b1.6900  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.28          150   00aa.fc05.b513  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.31           88   00ac.fc59.97f2  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.37           43   0001.00ff.0001  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.38           16   0002.00ff.0001  ARPA   GigabitEthernet0/0/0
+
+In [8]: type(agg_result['cisco3'][0].result)
+Out[8]: str
+
+In [9]: cis3_result = agg_result['cisco3'][0].result
+
+In [10]: cis3_result
+Out[10]: 'Protocol  Address          Age (min)  Hardware Addr   Type   Interface\nInternet  10.220.88.1            18   0024.c4e9.48ae  ARPA   GigabitEthernet0/0/0\nInternet  10.220.88.20          192   c89c.1dea.0eb6  ARPA   GigabitEthernet0/0/0\nInternet  10.220.88.22            -   a093.5141.b780  ARPA   GigabitEthernet0/0/0\nInternet  10.220.88.23          110   502f.a8b1.6900  ARPA   GigabitEthernet0/0/0\nInternet  10.220.88.28          150   00aa.fc05.b513  ARPA   GigabitEthernet0/0/0\nInternet  10.220.88.31           88   00ac.fc59.97f2  ARPA   GigabitEthernet0/0/0\nInternet  10.220.88.37           43   0001.00ff.0001  ARPA   GigabitEthernet0/0/0\nInternet  10.220.88.38           16   0002.00ff.0001  ARPA   GigabitEthernet0/0/0'
+
+In [11]:
+
+In [11]:
+
+In [11]: for line cis3_result.splitlines():
+    ...:     print line
+  File "<ipython-input-11-f079fa8ded29>", line 1
+    for line cis3_result.splitlines():
+             ^
+SyntaxError: invalid syntax
+
+
+In [12]: for line in cis3_result.splitlines():
+    ...:     print line
+  File "<ipython-input-12-952be9bc3fff>", line 2
+    print line
+    ^
+SyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?
+
+
+In [13]: for line in cis3_result.splitlines():
+    ...:     print(line)
+Protocol  Address          Age (min)  Hardware Addr   Type   Interface
+Internet  10.220.88.1            18   0024.c4e9.48ae  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.20          192   c89c.1dea.0eb6  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.22            -   a093.5141.b780  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.23          110   502f.a8b1.6900  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.28          150   00aa.fc05.b513  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.31           88   00ac.fc59.97f2  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.37           43   0001.00ff.0001  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.38           16   0002.00ff.0001  ARPA   GigabitEthernet0/0/0
+
+In [14]: for line in cis3_result.splitlines():
+    ...:     print(line)
+Protocol  Address          Age (min)  Hardware Addr   Type   Interface
+Internet  10.220.88.1            18   0024.c4e9.48ae  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.20          192   c89c.1dea.0eb6  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.22            -   a093.5141.b780  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.23          110   502f.a8b1.6900  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.28          150   00aa.fc05.b513  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.31           88   00ac.fc59.97f2  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.37           43   0001.00ff.0001  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.38           16   0002.00ff.0001  ARPA   GigabitEthernet0/0/0
+
+In [15]: for line in cis3_result.splitlines():
+    ...:     print(line)
+Protocol  Address          Age (min)  Hardware Addr   Type   Interface
+Internet  10.220.88.1            18   0024.c4e9.48ae  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.20          192   c89c.1dea.0eb6  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.22            -   a093.5141.b780  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.23          110   502f.a8b1.6900  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.28          150   00aa.fc05.b513  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.31           88   00ac.fc59.97f2  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.37           43   0001.00ff.0001  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.38           16   0002.00ff.0001  ARPA   GigabitEthernet0/0/0
+
+In [16]: for line in cis3_result.splitlines():
+    ...:     print(line)print(line)
+  File "<ipython-input-16-ed8aa28df193>", line 2
+    print(line)print(line)
+               ^
+SyntaxError: invalid syntax
+
+
+In [17]: for line in cis3_result.splitlines():
+    ...:     print(line)print(line)
+  File "<ipython-input-17-ed8aa28df193>", line 2
+    print(line)print(line)
+               ^
+SyntaxError: invalid syntax
+
+
+In [18]: for line in cis3_result.splitlines():
+    ...:     print(line)
+    ...: ^Iprint()
+    ...: ^Igateway = line.split(' ')[1]
+    ...: ^Iprint(gateway)
+  File "<ipython-input-18-ea6f01b0634d>", line 3
+    print()
+    ^
+TabError: inconsistent use of tabs and spaces in indentation
+
+
+In [19]: for line in cis3_result.splitlines():
+    ...:     print(line)
+    ...:     print()
+    ...:     gateway = line.split(' ')[1]
+    ...:     print(gateway)
+    ...:
+    ...:
+Protocol  Address          Age (min)  Hardware Addr   Type   Interface
+
+
+Internet  10.220.88.1            18   0024.c4e9.48ae  ARPA   GigabitEthernet0/0/0
+
+
+Internet  10.220.88.20          192   c89c.1dea.0eb6  ARPA   GigabitEthernet0/0/0
+
+
+Internet  10.220.88.22            -   a093.5141.b780  ARPA   GigabitEthernet0/0/0
+
+
+Internet  10.220.88.23          110   502f.a8b1.6900  ARPA   GigabitEthernet0/0/0
+
+
+Internet  10.220.88.28          150   00aa.fc05.b513  ARPA   GigabitEthernet0/0/0
+
+
+Internet  10.220.88.31           88   00ac.fc59.97f2  ARPA   GigabitEthernet0/0/0
+
+
+Internet  10.220.88.37           43   0001.00ff.0001  ARPA   GigabitEthernet0/0/0
+
+
+Internet  10.220.88.38           16   0002.00ff.0001  ARPA   GigabitEthernet0/0/0
+
+
+
+In [20]: line
+Out[20]: 'Internet  10.220.88.38           16   0002.00ff.0001  ARPA   GigabitEthernet0/0/0'
+
+In [21]: line.splint(' ')
+---------------------------------------------------------------------------
+AttributeError                            Traceback (most recent call last)
+<ipython-input-21-0843acbc65e6> in <module>
+----> 1 line.splint(' ')
+
+AttributeError: 'str' object has no attribute 'splint'
+
+In [22]: line.split(' ')
+Out[22]:
+['Internet',
+ '',
+ '10.220.88.38',
+ '',
+ '',
+ '',
+ '',
+ '',
+ '',
+ '',
+ '',
+ '',
+ '',
+ '16',
+ '',
+ '',
+ '0002.00ff.0001',
+ '',
+ 'ARPA',
+ '',
+ '',
+ 'GigabitEthernet0/0/0']
+
+In [23]: line.split(' ')[0]
+Out[23]: 'Internet'
+
+In [24]: line.split(' ')[2]
+Out[24]: '10.220.88.38'
+
+In [25]: for line in cis3_result.splitlines():
+    ...:     print(line)
+    ...:     print()
+    ...:     gateway = line.split(' ')[2]
+    ...:     print(gateway)
+    ...:
+    ...:
+    ...:
+Protocol  Address          Age (min)  Hardware Addr   Type   Interface
+
+Address
+Internet  10.220.88.1            18   0024.c4e9.48ae  ARPA   GigabitEthernet0/0/0
+
+10.220.88.1
+Internet  10.220.88.20          192   c89c.1dea.0eb6  ARPA   GigabitEthernet0/0/0
+
+10.220.88.20
+Internet  10.220.88.22            -   a093.5141.b780  ARPA   GigabitEthernet0/0/0
+
+10.220.88.22
+Internet  10.220.88.23          110   502f.a8b1.6900  ARPA   GigabitEthernet0/0/0
+
+10.220.88.23
+Internet  10.220.88.28          150   00aa.fc05.b513  ARPA   GigabitEthernet0/0/0
+
+10.220.88.28
+Internet  10.220.88.31           88   00ac.fc59.97f2  ARPA   GigabitEthernet0/0/0
+
+10.220.88.31
+Internet  10.220.88.37           43   0001.00ff.0001  ARPA   GigabitEthernet0/0/0
+
+10.220.88.37
+Internet  10.220.88.38           16   0002.00ff.0001  ARPA   GigabitEthernet0/0/0
+
+10.220.88.38
+
+In [26]:
+Do you really want to exit ([y]/n)? y
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$ vi ex3.py
+(py3_venv) [niroshen@norn19a ex3]$ ipython -i ex3.py
+Python 3.11.18 (main, Nov 30 2026, 00:00:00) [GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]
+Type 'copyright', 'credits' or 'license' for more information
+IPython 7.31.1 -- An enhanced Interactive Python. Type '?' for help.
+
+In [1]: for k,v in agg_result:
+   ...:     print(k)
+---------------------------------------------------------------------------
+ValueError                                Traceback (most recent call last)
+<ipython-input-1-6650fa2eb35d> in <module>
+----> 1 for k,v in agg_result:
+      2     print(k)
+
+ValueError: too many values to unpack (expected 2)
+
+In [2]: for k,v in agg_result.item():
+   ...:     print(k)
+---------------------------------------------------------------------------
+AttributeError                            Traceback (most recent call last)
+<ipython-input-2-99dd47f968c0> in <module>
+----> 1 for k,v in agg_result.item():
+      2     print(k)
+
+AttributeError: 'AggregatedResult' object has no attribute 'item'
+
+In [3]: for k,v in agg_result.items():
+   ...:     print(k)
+cisco3
+cisco4
+arista1
+arista2
+arista3
+arista4
+
+In [4]: k
+Out[4]: 'arista4'
+
+In [5]: type(k)
+Out[5]: str
+
+In [6]: for k,v in agg_result.items():
+   ...:     print(v[0].result)
+Protocol  Address          Age (min)  Hardware Addr   Type   Interface
+Internet  10.220.88.1            43   0024.c4e9.48ae  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.20          217   c89c.1dea.0eb6  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.22            -   a093.5141.b780  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.23          135   502f.a8b1.6900  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.28          175   00aa.fc05.b513  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.31          113   00ac.fc59.97f2  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.37           68   0001.00ff.0001  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.38           41   0002.00ff.0001  ARPA   GigabitEthernet0/0/0
+Protocol  Address          Age (min)  Hardware Addr   Type   Interface
+Internet  10.220.88.1            43   0024.c4e9.48ae  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.20          112   c89c.1dea.0eb6  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.22          135   a093.5141.b780  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.23            -   502f.a8b1.6900  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.28          103   00aa.fc05.b513  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.29          117   00af.fc9a.e49e  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.30           49   00ab.fcc0.f97c  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.31          190   00ac.fc59.97f2  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.37          159   0001.00ff.0001  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.38          217   0002.00ff.0001  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.42            4   ec38.739e.2f08  ARPA   GigabitEthernet0/0/0
+Address         Age (sec)  Hardware Addr   Interface
+10.220.88.1       0:00:00  0024.c4e9.48ae  Vlan1, Ethernet1
+10.220.88.20      3:47:53  c89c.1dea.0eb6  Vlan1, not learned
+10.220.88.21      1:57:28  1c6a.7aaf.576c  Vlan1, not learned
+10.220.88.22      2:55:04  a093.5141.b780  Vlan1, not learned
+10.220.88.23      1:43:03  502f.a8b1.6900  Vlan1, not learned
+10.220.88.29      1:57:28  00af.fc9a.e49e  Vlan1, not learned
+10.220.88.30      0:50:15  00ab.fcc0.f97c  Vlan1, not learned
+10.220.88.31      1:57:28  00ac.fc59.97f2  Vlan1, not learned
+Address         Age (sec)  Hardware Addr   Interface
+10.220.88.1       0:00:00  0024.c4e9.48ae  Vlan1, Ethernet1
+10.220.88.20      0:50:16  c89c.1dea.0eb6  Vlan1, not learned
+10.220.88.23      1:57:29  502f.a8b1.6900  Vlan1, not learned
+10.220.88.28      0:59:52  00aa.fc05.b513  Vlan1, not learned
+10.220.88.30      0:55:04  00ab.fcc0.f97c  Vlan1, not learned
+10.220.88.31      1:52:41  00ac.fc59.97f2  Vlan1, not learned
+10.220.88.37      3:43:07  0001.00ff.0001  Vlan1, not learned
+10.220.88.38      0:59:52  0002.00ff.0001  Vlan1, not learned
+Address         Age (sec)  Hardware Addr   Interface
+10.220.88.1       0:00:00  0024.c4e9.48ae  Vlan1, Ethernet1
+10.220.88.20      3:32:54  c89c.1dea.0eb6  Vlan1, not learned
+10.220.88.23      0:49:40  502f.a8b1.6900  Vlan1, not learned
+10.220.88.28      2:06:29  00aa.fc05.b513  Vlan1, not learned
+10.220.88.29      1:04:04  00af.fc9a.e49e  Vlan1, not learned
+10.220.88.31      0:54:28  00ac.fc59.97f2  Vlan1, not learned
+10.220.88.37      3:28:06  0001.00ff.0001  Vlan1, not learned
+10.220.88.38      0:59:16  0002.00ff.0001  Vlan1, not learned
+Address         Age (sec)  Hardware Addr   Interface
+10.220.88.1       0:00:00  0024.c4e9.48ae  Vlan1, Ethernet1
+10.220.88.20      2:55:39  c89c.1dea.0eb6  Vlan1, not learned
+10.220.88.22      1:53:15  a093.5141.b780  Vlan1, not learned
+10.220.88.23      3:10:03  502f.a8b1.6900  Vlan1, not learned
+10.220.88.28      0:41:15  00aa.fc05.b513  Vlan1, not learned
+10.220.88.29      1:48:27  00af.fc9a.e49e  Vlan1, not learned
+10.220.88.30      0:31:39  00ab.fcc0.f97c  Vlan1, not learned
+10.220.88.37      3:05:15  0001.00ff.0001  Vlan1, not learned
+10.220.88.38      0:17:14  0002.00ff.0001  Vlan1, not learned
+
+In [7]: for k,v in agg_result.items():
+   ...:     print(v[0].result)
+Protocol  Address          Age (min)  Hardware Addr   Type   Interface
+Internet  10.220.88.1            43   0024.c4e9.48ae  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.20          217   c89c.1dea.0eb6  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.22            -   a093.5141.b780  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.23          135   502f.a8b1.6900  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.28          175   00aa.fc05.b513  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.31          113   00ac.fc59.97f2  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.37           68   0001.00ff.0001  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.38           41   0002.00ff.0001  ARPA   GigabitEthernet0/0/0
+Protocol  Address          Age (min)  Hardware Addr   Type   Interface
+Internet  10.220.88.1            43   0024.c4e9.48ae  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.20          112   c89c.1dea.0eb6  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.22          135   a093.5141.b780  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.23            -   502f.a8b1.6900  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.28          103   00aa.fc05.b513  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.29          117   00af.fc9a.e49e  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.30           49   00ab.fcc0.f97c  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.31          190   00ac.fc59.97f2  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.37          159   0001.00ff.0001  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.38          217   0002.00ff.0001  ARPA   GigabitEthernet0/0/0
+Internet  10.220.88.42            4   ec38.739e.2f08  ARPA   GigabitEthernet0/0/0
+Address         Age (sec)  Hardware Addr   Interface
+10.220.88.1       0:00:00  0024.c4e9.48ae  Vlan1, Ethernet1
+10.220.88.20      3:47:53  c89c.1dea.0eb6  Vlan1, not learned
+10.220.88.21      1:57:28  1c6a.7aaf.576c  Vlan1, not learned
+10.220.88.22      2:55:04  a093.5141.b780  Vlan1, not learned
+10.220.88.23      1:43:03  502f.a8b1.6900  Vlan1, not learned
+10.220.88.29      1:57:28  00af.fc9a.e49e  Vlan1, not learned
+10.220.88.30      0:50:15  00ab.fcc0.f97c  Vlan1, not learned
+10.220.88.31      1:57:28  00ac.fc59.97f2  Vlan1, not learned
+Address         Age (sec)  Hardware Addr   Interface
+10.220.88.1       0:00:00  0024.c4e9.48ae  Vlan1, Ethernet1
+10.220.88.20      0:50:16  c89c.1dea.0eb6  Vlan1, not learned
+10.220.88.23      1:57:29  502f.a8b1.6900  Vlan1, not learned
+10.220.88.28      0:59:52  00aa.fc05.b513  Vlan1, not learned
+10.220.88.30      0:55:04  00ab.fcc0.f97c  Vlan1, not learned
+10.220.88.31      1:52:41  00ac.fc59.97f2  Vlan1, not learned
+10.220.88.37      3:43:07  0001.00ff.0001  Vlan1, not learned
+10.220.88.38      0:59:52  0002.00ff.0001  Vlan1, not learned
+Address         Age (sec)  Hardware Addr   Interface
+10.220.88.1       0:00:00  0024.c4e9.48ae  Vlan1, Ethernet1
+10.220.88.20      3:32:54  c89c.1dea.0eb6  Vlan1, not learned
+10.220.88.23      0:49:40  502f.a8b1.6900  Vlan1, not learned
+10.220.88.28      2:06:29  00aa.fc05.b513  Vlan1, not learned
+10.220.88.29      1:04:04  00af.fc9a.e49e  Vlan1, not learned
+10.220.88.31      0:54:28  00ac.fc59.97f2  Vlan1, not learned
+10.220.88.37      3:28:06  0001.00ff.0001  Vlan1, not learned
+10.220.88.38      0:59:16  0002.00ff.0001  Vlan1, not learned
+Address         Age (sec)  Hardware Addr   Interface
+10.220.88.1       0:00:00  0024.c4e9.48ae  Vlan1, Ethernet1
+10.220.88.20      2:55:39  c89c.1dea.0eb6  Vlan1, not learned
+10.220.88.22      1:53:15  a093.5141.b780  Vlan1, not learned
+10.220.88.23      3:10:03  502f.a8b1.6900  Vlan1, not learned
+10.220.88.28      0:41:15  00aa.fc05.b513  Vlan1, not learned
+10.220.88.29      1:48:27  00af.fc9a.e49e  Vlan1, not learned
+10.220.88.30      0:31:39  00ab.fcc0.f97c  Vlan1, not learned
+10.220.88.37      3:05:15  0001.00ff.0001  Vlan1, not learned
+10.220.88.38      0:17:14  0002.00ff.0001  Vlan1, not learned
+
+In [8]: k
+Out[8]: 'arista4'
+
+In [9]: dir(agg_result)
+Out[9]:
+['__class__',
+ '__class_getitem__',
+ '__contains__',
+ '__delattr__',
+ '__delitem__',
+ '__dict__',
+ '__dir__',
+ '__doc__',
+ '__eq__',
+ '__format__',
+ '__ge__',
+ '__getattribute__',
+ '__getitem__',
+ '__getstate__',
+ '__gt__',
+ '__hash__',
+ '__init__',
+ '__init_subclass__',
+ '__ior__',
+ '__iter__',
+ '__le__',
+ '__len__',
+ '__lt__',
+ '__module__',
+ '__ne__',
+ '__new__',
+ '__or__',
+ '__orig_bases__',
+ '__reduce__',
+ '__reduce_ex__',
+ '__repr__',
+ '__reversed__',
+ '__ror__',
+ '__setattr__',
+ '__setitem__',
+ '__sizeof__',
+ '__str__',
+ '__subclasshook__',
+ '__weakref__',
+ 'clear',
+ 'copy',
+ 'failed',
+ 'failed_hosts',
+ 'fromkeys',
+ 'get',
+ 'items',
+ 'keys',
+ 'name',
+ 'pop',
+ 'popitem',
+ 'raise_on_error',
+ 'setdefault',
+ 'update',
+ 'values']
+
+In [10]: dir(agg_result.key())
+---------------------------------------------------------------------------
+AttributeError                            Traceback (most recent call last)
+<ipython-input-10-017081577b10> in <module>
+----> 1 dir(agg_result.key())
+
+AttributeError: 'AggregatedResult' object has no attribute 'key'
+
+In [11]: dir(agg_result.keys())
+Out[11]:
+['__and__',
+ '__class__',
+ '__contains__',
+ '__delattr__',
+ '__dir__',
+ '__doc__',
+ '__eq__',
+ '__format__',
+ '__ge__',
+ '__getattribute__',
+ '__getstate__',
+ '__gt__',
+ '__hash__',
+ '__init__',
+ '__init_subclass__',
+ '__iter__',
+ '__le__',
+ '__len__',
+ '__lt__',
+ '__ne__',
+ '__new__',
+ '__or__',
+ '__rand__',
+ '__reduce__',
+ '__reduce_ex__',
+ '__repr__',
+ '__reversed__',
+ '__ror__',
+ '__rsub__',
+ '__rxor__',
+ '__setattr__',
+ '__sizeof__',
+ '__str__',
+ '__sub__',
+ '__subclasshook__',
+ '__xor__',
+ 'isdisjoint',
+ 'mapping']
+
+In [12]: agg_result
+Out[12]: AggregatedResult (netmiko_send_command): {'cisco3': MultiResult: [Result: "netmiko_send_command"], 'cisco4': MultiResult: [Result: "netmiko_send_command"], 'arista1': MultiResult: [Result: "netmiko_send_command"], 'arista2': MultiResult: [Result: "netmiko_send_command"], 'arista3': MultiResult: [Result: "netmiko_send_command"], 'arista4': MultiResult: [Result: "netmiko_send_command"]}
+
+In [13]: agg_result['arista2']
+Out[13]: MultiResult: [Result: "netmiko_send_command"]
+
+In [14]: dir(agg_result['arista2'])
+Out[14]:
+['__add__',
+ '__class__',
+ '__class_getitem__',
+ '__contains__',
+ '__delattr__',
+ '__delitem__',
+ '__dict__',
+ '__dir__',
+ '__doc__',
+ '__eq__',
+ '__format__',
+ '__ge__',
+ '__getattr__',
+ '__getattribute__',
+ '__getitem__',
+ '__getstate__',
+ '__gt__',
+ '__hash__',
+ '__iadd__',
+ '__imul__',
+ '__init__',
+ '__init_subclass__',
+ '__iter__',
+ '__le__',
+ '__len__',
+ '__lt__',
+ '__module__',
+ '__mul__',
+ '__ne__',
+ '__new__',
+ '__orig_bases__',
+ '__reduce__',
+ '__reduce_ex__',
+ '__repr__',
+ '__reversed__',
+ '__rmul__',
+ '__setattr__',
+ '__setitem__',
+ '__sizeof__',
+ '__str__',
+ '__subclasshook__',
+ '__weakref__',
+ 'append',
+ 'changed',
+ 'clear',
+ 'copy',
+ 'count',
+ 'extend',
+ 'failed',
+ 'index',
+ 'insert',
+ 'name',
+ 'pop',
+ 'raise_on_error',
+ 'remove',
+ 'reverse',
+ 'sort']
+
+In [15]: for hostname, multi_result in agg_result.items():
+    ...:     host = multi_result[0].host          # Host object
+    ...:     groups = [g.name for g in host.groups]
+    ...:     print(hostname, groups)
+cisco3 ['ios']
+cisco4 ['ios']
+arista1 ['eos']
+arista2 ['eos']
+arista3 ['eos']
+arista4 ['eos']
+
+In [16]: g.name
+---------------------------------------------------------------------------
+NameError                                 Traceback (most recent call last)
+<ipython-input-16-8ec298cb8484> in <module>
+----> 1 g.name
+
+NameError: name 'g' is not defined
+
+In [17]: groups
+Out[17]: ['eos']
+
+In [18]: if 'eos" in groups:
+    ...:     print("EOS")
+  File "<ipython-input-18-c64751f943c7>", line 1
+    if 'eos" in groups:
+       ^
+SyntaxError: unterminated string literal (detected at line 1)
+
+
+In [19]: if 'eos' in groups:
+    ...:     print("EOS")
+EOS
+
+In [20]:
+
+In [20]:
+
+In [20]:
+
+In [20]:
+
+In [20]:
+Do you really want to exit ([y]/n)? y
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$ rm ex3.py
+(py3_venv) [niroshen@norn19a ex3]$ vi ex3.py
+(py3_venv) [niroshen@norn19a ex3]$ python ex3.py
+Traceback (most recent call last):
+  File "/home/niroshen/kirk-nor-notes/class2/exercise/ex3/ex3.py", line 2, in <module>
+    DEFAULT_GATEWAY = os.environ.get("EOS_GATEWAY", "10.220.88.1")
+                      ^^
+NameError: name 'os' is not defined
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$ rm ex3.py
+(py3_venv) [niroshen@norn19a ex3]$ vi ex3.py
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$ python ex3.py
+
+Host: cisco3, Gateway: Internet 10.220.88.1 7 0024.c4e9.48ae ARPA GigabitEthernet0/0/0
+Host: cisco4, Gateway: Internet 10.220.88.1 7 0024.c4e9.48ae ARPA GigabitEthernet0/0/0
+Host: arista1, Gateway: 10.220.88.1 0:00:00 0024.c4e9.48ae Vlan1, Ethernet1
+Host: arista2, Gateway: 10.220.88.1 0:00:00 0024.c4e9.48ae Vlan1, Ethernet1
+Host: arista3, Gateway: 10.220.88.1 0:00:00 0024.c4e9.48ae Vlan1, Ethernet1
+Host: arista4, Gateway: 10.220.88.1 0:00:00 0024.c4e9.48ae Vlan1, Ethernet1
+
+(py3_venv) [niroshen@norn19a ex3]$ cat ex3.py
+import os
+import re
+from nornir import InitNornir
+from nornir.core.filter import F
+from nornir_netmiko import netmiko_send_command
+
+# Default to "10.220.88.1", but let us have envvar for different pods for internal use
+DEFAULT_GATEWAY = os.environ.get("EOS_GATEWAY", "10.220.88.1")
+
+
+def main():
+    nr = InitNornir(config_file="config.yaml")
+    # Filtering - will be explained in detail in later lessons.
+    ios_filt = F(groups__contains="ios")
+    eos_filt = F(groups__contains="eos")
+    nr = nr.filter(ios_filt | eos_filt)
+    my_results = nr.run(task=netmiko_send_command, command_string="show ip arp")
+
+    parsed_results = []
+    for host, multi_result in my_results.items():
+        # multi_result is a list and in this example only has one element
+        output = multi_result[0].result
+        desired_data = ""
+        for line in output.splitlines():
+            if DEFAULT_GATEWAY in line:
+                desired_data = line
+                break
+        parsed_results.append((host, desired_data))
+
+    print()
+    for host, gw_data in parsed_results:
+        gw = re.sub(r"\s+", " ", gw_data)
+        print(f"Host: {host}, Gateway: {gw}")
+    print()
+
+
+if __name__ == "__main__":
+    main()
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$ ls
+__pycache__  config.yaml  ex3.py  nornir.log
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$ vi ex3_my.py
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$ cat ex3_my.py
+from nornir import InitNornir
+from nornir_netmiko import netmiko_send_command
+from nornir.core.filter import F
+
+
+nr = InitNornir(config_file="config.yaml")
+ios_filt = F(groups__contains="ios")
+eos_filt = F(groups__contains="eos")
+
+nr = nr.filter(ios_filt|eos_filt)
+
+agg_result = nr.run(task=netmiko_send_command, command_string="show ip arp")
+
+GATEWAY = "10.220.88.1"
+
+for hostname, multi_result in agg_result.items():
+    host = multi_result[0].host          # Host object
+    groups = [g.name for g in host.groups]
+    print(hostname, groups)
+    if 'eos' in groups:
+        print("EOS")
+        for line in multi_result[0].result.splitlines():
+            if line.find(GATEWAY) != -1:
+            print("The value 10.220.88.1 is in the line.")
+            gateway = line.split(' ')[0]
+            print(gateway)
+
+
+
+r"^\S+\s+(\d{1,3}.\d{1,3}.\d{1,3}.\d{1,3}).*"
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+
+

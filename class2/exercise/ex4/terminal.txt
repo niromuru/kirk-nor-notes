@@ -1,0 +1,551 @@
+niroshen@norn19a.lasthop.io's password:
+Access denied
+niroshen@norn19a.lasthop.io's password:
+    ┌──────────────────────────────────────────────────────────────────────┐
+    │                 • MobaXterm Personal Edition v26.2 •                 │
+    │               (SSH client, X server and network tools)               │
+    │                                                                      │
+    │ ⮞ SSH session to niroshen@norn19a.lasthop.io                         │
+    │   • Direct SSH      :  ✓                                             │
+    │   • SSH compression :  ✓                                             │
+    │   • SSH-browser     :  ✓                                             │
+    │   • X11-forwarding  :  ✗  (disabled or not supported by server)      │
+    │                                                                      │
+    │ ⮞ For more info, ctrl+click on help or visit our website.            │
+    └──────────────────────────────────────────────────────────────────────┘
+
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+Last failed login: Mon Dec 14 06:26:39 PST 2026 from 62.56.17.140 on ssh:notty
+There was 1 failed login attempt since the last successful login.
+Last login: Mon Dec 14 02:02:41 2026 from 185.184.195.19
+(py3_venv) [niroshen@norn19a ~]$
+(py3_venv) [niroshen@norn19a ~]$
+(py3_venv) [niroshen@norn19a ~]$
+(py3_venv) [niroshen@norn19a ~]$
+(py3_venv) [niroshen@norn19a ~]$
+(py3_venv) [niroshen@norn19a ~]$
+(py3_venv) [niroshen@norn19a ~]$
+(py3_venv) [niroshen@norn19a ~]$ cd kirk-nor-notes/class2
+(py3_venv) [niroshen@norn19a class2]$ cd exercise/
+(py3_venv) [niroshen@norn19a exercise]$ cd ex5
+-bash: cd: ex5: No such file or directory
+(py3_venv) [niroshen@norn19a exercise]$ cd ex4
+(py3_venv) [niroshen@norn19a ex4]$ ls
+config.yaml  ex4.py  nornir.log
+(py3_venv) [niroshen@norn19a ex4]$ vi ex4.py
+(py3_venv) [niroshen@norn19a ex4]$ ipython -i ex4.py
+Python 3.11.18 (main, Nov 30 2026, 00:00:00) [GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]
+Type 'copyright', 'credits' or 'license' for more information
+IPython 7.31.1 -- An enhanced Interactive Python. Type '?' for help.
+
+In [1]: my_results
+Out[1]: AggregatedResult (napalm_get): {'cisco3': MultiResult: [Result: "napalm_get"], 'cisco4': MultiResult: [Result: "napalm_get"], 'arista1': MultiResult: [Result: "napalm_get"], 'arista2': MultiResult: [Result: "napalm_get"], 'arista3': MultiResult: [Result: "napalm_get"], 'arista4': MultiResult: [Result: "napalm_get"]}
+
+In [2]: parsed_results = []
+
+In [3]: for host, multi_resut in my_results.items():
+   ...:     output = multi_resut[0].results.['arp_table']
+  File "<ipython-input-3-a76832fe0797>", line 2
+    output = multi_resut[0].results.['arp_table']
+                                    ^
+SyntaxError: invalid syntax
+
+
+In [4]: for host, multi_resut in my_results.items():
+   ...:     output = multi_resut[0].results['arp_table']
+---------------------------------------------------------------------------
+AttributeError                            Traceback (most recent call last)
+<ipython-input-4-69abc736dbdb> in <module>
+      1 for host, multi_resut in my_results.items():
+----> 2     output = multi_resut[0].results['arp_table']
+
+AttributeError: 'Result' object has no attribute 'results'
+
+In [5]: for host, multi_resut in my_results.items():
+   ...:     output = multi_resut[0].result['arp_table']
+
+In [6]: output
+Out[6]:
+[{'interface': 'Vlan1, Ethernet1',
+  'mac': '00:24:C4:E9:48:AE',
+  'ip': '10.220.88.1',
+  'age': 0.0},
+ {'interface': 'Vlan1, not learned',
+  'mac': 'C8:9C:1D:EA:0E:B6',
+  'ip': '10.220.88.20',
+  'age': 13640.0},
+ {'interface': 'Vlan1, not learned',
+  'mac': 'A0:93:51:41:B7:80',
+  'ip': '10.220.88.22',
+  'age': 8744.0},
+ {'interface': 'Vlan1, Ethernet1',
+  'mac': '50:2F:A8:B1:69:00',
+  'ip': '10.220.88.23',
+  'age': 104.0},
+ {'interface': 'Vlan1, not learned',
+  'mac': '00:AA:FC:05:B5:13',
+  'ip': '10.220.88.28',
+  'age': 5000.0},
+ {'interface': 'Vlan1, not learned',
+  'mac': '00:AF:FC:9A:E4:9E',
+  'ip': '10.220.88.29',
+  'age': 8744.0},
+ {'interface': 'Vlan1, not learned',
+  'mac': '00:AB:FC:C0:F9:7C',
+  'ip': '10.220.88.30',
+  'age': 4712.0},
+ {'interface': 'Vlan1, not learned',
+  'mac': '00:01:00:FF:00:01',
+  'ip': '10.220.88.37',
+  'age': 392.0},
+ {'interface': 'Vlan1, not learned',
+  'mac': '00:02:00:FF:00:01',
+  'ip': '10.220.88.38',
+  'age': 3848.0}]
+
+In [7]: for host, multi_resut in my_results.items():
+   ...:     output = multi_resut[0].result['arp_table']
+
+In [8]: type(output)
+Out[8]: list
+
+In [9]: for host, multi_resut in my_results.items():
+   ...:     output = multi_resut[0].result['arp_table']
+   ...:     desired_data = {}
+   ...:     for d in output:
+   ...:         d['ip']==DEFAULT_GATEWAY
+   ...:         desired_data = d
+   ...:         print(d)
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': 'C8:9C:1D:EA:0E:B6', 'ip': '10.220.88.20', 'age': 165.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': 'A0:93:51:41:B7:80', 'ip': '10.220.88.22', 'age': -1.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '50:2F:A8:B1:69:00', 'ip': '10.220.88.23', 'age': 96.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:AA:FC:05:B5:13', 'ip': '10.220.88.28', 'age': 226.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:AC:FC:59:97:F2', 'ip': '10.220.88.31', 'age': 145.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:01:00:FF:00:01', 'ip': '10.220.88.37', 'age': 171.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:02:00:FF:00:01', 'ip': '10.220.88.38', 'age': 109.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': 'C8:9C:1D:EA:0E:B6', 'ip': '10.220.88.20', 'age': 67.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': 'A0:93:51:41:B7:80', 'ip': '10.220.88.22', 'age': 96.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '50:2F:A8:B1:69:00', 'ip': '10.220.88.23', 'age': -1.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:AA:FC:05:B5:13', 'ip': '10.220.88.28', 'age': 149.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:AF:FC:9A:E4:9E', 'ip': '10.220.88.29', 'age': 178.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:AB:FC:C0:F9:7C', 'ip': '10.220.88.30', 'age': 91.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:AC:FC:59:97:F2', 'ip': '10.220.88.31', 'age': 1.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:01:00:FF:00:01', 'ip': '10.220.88.37', 'age': 44.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:02:00:FF:00:01', 'ip': '10.220.88.38', 'age': 82.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': 'EC:38:73:9E:2F:08', 'ip': '10.220.88.42', 'age': 12.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, not learned', 'mac': 'C8:9C:1D:EA:0E:B6', 'ip': '10.220.88.20', 'age': 2929.0}
+{'interface': 'Vlan1, not learned', 'mac': '1C:6A:7A:AF:57:6C', 'ip': '10.220.88.21', 'age': 9554.0}
+{'interface': 'Vlan1, not learned', 'mac': 'A0:93:51:41:B7:80', 'ip': '10.220.88.22', 'age': 13587.0}
+{'interface': 'Vlan1, not learned', 'mac': '50:2F:A8:B1:69:00', 'ip': '10.220.88.23', 'age': 8978.0}
+{'interface': 'Vlan1, not learned', 'mac': '00:AF:FC:9A:E4:9E', 'ip': '10.220.88.29', 'age': 9266.0}
+{'interface': 'Vlan1, not learned', 'mac': '00:AB:FC:C0:F9:7C', 'ip': '10.220.88.30', 'age': 4945.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:AC:FC:59:97:F2', 'ip': '10.220.88.31', 'age': 8978.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, not learned', 'mac': 'C8:9C:1D:EA:0E:B6', 'ip': '10.220.88.20', 'age': 6099.0}
+{'interface': 'Vlan1, not learned', 'mac': '50:2F:A8:B1:69:00', 'ip': '10.220.88.23', 'age': 10708.0}
+{'interface': 'Vlan1, not learned', 'mac': '00:AA:FC:05:B5:13', 'ip': '10.220.88.28', 'age': 7251.0}
+{'interface': 'Vlan1, not learned', 'mac': '00:AB:FC:C0:F9:7C', 'ip': '10.220.88.30', 'age': 6675.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:AC:FC:59:97:F2', 'ip': '10.220.88.31', 'age': 12148.0}
+{'interface': 'Vlan1, not learned', 'mac': '00:01:00:FF:00:01', 'ip': '10.220.88.37', 'age': 2354.0}
+{'interface': 'Vlan1, not learned', 'mac': '00:02:00:FF:00:01', 'ip': '10.220.88.38', 'age': 6675.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, not learned', 'mac': 'C8:9C:1D:EA:0E:B6', 'ip': '10.220.88.20', 'age': 1166.0}
+{'interface': 'Vlan1, not learned', 'mac': '50:2F:A8:B1:69:00', 'ip': '10.220.88.23', 'age': 5487.0}
+{'interface': 'Vlan1, not learned', 'mac': '00:AA:FC:05:B5:13', 'ip': '10.220.88.28', 'age': 10096.0}
+{'interface': 'Vlan1, not learned', 'mac': '00:AF:FC:9A:E4:9E', 'ip': '10.220.88.29', 'age': 5487.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:AC:FC:59:97:F2', 'ip': '10.220.88.31', 'age': 5775.0}
+{'interface': 'Vlan1, not learned', 'mac': '00:01:00:FF:00:01', 'ip': '10.220.88.37', 'age': 1742.0}
+{'interface': 'Vlan1, not learned', 'mac': '00:02:00:FF:00:01', 'ip': '10.220.88.38', 'age': 5775.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, not learned', 'mac': 'C8:9C:1D:EA:0E:B6', 'ip': '10.220.88.20', 'age': 13640.0}
+{'interface': 'Vlan1, not learned', 'mac': 'A0:93:51:41:B7:80', 'ip': '10.220.88.22', 'age': 8744.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '50:2F:A8:B1:69:00', 'ip': '10.220.88.23', 'age': 104.0}
+{'interface': 'Vlan1, not learned', 'mac': '00:AA:FC:05:B5:13', 'ip': '10.220.88.28', 'age': 5000.0}
+{'interface': 'Vlan1, not learned', 'mac': '00:AF:FC:9A:E4:9E', 'ip': '10.220.88.29', 'age': 8744.0}
+{'interface': 'Vlan1, not learned', 'mac': '00:AB:FC:C0:F9:7C', 'ip': '10.220.88.30', 'age': 4712.0}
+{'interface': 'Vlan1, not learned', 'mac': '00:01:00:FF:00:01', 'ip': '10.220.88.37', 'age': 392.0}
+{'interface': 'Vlan1, not learned', 'mac': '00:02:00:FF:00:01', 'ip': '10.220.88.38', 'age': 3848.0}
+
+In [10]:
+
+In [10]: for host, multi_resut in my_results.items():
+    ...:     output = multi_resut[0].result['arp_table']
+    ...:     desired_data = {}
+    ...:     for d in output:
+    ...:         if d['ip']==DEFAULT_GATEWAY:
+    ...:             desired_data = d
+    ...:             print(d)
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+
+In [11]:
+
+In [11]:
+
+In [11]: for host, multi_resut in my_results.items():
+    ...:     output = multi_resut[0].result['arp_table']
+    ...:     desired_data = {}
+    ...:     for d in output:
+    ...:         if d['ip']==DEFAULT_GATEWAY:
+    ...:             desired_data = d
+    ...:         print(desired_data)
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+
+In [12]:
+
+In [12]:
+
+In [12]: for host, multi_resut in my_results.items():
+    ...:     output = multi_resut[0].result['arp_table']
+    ...:     desired_data = {}
+    ...:     for d in output:
+    ...:         if d['ip']==DEFAULT_GATEWAY:
+    ...:             desired_data = d
+    ...:     print(desired_data)
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}
+{'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+{'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+
+In [13]:
+
+In [13]:
+
+In [13]:
+
+In [13]:
+
+In [13]: for host, multi_resut in my_results.items():
+    ...:     output = multi_resut[0].result['arp_table']
+    ...:     desired_data = {}
+    ...:     for d in output:
+    ...:         if d['ip']==DEFAULT_GATEWAY:
+    ...:             desired_data = d
+    ...:     #print(desired_data)
+    ...:     print(f"Host: {host}, Gateway: {desired_data})
+  File "<ipython-input-13-b2f45c49c4a9>", line 8
+    print(f"Host: {host}, Gateway: {desired_data})
+          ^
+SyntaxError: unterminated string literal (detected at line 8)
+
+
+In [14]: for host, multi_resut in my_results.items():
+    ...:     output = multi_resut[0].result['arp_table']
+    ...:     desired_data = {}
+    ...:     for d in output:
+    ...:         if d['ip']==DEFAULT_GATEWAY:
+    ...:             desired_data = d
+    ...:     #print(desired_data)
+    ...:     print(f"Host: {host}, Gateway: {desired_data}")
+Host: cisco3, Gateway: {'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}
+Host: cisco4, Gateway: {'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}
+Host: arista1, Gateway: {'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+Host: arista2, Gateway: {'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+Host: arista3, Gateway: {'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+Host: arista4, Gateway: {'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+
+In [15]: parsed_results = []
+    ...:
+    ...: for host, multi_resut in my_results.items():
+    ...:     output = multi_resut[0].result['arp_table']
+    ...:     desired_data = {}
+    ...:     for d in output:
+    ...:         if d['ip']==DEFAULT_GATEWAY:
+    ...:             desired_data = d
+    ...:             break
+    ...:     #print(desired_data)
+    ...:     #print(f"Host: {host}, Gateway: {desired_data})
+    ...:     parsed_results.append((host, desired_data))
+    ...:
+    ...: print(parsed_results)
+[
+    ('cisco3', {'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}),
+    ('cisco4', {'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}),
+    ('arista1', {'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}),
+    ('arista2', {'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}),
+    ('arista3', {'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}),
+    ('arista4', {'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0})
+]
+
+In [16]: type(parsed_results[0])
+Out[16]: tuple
+
+In [17]: my_results
+Out[17]: AggregatedResult (napalm_get): {'cisco3': MultiResult: [Result: "napalm_get"], 'cisco4': MultiResult: [Result: "napalm_get"], 'arista1': MultiResult: [Result: "napalm_get"], 'arista2': MultiResult: [Result: "napalm_get"], 'arista3': MultiResult: [Result: "napalm_get"], 'arista4': MultiResult: [Result: "napalm_get"]}
+
+In [18]: output
+Out[18]:
+[{'interface': 'Vlan1, Ethernet1',
+  'mac': '00:24:C4:E9:48:AE',
+  'ip': '10.220.88.1',
+  'age': 0.0},
+ {'interface': 'Vlan1, not learned',
+  'mac': 'C8:9C:1D:EA:0E:B6',
+  'ip': '10.220.88.20',
+  'age': 13640.0},
+ {'interface': 'Vlan1, not learned',
+  'mac': 'A0:93:51:41:B7:80',
+  'ip': '10.220.88.22',
+  'age': 8744.0},
+ {'interface': 'Vlan1, Ethernet1',
+  'mac': '50:2F:A8:B1:69:00',
+  'ip': '10.220.88.23',
+  'age': 104.0},
+ {'interface': 'Vlan1, not learned',
+  'mac': '00:AA:FC:05:B5:13',
+  'ip': '10.220.88.28',
+  'age': 5000.0},
+ {'interface': 'Vlan1, not learned',
+  'mac': '00:AF:FC:9A:E4:9E',
+  'ip': '10.220.88.29',
+  'age': 8744.0},
+ {'interface': 'Vlan1, not learned',
+  'mac': '00:AB:FC:C0:F9:7C',
+  'ip': '10.220.88.30',
+  'age': 4712.0},
+ {'interface': 'Vlan1, not learned',
+  'mac': '00:01:00:FF:00:01',
+  'ip': '10.220.88.37',
+  'age': 392.0},
+ {'interface': 'Vlan1, not learned',
+  'mac': '00:02:00:FF:00:01',
+  'ip': '10.220.88.38',
+  'age': 3848.0}]
+
+In [19]:
+
+In [19]: for host, multi_resut in my_results.items():
+    ...:     output = multi_resut[0].result['arp_table']
+    ...: ^Iprint(output)
+  File "<ipython-input-19-a9ef95d546b3>", line 3
+    print(output)
+    ^
+TabError: inconsistent use of tabs and spaces in indentation
+
+
+In [20]: for host, multi_resut in my_results.items():
+    ...:     output = multi_resut[0].result['arp_table']
+    ...:     print(output)
+[
+    {'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0},
+    {'interface': 'GigabitEthernet0/0/0', 'mac': 'C8:9C:1D:EA:0E:B6', 'ip': '10.220.88.20', 'age': 165.0},
+    {'interface': 'GigabitEthernet0/0/0', 'mac': 'A0:93:51:41:B7:80', 'ip': '10.220.88.22', 'age': -1.0},
+    {'interface': 'GigabitEthernet0/0/0', 'mac': '50:2F:A8:B1:69:00', 'ip': '10.220.88.23', 'age': 96.0},
+    {'interface': 'GigabitEthernet0/0/0', 'mac': '00:AA:FC:05:B5:13', 'ip': '10.220.88.28', 'age': 226.0},
+    {'interface': 'GigabitEthernet0/0/0', 'mac': '00:AC:FC:59:97:F2', 'ip': '10.220.88.31', 'age': 145.0},
+    {'interface': 'GigabitEthernet0/0/0', 'mac': '00:01:00:FF:00:01', 'ip': '10.220.88.37', 'age': 171.0},
+    {'interface': 'GigabitEthernet0/0/0', 'mac': '00:02:00:FF:00:01', 'ip': '10.220.88.38', 'age': 109.0}
+]
+[
+    {'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0},
+    {'interface': 'GigabitEthernet0/0/0', 'mac': 'C8:9C:1D:EA:0E:B6', 'ip': '10.220.88.20', 'age': 67.0},
+    {'interface': 'GigabitEthernet0/0/0', 'mac': 'A0:93:51:41:B7:80', 'ip': '10.220.88.22', 'age': 96.0},
+    {'interface': 'GigabitEthernet0/0/0', 'mac': '50:2F:A8:B1:69:00', 'ip': '10.220.88.23', 'age': -1.0},
+    {'interface': 'GigabitEthernet0/0/0', 'mac': '00:AA:FC:05:B5:13', 'ip': '10.220.88.28', 'age': 149.0},
+    {'interface': 'GigabitEthernet0/0/0', 'mac': '00:AF:FC:9A:E4:9E', 'ip': '10.220.88.29', 'age': 178.0},
+    {'interface': 'GigabitEthernet0/0/0', 'mac': '00:AB:FC:C0:F9:7C', 'ip': '10.220.88.30', 'age': 91.0},
+    {'interface': 'GigabitEthernet0/0/0', 'mac': '00:AC:FC:59:97:F2', 'ip': '10.220.88.31', 'age': 1.0},
+    {'interface': 'GigabitEthernet0/0/0', 'mac': '00:01:00:FF:00:01', 'ip': '10.220.88.37', 'age': 44.0},
+    {'interface': 'GigabitEthernet0/0/0', 'mac': '00:02:00:FF:00:01', 'ip': '10.220.88.38', 'age': 82.0},
+    {'interface': 'GigabitEthernet0/0/0', 'mac': 'EC:38:73:9E:2F:08', 'ip': '10.220.88.42', 'age': 12.0}
+]
+[
+    {'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0},
+    {'interface': 'Vlan1, not learned', 'mac': 'C8:9C:1D:EA:0E:B6', 'ip': '10.220.88.20', 'age': 2929.0},
+    {'interface': 'Vlan1, not learned', 'mac': '1C:6A:7A:AF:57:6C', 'ip': '10.220.88.21', 'age': 9554.0},
+    {'interface': 'Vlan1, not learned', 'mac': 'A0:93:51:41:B7:80', 'ip': '10.220.88.22', 'age': 13587.0},
+    {'interface': 'Vlan1, not learned', 'mac': '50:2F:A8:B1:69:00', 'ip': '10.220.88.23', 'age': 8978.0},
+    {'interface': 'Vlan1, not learned', 'mac': '00:AF:FC:9A:E4:9E', 'ip': '10.220.88.29', 'age': 9266.0},
+    {'interface': 'Vlan1, not learned', 'mac': '00:AB:FC:C0:F9:7C', 'ip': '10.220.88.30', 'age': 4945.0},
+    {'interface': 'Vlan1, Ethernet1', 'mac': '00:AC:FC:59:97:F2', 'ip': '10.220.88.31', 'age': 8978.0}
+]
+[
+    {'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0},
+    {'interface': 'Vlan1, not learned', 'mac': 'C8:9C:1D:EA:0E:B6', 'ip': '10.220.88.20', 'age': 6099.0},
+    {'interface': 'Vlan1, not learned', 'mac': '50:2F:A8:B1:69:00', 'ip': '10.220.88.23', 'age': 10708.0},
+    {'interface': 'Vlan1, not learned', 'mac': '00:AA:FC:05:B5:13', 'ip': '10.220.88.28', 'age': 7251.0},
+    {'interface': 'Vlan1, not learned', 'mac': '00:AB:FC:C0:F9:7C', 'ip': '10.220.88.30', 'age': 6675.0},
+    {'interface': 'Vlan1, Ethernet1', 'mac': '00:AC:FC:59:97:F2', 'ip': '10.220.88.31', 'age': 12148.0},
+    {'interface': 'Vlan1, not learned', 'mac': '00:01:00:FF:00:01', 'ip': '10.220.88.37', 'age': 2354.0},
+    {'interface': 'Vlan1, not learned', 'mac': '00:02:00:FF:00:01', 'ip': '10.220.88.38', 'age': 6675.0}
+]
+[
+    {'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0},
+    {'interface': 'Vlan1, not learned', 'mac': 'C8:9C:1D:EA:0E:B6', 'ip': '10.220.88.20', 'age': 1166.0},
+    {'interface': 'Vlan1, not learned', 'mac': '50:2F:A8:B1:69:00', 'ip': '10.220.88.23', 'age': 5487.0},
+    {'interface': 'Vlan1, not learned', 'mac': '00:AA:FC:05:B5:13', 'ip': '10.220.88.28', 'age': 10096.0},
+    {'interface': 'Vlan1, not learned', 'mac': '00:AF:FC:9A:E4:9E', 'ip': '10.220.88.29', 'age': 5487.0},
+    {'interface': 'Vlan1, Ethernet1', 'mac': '00:AC:FC:59:97:F2', 'ip': '10.220.88.31', 'age': 5775.0},
+    {'interface': 'Vlan1, not learned', 'mac': '00:01:00:FF:00:01', 'ip': '10.220.88.37', 'age': 1742.0},
+    {'interface': 'Vlan1, not learned', 'mac': '00:02:00:FF:00:01', 'ip': '10.220.88.38', 'age': 5775.0}
+]
+[
+    {'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0},
+    {'interface': 'Vlan1, not learned', 'mac': 'C8:9C:1D:EA:0E:B6', 'ip': '10.220.88.20', 'age': 13640.0},
+    {'interface': 'Vlan1, not learned', 'mac': 'A0:93:51:41:B7:80', 'ip': '10.220.88.22', 'age': 8744.0},
+    {'interface': 'Vlan1, Ethernet1', 'mac': '50:2F:A8:B1:69:00', 'ip': '10.220.88.23', 'age': 104.0},
+    {'interface': 'Vlan1, not learned', 'mac': '00:AA:FC:05:B5:13', 'ip': '10.220.88.28', 'age': 5000.0},
+    {'interface': 'Vlan1, not learned', 'mac': '00:AF:FC:9A:E4:9E', 'ip': '10.220.88.29', 'age': 8744.0},
+    {'interface': 'Vlan1, not learned', 'mac': '00:AB:FC:C0:F9:7C', 'ip': '10.220.88.30', 'age': 4712.0},
+    {'interface': 'Vlan1, not learned', 'mac': '00:01:00:FF:00:01', 'ip': '10.220.88.37', 'age': 392.0},
+    {'interface': 'Vlan1, not learned', 'mac': '00:02:00:FF:00:01', 'ip': '10.220.88.38', 'age': 3848.0}
+]
+
+In [21]: parsed_results = []
+    ...:
+    ...: for host, multi_resut in my_results.items():
+    ...:     output = multi_resut[0].result['arp_table']
+    ...:     #print(output)
+    ...:     desired_data = {}
+    ...:     for d in output:
+    ...:         if d['ip']==DEFAULT_GATEWAY:
+    ...:             desired_data = d
+    ...:             break
+    ...:     #print(desired_data)
+    ...:     #print(f"Host: {host}, Gateway: {desired_data})
+    ...:     parsed_results.append((host, desired_data))
+    ...:
+    ...: #print(parsed_results)
+    ...:
+    ...: print()
+    ...: for host, gw_data in parsed_results:
+    ...:     print(f"Host: {host}, Gateway: {gw_data}")
+    ...: print()
+
+Host: cisco3, Gateway: {'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}
+Host: cisco4, Gateway: {'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}
+Host: arista1, Gateway: {'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+Host: arista2, Gateway: {'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+Host: arista3, Gateway: {'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+Host: arista4, Gateway: {'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+
+
+In [22]:
+Do you really want to exit ([y]/n)? y
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ rm ex4.py
+(py3_venv) [niroshen@norn19a ex4]$ vi ex4.py
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ cat ex4.py
+from nornir import InitNornir
+from nornir_napalm.plugins.tasks import napalm_get
+from rich import print
+from nornir.core.filter import F
+import os
+import re
+import ipdb
+
+DEFAULT_GATEWAY = os.environ.get("EOS_GATEWAY", "10.220.88.1")
+
+
+nr = InitNornir(config_file="config.yaml")
+
+ios_filt = F(groups__contains="ios")
+eos_filt = F(groups__contains="eos")
+nr = nr.filter(ios_filt | eos_filt)
+my_results = nr.run(task=napalm_get, getters=["arp_table"])
+
+parsed_results = []
+
+for host, multi_resut in my_results.items():
+    output = multi_resut[0].result['arp_table']
+    #print(output)
+    desired_data = {}
+    for d in output:
+        if d['ip']==DEFAULT_GATEWAY:
+            desired_data = d
+            break
+    #print(desired_data)
+    #print(f"Host: {host}, Gateway: {desired_data})
+    parsed_results.append((host, desired_data))
+
+#print(parsed_results)
+
+print()
+for host, gw_data in parsed_results:
+    print(f"Host: {host}, Gateway: {gw_data}")
+print()
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ python ex4.py
+
+Host: cisco3, Gateway: {'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}
+Host: cisco4, Gateway: {'interface': 'GigabitEthernet0/0/0', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 1.0}
+Host: arista1, Gateway: {'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+Host: arista2, Gateway: {'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+Host: arista3, Gateway: {'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+Host: arista4, Gateway: {'interface': 'Vlan1, Ethernet1', 'mac': '00:24:C4:E9:48:AE', 'ip': '10.220.88.1', 'age': 0.0}
+
+(py3_venv) [niroshen@norn19a ex4]$
+
