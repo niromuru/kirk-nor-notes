@@ -6,7 +6,7 @@ from nornir.core.filter import F
 from pprint import pprint
 
 nr = InitNornir(config_file="config.yaml")
-# ipdb.set_trace()
+ipdb.set_trace()
 ios = nr.filter(F(groups__contains="ios"))
 results = ios.run(
     #task=netmiko_send_command, command_string="show ip int brief"
