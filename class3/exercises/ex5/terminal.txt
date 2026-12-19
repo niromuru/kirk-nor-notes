@@ -1,0 +1,563 @@
+
+(py3_venv) [niroshen@norn19a ex4]$ vi ex4.py
+(py3_venv) [niroshen@norn19a ex4]$ python ex4.py
+===========================================================================
+
+AggregatedResult (netmiko_send_command): {'arista1': MultiResult: [Result: "netmiko_send_command"], 'arista2': MultiResult: [Result: "netmiko_send_command"], 'arista3': MultiResult: [Result: "netmiko_send_command"], 'arista4': MultiResult: [Result: "netmiko_send_command"]}
+
+{'arista1': {'Et1': {'status': 'connected', 'vlan': '1'},
+             'Et2': {'status': 'connected', 'vlan': '2'},
+             'Et3': {'status': 'connected', 'vlan': '3'},
+             'Et4': {'status': 'connected', 'vlan': '4'},
+             'Et5': {'status': 'connected', 'vlan': '5'},
+             'Et6': {'status': 'connected', 'vlan': '6'},
+             'Et7': {'status': 'connected', 'vlan': '7'},
+             'Ma1': {'status': 'disabled', 'vlan': 'routed'}},
+ 'arista2': {'Et1': {'status': 'connected', 'vlan': '1'},
+             'Et2': {'status': 'connected', 'vlan': '2'},
+             'Et3': {'status': 'connected', 'vlan': '3'},
+             'Et4': {'status': 'connected', 'vlan': '4'},
+             'Et5': {'status': 'connected', 'vlan': '5'},
+             'Et6': {'status': 'connected', 'vlan': '6'},
+             'Et7': {'status': 'connected', 'vlan': '7'},
+             'Ma1': {'status': 'disabled', 'vlan': 'routed'}},
+ 'arista3': {'Et1': {'status': 'connected', 'vlan': '1'},
+             'Et2': {'status': 'connected', 'vlan': '2'},
+             'Et3': {'status': 'connected', 'vlan': '3'},
+             'Et4': {'status': 'connected', 'vlan': '4'},
+             'Et5': {'status': 'connected', 'vlan': '5'},
+             'Et6': {'status': 'connected', 'vlan': '6'},
+             'Et7': {'status': 'connected', 'vlan': '7'},
+             'Ma1': {'status': 'disabled', 'vlan': 'routed'}},
+ 'arista4': {'Et1': {'status': 'connected', 'vlan': '1'},
+             'Et2': {'status': 'connected', 'vlan': '2'},
+             'Et3': {'status': 'connected', 'vlan': '3'},
+             'Et4': {'status': 'connected', 'vlan': '4'},
+             'Et5': {'status': 'connected', 'vlan': '5'},
+             'Et6': {'status': 'connected', 'vlan': '6'},
+             'Et7': {'status': 'connected', 'vlan': '7'},
+             'Ma1': {'status': 'disabled', 'vlan': 'routed'}}}
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ python -m pdbr ex4.py
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(1)<module>()
+----> 1 from nornir import InitNornir
+      2 from nornir.core.filter import F
+      3 from nornir_netmiko import netmiko_send_command
+      4 from pprint import pprint
+      5 import ipdb
+
+(Pdbr)
+===========================================================================
+
+AggregatedResult (netmiko_send_command): {'arista1': MultiResult: [Result: "netmiko_send_command"], 'arista2': MultiResult: [Result: "netmiko_send_command"], 'arista3': MultiResult: [Result: "netmiko_send_command"], 'arista4': MultiResult: [Result: "netmiko_send_command"]}
+
+{'arista1': {'Et1': {'status': 'connected', 'vlan': '1'},
+             'Et2': {'status': 'connected', 'vlan': '2'},
+             'Et3': {'status': 'connected', 'vlan': '3'},
+             'Et4': {'status': 'connected', 'vlan': '4'},
+             'Et5': {'status': 'connected', 'vlan': '5'},
+             'Et6': {'status': 'connected', 'vlan': '6'},
+             'Et7': {'status': 'connected', 'vlan': '7'},
+             'Ma1': {'status': 'disabled', 'vlan': 'routed'}},
+ 'arista2': {'Et1': {'status': 'connected', 'vlan': '1'},
+             'Et2': {'status': 'connected', 'vlan': '2'},
+             'Et3': {'status': 'connected', 'vlan': '3'},
+             'Et4': {'status': 'connected', 'vlan': '4'},
+             'Et5': {'status': 'connected', 'vlan': '5'},
+             'Et6': {'status': 'connected', 'vlan': '6'},
+             'Et7': {'status': 'connected', 'vlan': '7'},
+             'Ma1': {'status': 'disabled', 'vlan': 'routed'}},
+ 'arista3': {'Et1': {'status': 'connected', 'vlan': '1'},
+             'Et2': {'status': 'connected', 'vlan': '2'},
+             'Et3': {'status': 'connected', 'vlan': '3'},
+             'Et4': {'status': 'connected', 'vlan': '4'},
+             'Et5': {'status': 'connected', 'vlan': '5'},
+             'Et6': {'status': 'connected', 'vlan': '6'},
+             'Et7': {'status': 'connected', 'vlan': '7'},
+             'Ma1': {'status': 'disabled', 'vlan': 'routed'}},
+ 'arista4': {'Et1': {'status': 'connected', 'vlan': '1'},
+             'Et2': {'status': 'connected', 'vlan': '2'},
+             'Et3': {'status': 'connected', 'vlan': '3'},
+             'Et4': {'status': 'connected', 'vlan': '4'},
+             'Et5': {'status': 'connected', 'vlan': '5'},
+             'Et6': {'status': 'connected', 'vlan': '6'},
+             'Et7': {'status': 'connected', 'vlan': '7'},
+             'Ma1': {'status': 'disabled', 'vlan': 'routed'}}}
+The program finished and will be restarted
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(1)<module>()
+----> 1 from nornir import InitNornir
+      2 from nornir.core.filter import F
+      3 from nornir_netmiko import netmiko_send_command
+      4 from pprint import pprint
+      5 import ipdb
+
+(Pdbr)
+===========================================================================
+
+AggregatedResult (netmiko_send_command): {'arista1': MultiResult: [Result: "netmiko_send_command"], 'arista2': MultiResult: [Result: "netmiko_send_command"], 'arista3': MultiResult: [Result: "netmiko_send_command"], 'arista4': MultiResult: [Result: "netmiko_send_command"]}
+
+{'arista1': {'Et1': {'status': 'connected', 'vlan': '1'},
+             'Et2': {'status': 'connected', 'vlan': '2'},
+             'Et3': {'status': 'connected', 'vlan': '3'},
+             'Et4': {'status': 'connected', 'vlan': '4'},
+             'Et5': {'status': 'connected', 'vlan': '5'},
+             'Et6': {'status': 'connected', 'vlan': '6'},
+             'Et7': {'status': 'connected', 'vlan': '7'},
+             'Ma1': {'status': 'disabled', 'vlan': 'routed'}},
+ 'arista2': {'Et1': {'status': 'connected', 'vlan': '1'},
+             'Et2': {'status': 'connected', 'vlan': '2'},
+             'Et3': {'status': 'connected', 'vlan': '3'},
+             'Et4': {'status': 'connected', 'vlan': '4'},
+             'Et5': {'status': 'connected', 'vlan': '5'},
+             'Et6': {'status': 'connected', 'vlan': '6'},
+             'Et7': {'status': 'connected', 'vlan': '7'},
+             'Ma1': {'status': 'disabled', 'vlan': 'routed'}},
+ 'arista3': {'Et1': {'status': 'connected', 'vlan': '1'},
+             'Et2': {'status': 'connected', 'vlan': '2'},
+             'Et3': {'status': 'connected', 'vlan': '3'},
+             'Et4': {'status': 'connected', 'vlan': '4'},
+             'Et5': {'status': 'connected', 'vlan': '5'},
+             'Et6': {'status': 'connected', 'vlan': '6'},
+             'Et7': {'status': 'connected', 'vlan': '7'},
+             'Ma1': {'status': 'disabled', 'vlan': 'routed'}},
+ 'arista4': {'Et1': {'status': 'connected', 'vlan': '1'},
+             'Et2': {'status': 'connected', 'vlan': '2'},
+             'Et3': {'status': 'connected', 'vlan': '3'},
+             'Et4': {'status': 'connected', 'vlan': '4'},
+             'Et5': {'status': 'connected', 'vlan': '5'},
+             'Et6': {'status': 'connected', 'vlan': '6'},
+             'Et7': {'status': 'connected', 'vlan': '7'},
+             'Ma1': {'status': 'disabled', 'vlan': 'routed'}}}
+The program finished and will be restarted
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(1)<module>()
+----> 1 from nornir import InitNornir
+      2 from nornir.core.filter import F
+      3 from nornir_netmiko import netmiko_send_command
+      4 from pprint import pprint
+      5 import ipdb
+
+
+[2]+  Stopped                 python -m pdbr ex4.py
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ python -m ipdb ex4.py
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(1)<module>()
+----> 1 from nornir import InitNornir
+      2 from nornir.core.filter import F
+      3 from nornir_netmiko import netmiko_send_command
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(2)<module>()
+      1 from nornir import InitNornir
+----> 2 from nornir.core.filter import F
+      3 from nornir_netmiko import netmiko_send_command
+
+ipdb> list
+      1 from nornir import InitNornir
+----> 2 from nornir.core.filter import F
+      3 from nornir_netmiko import netmiko_send_command
+      4 from pprint import pprint
+      5 import ipdb
+      6
+      7
+      8 nr = InitNornir(config_file="config.yaml")
+      9 #eos = F(groups__contains = "eos")
+     10 #AGG = F(role="AGG")
+     11 #WAN_filt = F(role="WAN")
+
+ipdb> list 30,41
+     30
+     31 def eos_data(inventory):
+     32
+     33     eos = F(groups__contains = "eos")
+     34     nr = inventory.filter(eos)
+     35
+     36     #ipdb.set_trace()
+     37     result = nr.run(task=netmiko_send_command, command_string="show interface status", use_textfsm=True)
+     38
+     39     pprint(result)
+     40     print()
+     41     switch_table = {}
+
+ipdb> list 10
+      5 import ipdb
+      6
+      7
+      8 nr = InitNornir(config_file="config.yaml")
+      9 #eos = F(groups__contains = "eos")
+     10 #AGG = F(role="AGG")
+     11 #WAN_filt = F(role="WAN")
+     12 #wifi_filt = F(site_details__wifi_password__contains="racecar")
+     13 #nr = nr.filter(WAN_filt & wifi_filt)
+     14
+     15
+
+ipdb> list 10,20
+     10 #AGG = F(role="AGG")
+     11 #WAN_filt = F(role="WAN")
+     12 #wifi_filt = F(site_details__wifi_password__contains="racecar")
+     13 #nr = nr.filter(WAN_filt & wifi_filt)
+     14
+     15
+     16 def eos_filter(inventory):
+     17
+     18     eos = F(groups__contains = "eos")
+     19     nr = inventory.filter(eos)
+     20
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(3)<module>()
+      2 from nornir.core.filter import F
+----> 3 from nornir_netmiko import netmiko_send_command
+      4 from pprint import pprint
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(4)<module>()
+      3 from nornir_netmiko import netmiko_send_command
+----> 4 from pprint import pprint
+      5 import ipdb
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(5)<module>()
+      4 from pprint import pprint
+----> 5 import ipdb
+      6
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(8)<module>()
+      7
+----> 8 nr = InitNornir(config_file="config.yaml")
+      9 #eos = F(groups__contains = "eos")
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(16)<module>()
+     15
+---> 16 def eos_filter(inventory):
+     17
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(31)<module>()
+     30
+---> 31 def eos_data(inventory):
+     32
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(61)<module>()
+     60
+---> 61 if __name__ == "__main__":
+     62     #eos_filter(nr)
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(63)<module>()
+     62     #eos_filter(nr)
+---> 63     print("=" * 75)
+     64     print()
+
+ipdb> n
+===========================================================================
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(64)<module>()
+     63     print("=" * 75)
+---> 64     print()
+     65     eos_data(nr)
+
+ipdb> n
+
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(65)<module>()
+     63     print("=" * 75)
+     64     print()
+---> 65     eos_data(nr)
+
+ipdb> s
+--Call--
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(31)eos_data()
+     30
+---> 31 def eos_data(inventory):
+     32
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(33)eos_data()
+     32
+---> 33     eos = F(groups__contains = "eos")
+     34     nr = inventory.filter(eos)
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(34)eos_data()
+     33     eos = F(groups__contains = "eos")
+---> 34     nr = inventory.filter(eos)
+     35
+
+ipdb> up
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(65)<module>()
+     63     print("=" * 75)
+     64     print()
+---> 65     eos_data(nr)
+
+ipdb> s
+--Call--
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/__init__.py(79)filter()
+     78
+---> 79     def filter(self, *args: Any, **kwargs: Any) -> Nornir:
+     80         """
+
+ipdb> s
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/__init__.py(86)filter()
+     85         """
+---> 86         b = Nornir(**self._clone_parameters())
+     87         b.inventory = self.inventory.filter(*args, **kwargs)
+
+ipdb>
+--Call--
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/__init__.py(179)_clone_parameters()
+    178
+--> 179     def _clone_parameters(self) -> builtins.dict[str, Any]:
+    180         return {
+
+ipdb> up
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/__init__.py(86)filter()
+     85         """
+---> 86         b = Nornir(**self._clone_parameters())
+     87         b.inventory = self.inventory.filter(*args, **kwargs)
+
+ipdb> up
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(34)eos_data()
+     33     eos = F(groups__contains = "eos")
+---> 34     nr = inventory.filter(eos)
+     35
+
+ipdb> nr
+<nornir.core.Nornir object at 0x7f9303ff56d0>
+ipdb> print(nr)
+<nornir.core.Nornir object at 0x7f9303ff56d0>
+ipdb> nr.inventory.hosts
+{'cisco3': Host: cisco3, 'cisco4': Host: cisco4, 'nxos1': Host: nxos1, 'nxos2': Host: nxos2, 'arista1': Host: arista1, 'arista2': Host: arista2, 'arista3': Host: arista3, 'arista4': Host: arista4, 'srx2': Host: srx2}
+ipdb> !pprint(nr.inventory.hosts)
+{'arista1': Host: arista1,
+ 'arista2': Host: arista2,
+ 'arista3': Host: arista3,
+ 'arista4': Host: arista4,
+ 'cisco3': Host: cisco3,
+ 'cisco4': Host: cisco4,
+ 'nxos1': Host: nxos1,
+ 'nxos2': Host: nxos2,
+ 'srx2': Host: srx2}
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(37)eos_data()
+     36     #ipdb.set_trace()
+---> 37     result = nr.run(task=netmiko_send_command, command_string="show interface status", use_textfsm=True)
+     38
+
+ipdb> nr
+<nornir.core.Nornir object at 0x7f930cdd2e10>
+ipdb> nr.inventory.host
+*** AttributeError: 'Inventory' object has no attribute 'host'
+ipdb> nr.inventory.hosts
+{'arista1': Host: arista1, 'arista2': Host: arista2, 'arista3': Host: arista3, 'arista4': Host: arista4}
+ipdb> !temp = 'test'
+ipdb> temp
+'test'
+ipdb>
+'test'
+ipdb>
+
+(py3_venv) [niroshen@norn19a ex4]$ python -m ipdb ex4.py
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(1)<module>()
+----> 1 from nornir import InitNornir
+      2 from nornir.core.filter import F
+      3 from nornir_netmiko import netmiko_send_command
+
+ipdb> break 34
+Breakpoint 1 at /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py:34
+ipdb> c
+===========================================================================
+
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(34)eos_data()
+     33     eos = F(groups__contains = "eos")
+1--> 34     nr = inventory.filter(eos)
+     35
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(37)eos_data()
+     36     #ipdb.set_trace()
+---> 37     result = nr.run(task=netmiko_send_command, command_string="show interface status", use_textfsm=True)
+     38
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(39)eos_data()
+     38
+---> 39     pprint(result)
+     40     print()
+
+ipdb> n
+AggregatedResult (netmiko_send_command): {'arista1': MultiResult: [Result: "netmiko_send_command"], 'arista2': MultiResult: [Result: "netmiko_send_command"], 'arista3': MultiResult: [Result: "netmiko_send_command"], 'arista4': MultiResult: [Result: "netmiko_send_command"]}
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(40)eos_data()
+     39     pprint(result)
+---> 40     print()
+     41     switch_table = {}
+
+ipdb> n
+
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(41)eos_data()
+     40     print()
+---> 41     switch_table = {}
+     42     for switch,data in result.items():
+
+ipdb> list
+     36     #ipdb.set_trace()
+     37     result = nr.run(task=netmiko_send_command, command_string="show interface status", use_textfsm=True)
+     38
+     39     pprint(result)
+     40     print()
+---> 41     switch_table = {}
+     42     for switch,data in result.items():
+     43         switch_table[switch] = {}
+     44         for d in data[0].result:
+     45             #ipdb.set_trace()
+     46             intf_name = d['port']
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(42)eos_data()
+     41     switch_table = {}
+---> 42     for switch,data in result.items():
+     43         switch_table[switch] = {}
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(43)eos_data()
+     42     for switch,data in result.items():
+---> 43         switch_table[switch] = {}
+     44         for d in data[0].result:
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(44)eos_data()
+     43         switch_table[switch] = {}
+---> 44         for d in data[0].result:
+     45             #ipdb.set_trace()
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(46)eos_data()
+     45             #ipdb.set_trace()
+---> 46             intf_name = d['port']
+     47             port_details = {}
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(47)eos_data()
+     46             intf_name = d['port']
+---> 47             port_details = {}
+     48             port_details['status'] = d['status']
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(48)eos_data()
+     47             port_details = {}
+---> 48             port_details['status'] = d['status']
+     49             port_details['vlan'] = d['vlan_id']
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(49)eos_data()
+     48             port_details['status'] = d['status']
+---> 49             port_details['vlan'] = d['vlan_id']
+     50             switch_table[switch][intf_name] = port_details
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(50)eos_data()
+     49             port_details['vlan'] = d['vlan_id']
+---> 50             switch_table[switch][intf_name] = port_details
+     51     pprint(switch_table)
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(44)eos_data()
+     43         switch_table[switch] = {}
+---> 44         for d in data[0].result:
+     45             #ipdb.set_trace()
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(46)eos_data()
+     45             #ipdb.set_trace()
+---> 46             intf_name = d['port']
+     47             port_details = {}
+
+ipdb> "pprint(switch_table)
+*** SyntaxError: unterminated string literal (detected at line 1)
+ipdb> !pprint(switch_table)
+{'arista1': {'Et1': {'status': 'connected', 'vlan': '1'}}}
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(47)eos_data()
+     46             intf_name = d['port']
+---> 47             port_details = {}
+     48             port_details['status'] = d['status']
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(48)eos_data()
+     47             port_details = {}
+---> 48             port_details['status'] = d['status']
+     49             port_details['vlan'] = d['vlan_id']
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(49)eos_data()
+     48             port_details['status'] = d['status']
+---> 49             port_details['vlan'] = d['vlan_id']
+     50             switch_table[switch][intf_name] = port_details
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(50)eos_data()
+     49             port_details['vlan'] = d['vlan_id']
+---> 50             switch_table[switch][intf_name] = port_details
+     51     pprint(switch_table)
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(44)eos_data()
+     43         switch_table[switch] = {}
+---> 44         for d in data[0].result:
+     45             #ipdb.set_trace()
+
+ipdb> !pprint(switch_table)
+{'arista1': {'Et1': {'status': 'connected', 'vlan': '1'},
+             'Et2': {'status': 'connected', 'vlan': '2'}}}
+ipdb> clear 1
+Deleted breakpoint 1 at /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py:34
+ipdb> c
+{'arista1': {'Et1': {'status': 'connected', 'vlan': '1'},
+             'Et2': {'status': 'connected', 'vlan': '2'},
+             'Et3': {'status': 'connected', 'vlan': '3'},
+             'Et4': {'status': 'connected', 'vlan': '4'},
+             'Et5': {'status': 'connected', 'vlan': '5'},
+             'Et6': {'status': 'connected', 'vlan': '6'},
+             'Et7': {'status': 'connected', 'vlan': '7'},
+             'Ma1': {'status': 'disabled', 'vlan': 'routed'}},
+ 'arista2': {'Et1': {'status': 'connected', 'vlan': '1'},
+             'Et2': {'status': 'connected', 'vlan': '2'},
+             'Et3': {'status': 'connected', 'vlan': '3'},
+             'Et4': {'status': 'connected', 'vlan': '4'},
+             'Et5': {'status': 'connected', 'vlan': '5'},
+             'Et6': {'status': 'connected', 'vlan': '6'},
+             'Et7': {'status': 'connected', 'vlan': '7'},
+             'Ma1': {'status': 'disabled', 'vlan': 'routed'}},
+ 'arista3': {'Et1': {'status': 'connected', 'vlan': '1'},
+             'Et2': {'status': 'connected', 'vlan': '2'},
+             'Et3': {'status': 'connected', 'vlan': '3'},
+             'Et4': {'status': 'connected', 'vlan': '4'},
+             'Et5': {'status': 'connected', 'vlan': '5'},
+             'Et6': {'status': 'connected', 'vlan': '6'},
+             'Et7': {'status': 'connected', 'vlan': '7'},
+             'Ma1': {'status': 'disabled', 'vlan': 'routed'}},
+ 'arista4': {'Et1': {'status': 'connected', 'vlan': '1'},
+             'Et2': {'status': 'connected', 'vlan': '2'},
+             'Et3': {'status': 'connected', 'vlan': '3'},
+             'Et4': {'status': 'connected', 'vlan': '4'},
+             'Et5': {'status': 'connected', 'vlan': '5'},
+             'Et6': {'status': 'connected', 'vlan': '6'},
+             'Et7': {'status': 'connected', 'vlan': '7'},
+             'Ma1': {'status': 'disabled', 'vlan': 'routed'}}}
+The program finished and will be restarted
+> /home/niroshen/kirk-nor-notes/class3/exercises/ex4/ex4.py(1)<module>()
+----> 1 from nornir import InitNornir
+      2 from nornir.core.filter import F
+      3 from nornir_netmiko import netmiko_send_command
+
+ipdb> exit
+(py3_venv) [niroshen@norn19a ex4]$
+
