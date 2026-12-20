@@ -4,8 +4,8 @@ from nornir import InitNornir
 def my_task(task, my_str):
     print(task.host)
     #print(task.group)
-    #import pdbr
-    #pdbr.set_trace()
+    import pdbr
+    pdbr.set_trace()
     print(f"{my_str} Hello, World!")
 
 

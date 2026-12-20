@@ -1,0 +1,4 @@
+2026-12-20 00:51:41,695 -  nornir.core -     INFO -        run() - Running task 'netmiko_send_config' with args {'config_commands': ['interface loopback90', 'ip address 172.31.90.1/32']} on 1 hosts
+2026-12-20 00:58:29,126 -  nornir.core -     INFO -        run() - Running task 'custom_config' with args {} on 1 hosts
+2026-12-20 01:00:51,799 -  nornir.core -     INFO -        run() - Running task 'custom_config' with args {} on 2 hosts
+2026-12-20 01:05:58,046 -  nornir.core -     INFO -        run() - Running task 'custom_config' with args {} on 2 hosts

@@ -1,0 +1,76 @@
+2026-12-19 23:41:16,186 -  nornir.core -     INFO -        run() - Running task 'file_copy' with args {} on 2 hosts
+2026-12-19 23:48:25,077 -  nornir.core -     INFO -        run() - Running task 'file_copy' with args {} on 2 hosts
+2026-12-19 23:48:27,660 - nornir.core.task -    ERROR -      start() - Host 'cisco3': task 'netmiko_file_transfer' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_netmiko/tasks/netmiko_file_transfer.py", line 26, in netmiko_file_transfer
+    scp_result = file_transfer(
+                 ^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/scp_functions.py", line 121, in file_transfer
+    with TransferClass(**scp_args) as scp_transfer:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 646, in FileTransfer
+    return FileTransferClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/scp_handler.py", line 109, in __init__
+    self.source_md5 = self.file_md5(source_file) if hash_supported else None
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/scp_handler.py", line 333, in file_md5
+    with open(file_name, "rb") as f:
+         ^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'ios/test_file4.txt'
+
+2026-12-19 23:48:27,661 - nornir.core.task -    ERROR -      start() - Host 'cisco3': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/netmiko_file_copy/test_copy1.py", line 17, in file_copy
+    results = task.run(
+              ^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 177, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: netmiko_file_transfer (failed)
+
+
+2026-12-19 23:48:29,758 - nornir.core.task -    ERROR -      start() - Host 'cisco4': task 'netmiko_file_transfer' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_netmiko/tasks/netmiko_file_transfer.py", line 26, in netmiko_file_transfer
+    scp_result = file_transfer(
+                 ^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/scp_functions.py", line 121, in file_transfer
+    with TransferClass(**scp_args) as scp_transfer:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 646, in FileTransfer
+    return FileTransferClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/scp_handler.py", line 109, in __init__
+    self.source_md5 = self.file_md5(source_file) if hash_supported else None
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/scp_handler.py", line 333, in file_md5
+    with open(file_name, "rb") as f:
+         ^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'ios/test_file4.txt'
+
+2026-12-19 23:48:29,759 - nornir.core.task -    ERROR -      start() - Host 'cisco4': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/netmiko_file_copy/test_copy1.py", line 17, in file_copy
+    results = task.run(
+              ^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 177, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: netmiko_file_transfer (failed)
+
+
+2026-12-19 23:49:19,444 -  nornir.core -     INFO -        run() - Running task 'file_copy' with args {} on 2 hosts
+2026-12-19 23:49:38,129 -  nornir.core -     INFO -        run() - Running task 'file_copy' with args {} on 2 hosts
+2026-12-20 00:38:21,972 -  nornir.core -     INFO -        run() - Running task 'file_copy' with args {} on 9 hosts
+2026-12-20 00:48:05,784 -  nornir.core -     INFO -        run() - Running task 'file_copy' with args {} on 1 hosts
