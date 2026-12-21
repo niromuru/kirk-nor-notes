@@ -25,6 +25,11 @@ def main():
     # import pdbr
     # pdbr.set_trace()
 
+    result = arista1.run(task=napalm_configure, configuration="no interface loopback123")
+    print_result(result)
+    result = arista2.run(task=napalm_configure, configuration="no interface loopback123")
+    print_result(result)
+
     result = arista1.run(task=napalm_configure, configuration=arista1_loopback)
     print_result(result)
 
@@ -34,6 +39,16 @@ def main():
     # Commenting out the "failure" test
     # result = arista1.run(task=napalm_configure, configuration=test_loopback)
     # print_result(result)
+
+    #result = arista1.run(task=napalm_configure, configuration="no interface loopback123")
+    #print_result(result)
+    result = arista2.run(task=napalm_configure, configuration="no interface loopback123")
+    print_result(result)
+    
+    result = arista2.run(
+        task=napalm_configure, configuration=arista2_loopback, dry_run=True
+    )
+    print_result(result)
 
     result = arista2.run(
         task=napalm_configure, configuration=arista2_loopback, dry_run=False
