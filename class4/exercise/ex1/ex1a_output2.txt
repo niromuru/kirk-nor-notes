@@ -1,0 +1,670 @@
+niroshen@norn19a.lasthop.io's password:
+    ┌──────────────────────────────────────────────────────────────────────┐
+    │                 • MobaXterm Personal Edition v26.2 •                 │
+    │               (SSH client, X server and network tools)               │
+    │                                                                      │
+    │ ⮞ SSH session to niroshen@norn19a.lasthop.io                         │
+    │   • Direct SSH      :  ✓                                             │
+    │   • SSH compression :  ✓                                             │
+    │   • SSH-browser     :  ✓                                             │
+    │   • X11-forwarding  :  ✗  (disabled or not supported by server)      │
+    │                                                                      │
+    │ ⮞ For more info, ctrl+click on help or visit our website.            │
+    └──────────────────────────────────────────────────────────────────────┘
+
+Updates Information Summary: available
+    1 Security notice(s)
+        1 Important Security notice(s)
+Security: kernel-1:6.1.193-244.422.amzn2023.x86_64 is an installed security update
+Security: kernel-1:6.1.193-244.421.amzn2023.x86_64 is the currently running version
+Run "sudo dnf update" to apply all updates.
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+Last login: Wed Dec 23 21:16:37 2026 from 62.56.17.140
+(py3_venv) [niroshen@norn19a ~]$
+(py3_venv) [niroshen@norn19a ~]$
+(py3_venv) [niroshen@norn19a ~]$
+(py3_venv) [niroshen@norn19a ~]$ cd kirk-nor-notes/class4/exercise/ex1/
+(py3_venv) [niroshen@norn19a ex1]$ vi kirk_ex1a.py
+(py3_venv) [niroshen@norn19a ex1]$ python kirk_ex1a.py
+
+----------------------------------------
+cisco3: cisco3 uptime is 32 weeks, 7 hours, 9 minutes
+----------------------------------------
+
+
+----------------------------------------
+cisco4: cisco4 uptime is 2 years, 29 weeks, 4 days, 8 hours, 59 minutes
+----------------------------------------
+
+
+----------------------------------------
+nxos1: Kernel uptime is 569 day(s), 4 hour(s), 56 minute(s), 49 second(s)
+
+----------------------------------------
+
+
+----------------------------------------
+nxos2: Kernel uptime is 569 day(s), 4 hour(s), 16 minute(s), 23 second(s)
+
+----------------------------------------
+
+
+----------------------------------------
+arista1: Uptime: 147 weeks, 0 days, 14 hours and 10 minutes
+----------------------------------------
+
+
+----------------------------------------
+arista2: Uptime: 147 weeks, 0 days, 14 hours and 8 minutes
+----------------------------------------
+
+
+----------------------------------------
+arista3: Uptime: 147 weeks, 0 days, 14 hours and 6 minutes
+----------------------------------------
+
+
+----------------------------------------
+arista4: Uptime: 147 weeks, 0 days, 14 hours and 4 minutes
+----------------------------------------
+
+
+----------------------------------------
+srx2: System booted: 2024-02-28 07:29:03 PST (147w0d 14:13 ago)
+
+----------------------------------------
+
+(py3_venv) [niroshen@norn19a ex1]$ vi ex1a.py
+(py3_venv) [niroshen@norn19a ex1]$ python ex1a.py
+cisco3
+--------------------------------------------------
+ran command
+
+cisco3 uptime is 32 weeks, 7 hours, 10 minutes
+
+cisco4
+--------------------------------------------------
+ran command
+
+cisco4 uptime is 2 years, 29 weeks, 4 days, 9 hours, 0 minutes
+
+nxos1
+--------------------------------------------------
+ran command
+
+Kernel uptime is 569 day(s), 4 hour(s), 57 minute(s), 55 second(s)
+
+
+nxos2
+--------------------------------------------------
+ran command
+
+Kernel uptime is 569 day(s), 4 hour(s), 17 minute(s), 18 second(s)
+
+
+arista1
+--------------------------------------------------
+ran command
+
+Uptime: 147 weeks, 0 days, 14 hours and 11 minutes
+
+arista2
+--------------------------------------------------
+ran command
+
+Uptime: 147 weeks, 0 days, 14 hours and 9 minutes
+
+arista3
+--------------------------------------------------
+ran command
+
+Uptime: 147 weeks, 0 days, 14 hours and 7 minutes
+
+arista4
+--------------------------------------------------
+ran command
+
+Uptime: 147 weeks, 0 days, 14 hours and 5 minutes
+
+srx2
+--------------------------------------------------
+ran command
+
+System booted: 2024-02-28 07:29:03 PST (147w0d 14:14 ago)
+
+
+(py3_venv) [niroshen@norn19a ex1]$ vi ex1a.py
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$ vi ex1a.py
+(py3_venv) [niroshen@norn19a ex1]$ python ex1a.py
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py(32)main()
+     30     #nr = nr.filter(name="srx2")
+     31     import pdbr; pdbr.set_trace()
+---> 32     result = nr.run(task=my_task)
+     33     #print(result.host)
+     34     #import pdbr; pdbr.set_trace()
+
+(Pdbr) s
+--Call--
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/__init__.py(90)run()
+     88         return b
+     89
+---> 90     def run(
+     91         self,
+     92         task: Callable[..., Any],
+
+(Pdbr) up
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py(32)main()
+     30     #nr = nr.filter(name="srx2")
+     31     import pdbr; pdbr.set_trace()
+---> 32     result = nr.run(task=my_task)
+     33     #print(result.host)
+     34     #import pdbr; pdbr.set_trace()
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py(35)main()
+     33     #print(result.host)
+     34     #import pdbr; pdbr.set_trace()
+---> 35     for k, v in result.items():
+     36         print(k)
+     37         print("-" * 50)
+
+(Pdbr) dir()
+['nr', 'pdbr', 'result']
+(Pdbr) result
+AggregatedResult (my_task): {'cisco3': MultiResult: [Result: "my_task", Result: "netmiko_send_command"], 'cisco4': MultiResult: [Result: "my_task", Result: "netmiko_send_command"], 'nxos1':
+MultiResult: [Result: "my_task", Result: "netmiko_send_command"], 'nxos2': MultiResult: [Result: "my_task", Result: "netmiko_send_command"], 'arista1': MultiResult: [Result: "my_task", Result:
+"netmiko_send_command"], 'arista2': MultiResult: [Result: "my_task", Result: "netmiko_send_command"], 'arista3': MultiResult: [Result: "my_task", Result: "netmiko_send_command"], 'arista4':
+MultiResult: [Result: "my_task", Result: "netmiko_send_command"], 'srx2': MultiResult: [Result: "my_task", Result: "netmiko_send_command"]}
+(Pdbr) exit
+Traceback (most recent call last):
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py", line 47, in <module>
+    main()
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py", line 35, in main
+    for k, v in result.items():
+                ^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+                      ^^^^^^^^^^^^^
+bdb.BdbQuit
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$ vi ex1a.py
+(py3_venv) [niroshen@norn19a ex1]$ python ex1a.py
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py(22)my_task()
+-> return Result(host=task.host, changed=changed, failed=False, result="ran command", task_result=task_result)
+(Pdb) > /home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py(22)my_task()
+-> return Result(host=task.host, changed=changed, failed=False, result="ran command", task_result=task_result)
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py(22)my_task()
+-> return Result(host=task.host, changed=changed, failed=False, result="ran command", task_result=task_result)
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py(22)my_task()
+-> return Result(host=task.host, changed=changed, failed=False, result="ran command", task_result=task_result)
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py(22)my_task()
+-> return Result(host=task.host, changed=changed, failed=False, result="ran command", task_result=task_result)
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py(22)my_task()
+-> return Result(host=task.host, changed=changed, failed=False, result="ran command", task_result=task_result)
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py(22)my_task()
+-> return Result(host=task.host, changed=changed, failed=False, result="ran command", task_result=task_result)
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py(22)my_task()
+-> return Result(host=task.host, changed=changed, failed=False, result="ran command", task_result=task_result)
+Traceback (most recent call last):
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py", line 48, in <module>
+    main()
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py", line 33, in main
+    result = nr.run(task=my_task)
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/__init__.py", line 148, in run
+    result = self.runner.run(run_task, run_on)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/plugins/runners/__init__.py", line 38, in run
+    with ThreadPoolExecutor(self.num_workers) as pool:
+  File "/usr/lib64/python3.11/concurrent/futures/_base.py", line 647, in __exit__
+    self.shutdown(wait=True)
+  File "/usr/lib64/python3.11/concurrent/futures/thread.py", line 235, in shutdown
+    t.join()
+  File "/usr/lib64/python3.11/threading.py", line 1119, in join
+    self._wait_for_tstate_lock()
+  File "/usr/lib64/python3.11/threading.py", line 1139, in _wait_for_tstate_lock
+    if lock.acquire(block, timeout):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py(22)my_task()
+-> return Result(host=task.host, changed=changed, failed=False, result="ran command", task_result=task_result)
+Exception ignored in: <module 'threading' from '/usr/lib64/python3.11/threading.py'>
+Traceback (most recent call last):
+  File "/usr/lib64/python3.11/threading.py", line 1568, in _shutdown
+    atexit_call()
+  File "/usr/lib64/python3.11/concurrent/futures/thread.py", line 31, in _python_exit
+    t.join()
+  File "/usr/lib64/python3.11/threading.py", line 1119, in join
+    self._wait_for_tstate_lock()
+  File "/usr/lib64/python3.11/threading.py", line 1139, in _wait_for_tstate_lock
+    if lock.acquire(block, timeout):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt:
+
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$ vi ex1a.py
+(py3_venv) [niroshen@norn19a ex1]$ vi ex1a.py
+(py3_venv) [niroshen@norn19a ex1]$ ipython
+Python 3.11.18 (main, Nov 30 2026, 00:00:00) [GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]
+Type 'copyright', 'credits' or 'license' for more information
+IPython 7.31.1 -- An enhanced Interactive Python. Type '?' for help.
+
+In [1]: from nornir import InitNornir
+   ...: from nornir.core.task import Result
+   ...: from nornir_utils.plugins.functions import print_result
+   ...: from nornir_netmiko import netmiko_send_command
+
+In [2]: nr = InitNornir(
+   ...:     config_file="config.yaml",
+   ...:     logging={"enabled": False},
+   ...:     runner={"plugin": "threaded", "options": {"num_workers": 15}},
+   ...: )
+
+In [3]: nr
+Out[3]: <nornir.core.Nornir at 0x7f4df5767f90>
+
+In [4]: exit
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$ vi ex1a.py
+(py3_venv) [niroshen@norn19a ex1]$ python ex1a.py
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py(21)my_task()
+     19     # avoid entering the pdbr while parallel or multi thread option is enabled on nornir runner.
+     20     import pdbr; pdbr.set_trace()
+---> 21     return Result(host=task.host, changed=changed, failed=False, result="ran command", task_result=task_result)
+     22
+     23
+
+(Pdbr) dir()
+['changed', 'cmd', 'cmd_mapper', 'host', 'pdbr', 'platform', 'task', 'task_result']
+(Pdbr) platform
+'ios'
+(Pdbr) host.platform
+'ios'
+(Pdbr) dir(host)
+[
+    '__bool__',
+    '__class__',
+    '__delattr__',
+    '__dir__',
+    '__doc__',
+    '__eq__',
+    '__format__',
+    '__ge__',
+    '__getattribute__',
+    '__getitem__',
+    '__getstate__',
+    '__gt__',
+    '__hash__',
+    '__init__',
+    '__init_subclass__',
+    '__iter__',
+    '__le__',
+    '__len__',
+    '__lt__',
+    '__module__',
+    '__ne__',
+    '__new__',
+    '__reduce__',
+    '__reduce_ex__',
+    '__repr__',
+    '__setattr__',
+    '__setitem__',
+    '__sizeof__',
+    '__slots__',
+    '__str__',
+    '__subclasshook__',
+    '_get_connection_options_recursively',
+    '_has_parent_group_by_name',
+    '_has_parent_group_by_object',
+    'close_connection',
+    'close_connections',
+    'connection_options',
+    'connections',
+    'data',
+    'defaults',
+    'dict',
+    'extended_data',
+    'extended_groups',
+    'get',
+    'get_connection',
+    'get_connection_parameters',
+    'groups',
+    'has_parent_group',
+    'hostname',
+    'items',
+    'keys',
+    'name',
+    'open_connection',
+    'password',
+    'platform',
+    'port',
+    'schema',
+    'username',
+    'values'
+]
+(Pdbr) host.name
+'cisco3'
+(Pdbr) dir()
+['changed', 'cmd', 'cmd_mapper', 'host', 'pdbr', 'platform', 'task', 'task_result']
+(Pdbr) task.host
+Host: cisco3
+(Pdbr) host.username
+'pyclass'
+(Pdbr) host.platform
+'ios'
+(Pdbr) type(host.platform)
+<class 'str'>
+(Pdbr) exit
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py(21)my_task()
+     19     # avoid entering the pdbr while parallel or multi thread option is enabled on nornir runner.
+     20     import pdbr; pdbr.set_trace()
+---> 21     return Result(host=task.host, changed=changed, failed=False, result="ran command", task_result=task_result)
+     22
+     23
+
+(Pdbr)
+(Pdbr) quit
+
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py(21)my_task()
+     19     # avoid entering the pdbr while parallel or multi thread option is enabled on nornir runner.
+     20     import pdbr; pdbr.set_trace()
+---> 21     return Result(host=task.host, changed=changed, failed=False, result="ran command", task_result=task_result)
+     22
+     23
+
+(Pdbr)
+(Pdbr) h
+
+Documented commands (type help <topic>):
+========================================
+EOF        cont      help        log       q                source     up
+a          context   i           longlist  quit             sql        v
+alias      continue  ia          n         r                src        varstree
+args       d         ignore      next      restart          step       vt
+b          debug     inspect     p         return           syn        w
+break      diff      inspectall  pdef      retval           syntax     whatis
+bt         disable   interact    pdoc      run              tbreak     where
+c          display   j           pfile     rv               u          whereami
+cl         down      jump        pinfo     s                unalias
+clear      enable    l           pinfo2    search           undisplay
+commands   exit      list        pp        skip_hidden      unt
+condition  h         ll          psource   skip_predicates  until
+
+Miscellaneous help topics:
+==========================
+exec  pdb
+
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Visit https://github.com/cansarigol/pdbr for more!                                                                                                                                             │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+(Pdbr) quit()
+
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py(21)my_task()
+     19     # avoid entering the pdbr while parallel or multi thread option is enabled on nornir runner.
+     20     import pdbr; pdbr.set_trace()
+---> 21     return Result(host=task.host, changed=changed, failed=False, result="ran command", task_result=task_result)
+     22
+     23
+
+(Pdbr)
+
+[1]+  Stopped                 python ex1a.py
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$ vi ex1a.py
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$ python ex1a.py
+Host 'cisco4': task 'my_task' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py", line 16, in my_task
+    platform = host.platform
+               ^^^^
+NameError: name 'host' is not defined
+
+Host 'cisco3': task 'my_task' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py", line 16, in my_task
+    platform = host.platform
+               ^^^^
+NameError: name 'host' is not defined
+
+Host 'nxos1': task 'my_task' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py", line 16, in my_task
+    platform = host.platform
+               ^^^^
+NameError: name 'host' is not defined
+
+Host 'arista1': task 'my_task' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py", line 16, in my_task
+    platform = host.platform
+               ^^^^
+NameError: name 'host' is not defined
+
+Host 'arista2': task 'my_task' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py", line 16, in my_task
+    platform = host.platform
+               ^^^^
+NameError: name 'host' is not defined
+
+Host 'nxos2': task 'my_task' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py", line 16, in my_task
+    platform = host.platform
+               ^^^^
+NameError: name 'host' is not defined
+
+Host 'arista3': task 'my_task' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py", line 16, in my_task
+    platform = host.platform
+               ^^^^
+NameError: name 'host' is not defined
+
+Host 'arista4': task 'my_task' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py", line 16, in my_task
+    platform = host.platform
+               ^^^^
+NameError: name 'host' is not defined
+
+Host 'srx2': task 'my_task' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py", line 16, in my_task
+    platform = host.platform
+               ^^^^
+NameError: name 'host' is not defined
+
+cisco3
+--------------------------------------------------
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py", line 16, in my_task
+    platform = host.platform
+               ^^^^
+NameError: name 'host' is not defined
+
+
+Traceback (most recent call last):
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py", line 48, in <module>
+    main()
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex1/ex1a.py", line 41, in main
+    print(v[0].task_result[0].result)
+          ^^^^^^^^^^^^^^^^
+AttributeError: 'Result' object has no attribute 'task_result'
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$ vi ex1a.py
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$ cat ex1a.py
+from nornir import InitNornir
+from nornir.core.task import Result
+from nornir_utils.plugins.functions import print_result
+from nornir_netmiko import netmiko_send_command
+
+
+def my_task(task):
+    changed = False
+    cmd_mapper = {
+        "ios": "show version | inc uptime",
+        "eos": "show version | inc Uptime",
+        "nxos": "show version | inc uptime",
+        "junos": "show system uptime | match System",
+    }
+    host = task.host
+    platform = host.platform
+    cmd = cmd_mapper[platform]
+    task_result = task.run(task=netmiko_send_command, command_string=cmd)
+    # avoid entering the pdbr while parallel or multi thread option is enabled on nornir runner.
+    #import pdbr; pdbr.set_trace()
+    return Result(host=task.host, changed=changed, failed=False, result="ran command", task_result=task_result)
+
+
+def main():
+    nr = InitNornir(
+        config_file="config.yaml",
+        logging={"enabled": False},
+        #runner={"plugin": "serial"},
+        runner={"plugin": "threaded", "options": {"num_workers": 15}},
+    )
+    #nr = nr.filter(name="srx2")
+    #import pdbr; pdbr.set_trace()
+    result = nr.run(task=my_task)
+    #print(result.host)
+    #import pdbr; pdbr.set_trace()
+    for k, v in result.items():
+        print(k)
+        print("-" * 50)
+        print(v[0].result)
+        print()
+        print(v[0].task_result[0].result)
+        print()
+    #print_result(result)
+
+    #import pdbr; pdbr.set_trace()
+
+if __name__ == "__main__":
+    main()
+
+(py3_venv) [niroshen@norn19a ex1]$ python ex1a.py
+cisco3
+--------------------------------------------------
+ran command
+
+cisco3 uptime is 32 weeks, 7 hours, 36 minutes
+
+cisco4
+--------------------------------------------------
+ran command
+
+cisco4 uptime is 2 years, 29 weeks, 4 days, 9 hours, 26 minutes
+
+nxos1
+--------------------------------------------------
+ran command
+
+Kernel uptime is 569 day(s), 5 hour(s), 24 minute(s), 11 second(s)
+
+
+nxos2
+--------------------------------------------------
+ran command
+
+Kernel uptime is 569 day(s), 4 hour(s), 43 minute(s), 37 second(s)
+
+
+arista1
+--------------------------------------------------
+ran command
+
+Uptime: 147 weeks, 0 days, 14 hours and 37 minutes
+
+arista2
+--------------------------------------------------
+ran command
+
+Uptime: 147 weeks, 0 days, 14 hours and 35 minutes
+
+arista3
+--------------------------------------------------
+ran command
+
+Uptime: 147 weeks, 0 days, 14 hours and 33 minutes
+
+arista4
+--------------------------------------------------
+ran command
+
+Uptime: 147 weeks, 0 days, 14 hours and 31 minutes
+
+srx2
+--------------------------------------------------
+ran command
+
+System booted: 2024-02-28 07:29:03 PST (147w0d 14:40 ago)
+
+
+(py3_venv) [niroshen@norn19a ex1]$ ls
+config.yaml  ex1a.py  ex1a_output.txt  kirk_ex1a.py  my_ver_ex1a.py  nornir.log
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+

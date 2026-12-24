@@ -1,0 +1,1386 @@
+niroshen@norn19a.lasthop.io's password:
+    ┌──────────────────────────────────────────────────────────────────────┐
+    │                 • MobaXterm Personal Edition v26.2 •                 │
+    │               (SSH client, X server and network tools)               │
+    │                                                                      │
+    │ ⮞ SSH session to niroshen@norn19a.lasthop.io                         │
+    │   • Direct SSH      :  ✓                                             │
+    │   • SSH compression :  ✓                                             │
+    │   • SSH-browser     :  ✓                                             │
+    │   • X11-forwarding  :  ✗  (disabled or not supported by server)      │
+    │                                                                      │
+    │ ⮞ For more info, ctrl+click on help or visit our website.            │
+    └──────────────────────────────────────────────────────────────────────┘
+
+Updates Information Summary: available
+    1 Security notice(s)
+        1 Important Security notice(s)
+Security: kernel-1:6.1.193-244.422.amzn2023.x86_64 is an installed security update
+Security: kernel-1:6.1.193-244.421.amzn2023.x86_64 is the currently running version
+Run "sudo dnf update" to apply all updates.
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+Last login: Wed Dec 23 21:39:28 2026 from 62.56.17.140
+(py3_venv) [niroshen@norn19a ~]$
+(py3_venv) [niroshen@norn19a ~]$
+(py3_venv) [niroshen@norn19a ~]$
+(py3_venv) [niroshen@norn19a ~]$ cd kirk-nor-notes/
+(py3_venv) [niroshen@norn19a kirk-nor-notes]$
+(py3_venv) [niroshen@norn19a kirk-nor-notes]$
+(py3_venv) [niroshen@norn19a kirk-nor-notes]$
+(py3_venv) [niroshen@norn19a kirk-nor-notes]$ cd class4/exercise/
+(py3_venv) [niroshen@norn19a exercise]$ ls
+ex1
+(py3_venv) [niroshen@norn19a exercise]$ mkdir ex2
+(py3_venv) [niroshen@norn19a exercise]$ cp ex1/ex1a.py ex2
+(py3_venv) [niroshen@norn19a exercise]$ cp ex1/config.yaml ex2
+(py3_venv) [niroshen@norn19a exercise]$ cd ex2
+(py3_venv) [niroshen@norn19a ex2]$ ls
+config.yaml  ex1a.py
+(py3_venv) [niroshen@norn19a ex2]$ mkdir eos
+(py3_venv) [niroshen@norn19a ex2]$ touch eos/arista_test.txt
+(py3_venv) [niroshen@norn19a ex2]$ vi eos/arista_test.txt
+(py3_venv) [niroshen@norn19a ex2]$ cat eos/arista_test.txt
+arita test file
+(py3_venv) [niroshen@norn19a ex2]$ vi eos/arista_test.txt
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ cp ~/nornir_inventory/*.yaml .
+(py3_venv) [niroshen@norn19a ex2]$ ls
+config.yaml  defaults.yaml  eos  ex1a.py  groups.yaml  hosts.yaml
+(py3_venv) [niroshen@norn19a ex2]$ vi config.yaml
+(py3_venv) [niroshen@norn19a ex2]$ vi groups.yaml
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ ls
+config.yaml  defaults.yaml  eos  ex1a.py  groups.yaml  hosts.yaml
+(py3_venv) [niroshen@norn19a ex2]$ cat ex1a.py
+from nornir import InitNornir
+from nornir.core.task import Result
+from nornir_utils.plugins.functions import print_result
+from nornir_netmiko import netmiko_send_command
+
+
+def my_task(task):
+    changed = False
+    cmd_mapper = {
+        "ios": "show version | inc uptime",
+        "eos": "show version | inc Uptime",
+        "nxos": "show version | inc uptime",
+        "junos": "show system uptime | match System",
+    }
+    host = task.host
+    platform = host.platform
+    cmd = cmd_mapper[platform]
+    task_result = task.run(task=netmiko_send_command, command_string=cmd)
+    # avoid entering the pdbr while parallel or multi thread option is enabled on nornir runner.
+    #import pdbr; pdbr.set_trace()
+    return Result(host=task.host, changed=changed, failed=False, result="ran command", task_result=task_result)
+
+
+def main():
+    nr = InitNornir(
+        config_file="config.yaml",
+        logging={"enabled": False},
+        #runner={"plugin": "serial"},
+        runner={"plugin": "threaded", "options": {"num_workers": 15}},
+    )
+    #nr = nr.filter(name="srx2")
+    #import pdbr; pdbr.set_trace()
+    result = nr.run(task=my_task)
+    #print(result.host)
+    #import pdbr; pdbr.set_trace()
+    for k, v in result.items():
+        print(k)
+        print("-" * 50)
+        print(v[0].result)
+        print()
+        print(v[0].task_result[0].result)
+        print()
+    #print_result(result)
+
+    #import pdbr; pdbr.set_trace()
+
+if __name__ == "__main__":
+    main()
+
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2a.py
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ cat ex2a.py
+from nornir import InitNornir
+from nornir_netmiko import netmiko_file_transfer
+from nornir.core.task import Result
+from nornir_utils.plugins.functions import print_result
+from nornir_netmiko import netmiko_send_command
+
+def file_copy(task):
+    # Obtain the group_name
+    group_name = task.host.platform
+
+
+    # Set the filename based on the platform (ios, eos, et cetera)
+    base_file = "test_file4.txt"
+    source_file = f"{group_name}/{base_file}"
+    dest_file = base_file
+
+    # Transfer the file
+    results = task.run(
+        netmiko_file_transfer,
+        source_file=source_file,
+        dest_file=dest_file,
+        direction="put",
+    )
+
+    print()
+    print("-" * 40)
+    print(task.host)
+    print(source_file)
+    print()
+    if results[0].changed is False:
+        print("File not transferred: correct file is already on the device")
+    else:
+        print("File transferred")
+
+    if results[0].result is True:
+        print("Remote file exists and is correct")
+    print("-" * 40)
+    print()
+
+
+if __name__ == "__main__":
+
+    nr = InitNornir(config_file="config.yaml")
+    results = nr.run(task=file_copy)
+
+(py3_venv) [niroshen@norn19a ex2]$ ipython
+Python 3.11.18 (main, Nov 30 2026, 00:00:00) [GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]
+Type 'copyright', 'credits' or 'license' for more information
+IPython 7.31.1 -- An enhanced Interactive Python. Type '?' for help.
+
+In [1]: from nornir import InitNornir
+   ...: from nornir_netmiko import netmiko_file_transfer
+
+In [2]: nr = InitNornir(config_file="config.yaml")
+
+In [3]: from nornir.core.filter import F
+
+In [4]: nr = nr.filter(F(group__contains="eos"))
+
+In [5]: nr
+Out[5]: <nornir.core.Nornir at 0x7f9007bf9610>
+
+In [6]: nr.inventory.hosts
+Out[6]: {}
+
+In [7]: nr.inventory.host
+---------------------------------------------------------------------------
+AttributeError                            Traceback (most recent call last)
+<ipython-input-7-e6d56f553ae2> in <module>
+----> 1 nr.inventory.host
+
+AttributeError: 'Inventory' object has no attribute 'host'
+
+In [8]: dir(nr)
+Out[8]:
+['__class__',
+ '__delattr__',
+ '__dict__',
+ '__dir__',
+ '__doc__',
+ '__enter__',
+ '__eq__',
+ '__exit__',
+ '__format__',
+ '__ge__',
+ '__getattribute__',
+ '__getstate__',
+ '__gt__',
+ '__hash__',
+ '__init__',
+ '__init_subclass__',
+ '__le__',
+ '__lt__',
+ '__module__',
+ '__ne__',
+ '__new__',
+ '__reduce__',
+ '__reduce_ex__',
+ '__repr__',
+ '__setattr__',
+ '__sizeof__',
+ '__str__',
+ '__subclasshook__',
+ '__weakref__',
+ '_clone_parameters',
+ '_runner',
+ 'close_connections',
+ 'config',
+ 'data',
+ 'dict',
+ 'filter',
+ 'get_validators',
+ 'inventory',
+ 'processors',
+ 'run',
+ 'runner',
+ 'validate',
+ 'with_processors',
+ 'with_runner']
+
+In [9]: dir(nr.inventory)
+Out[9]:
+['__class__',
+ '__delattr__',
+ '__dir__',
+ '__doc__',
+ '__eq__',
+ '__format__',
+ '__ge__',
+ '__getattribute__',
+ '__getstate__',
+ '__gt__',
+ '__hash__',
+ '__init__',
+ '__init_subclass__',
+ '__le__',
+ '__len__',
+ '__lt__',
+ '__module__',
+ '__ne__',
+ '__new__',
+ '__reduce__',
+ '__reduce_ex__',
+ '__repr__',
+ '__setattr__',
+ '__sizeof__',
+ '__slots__',
+ '__str__',
+ '__subclasshook__',
+ 'children_of_group',
+ 'defaults',
+ 'dict',
+ 'filter',
+ 'groups',
+ 'hosts',
+ 'schema']
+
+In [10]: nr = nr.filter(F(groups__contains="eos"))
+
+In [11]: nr.inventory.host
+---------------------------------------------------------------------------
+AttributeError                            Traceback (most recent call last)
+<ipython-input-11-e6d56f553ae2> in <module>
+----> 1 nr.inventory.host
+
+AttributeError: 'Inventory' object has no attribute 'host'
+
+In [12]: nr.inventory.hosts
+Out[12]: {}
+
+In [13]: nr = nr.filter(F(platform__contains="eos"))
+
+In [14]: nr.inventory.hosts
+Out[14]: {}
+
+In [15]: nr = InitNornir(config_file="config.yaml")
+
+In [16]: nr = nr.filter(F(groups__contains="eos"))
+
+In [17]: nr.inventory.hosts
+Out[17]:
+{'arista1': Host: arista1,
+ 'arista2': Host: arista2,
+ 'arista3': Host: arista3,
+ 'arista4': Host: arista4}
+
+In [18]: nr = InitNornir(config_file="config.yaml")
+
+In [19]: nr = nr.filter(F(platform__contains="eos"))
+
+In [20]: nr.inventory.hosts
+Out[20]:
+{'arista1': Host: arista1,
+ 'arista2': Host: arista2,
+ 'arista3': Host: arista3,
+ 'arista4': Host: arista4}
+
+In [21]: nr.inventory.hosts['arista1']
+Out[21]: Host: arista1
+
+In [22]: dir(nr.inventory.hosts['arista1'])
+Out[22]:
+['__bool__',
+ '__class__',
+ '__delattr__',
+ '__dir__',
+ '__doc__',
+ '__eq__',
+ '__format__',
+ '__ge__',
+ '__getattribute__',
+ '__getitem__',
+ '__getstate__',
+ '__gt__',
+ '__hash__',
+ '__init__',
+ '__init_subclass__',
+ '__iter__',
+ '__le__',
+ '__len__',
+ '__lt__',
+ '__module__',
+ '__ne__',
+ '__new__',
+ '__reduce__',
+ '__reduce_ex__',
+ '__repr__',
+ '__setattr__',
+ '__setitem__',
+ '__sizeof__',
+ '__slots__',
+ '__str__',
+ '__subclasshook__',
+ '_get_connection_options_recursively',
+ '_has_parent_group_by_name',
+ '_has_parent_group_by_object',
+ 'close_connection',
+ 'close_connections',
+ 'connection_options',
+ 'connections',
+ 'data',
+ 'defaults',
+ 'dict',
+ 'extended_data',
+ 'extended_groups',
+ 'get',
+ 'get_connection',
+ 'get_connection_parameters',
+ 'groups',
+ 'has_parent_group',
+ 'hostname',
+ 'items',
+ 'keys',
+ 'name',
+ 'open_connection',
+ 'password',
+ 'platform',
+ 'port',
+ 'schema',
+ 'username',
+ 'values']
+
+In [23]: dir(nr.inventory.hosts['arista1'].data)
+Out[23]:
+['__class__',
+ '__class_getitem__',
+ '__contains__',
+ '__delattr__',
+ '__delitem__',
+ '__dir__',
+ '__doc__',
+ '__eq__',
+ '__format__',
+ '__ge__',
+ '__getattribute__',
+ '__getitem__',
+ '__getstate__',
+ '__gt__',
+ '__hash__',
+ '__init__',
+ '__init_subclass__',
+ '__ior__',
+ '__iter__',
+ '__le__',
+ '__len__',
+ '__lt__',
+ '__ne__',
+ '__new__',
+ '__or__',
+ '__reduce__',
+ '__reduce_ex__',
+ '__repr__',
+ '__reversed__',
+ '__ror__',
+ '__setattr__',
+ '__setitem__',
+ '__sizeof__',
+ '__str__',
+ '__subclasshook__',
+ 'clear',
+ 'copy',
+ 'fromkeys',
+ 'get',
+ 'items',
+ 'keys',
+ 'pop',
+ 'popitem',
+ 'setdefault',
+ 'update',
+ 'values']
+
+In [24]: dir(nr.inventory.hosts['arista1'].data.items())
+Out[24]:
+['__and__',
+ '__class__',
+ '__contains__',
+ '__delattr__',
+ '__dir__',
+ '__doc__',
+ '__eq__',
+ '__format__',
+ '__ge__',
+ '__getattribute__',
+ '__getstate__',
+ '__gt__',
+ '__hash__',
+ '__init__',
+ '__init_subclass__',
+ '__iter__',
+ '__le__',
+ '__len__',
+ '__lt__',
+ '__ne__',
+ '__new__',
+ '__or__',
+ '__rand__',
+ '__reduce__',
+ '__reduce_ex__',
+ '__repr__',
+ '__reversed__',
+ '__ror__',
+ '__rsub__',
+ '__rxor__',
+ '__setattr__',
+ '__sizeof__',
+ '__str__',
+ '__sub__',
+ '__subclasshook__',
+ '__xor__',
+ 'isdisjoint',
+ 'mapping']
+
+In [25]: dir(nr.inventory.hosts['arista1'].data.items)
+Out[25]:
+['__call__',
+ '__class__',
+ '__delattr__',
+ '__dir__',
+ '__doc__',
+ '__eq__',
+ '__format__',
+ '__ge__',
+ '__getattribute__',
+ '__getstate__',
+ '__gt__',
+ '__hash__',
+ '__init__',
+ '__init_subclass__',
+ '__le__',
+ '__lt__',
+ '__module__',
+ '__name__',
+ '__ne__',
+ '__new__',
+ '__qualname__',
+ '__reduce__',
+ '__reduce_ex__',
+ '__repr__',
+ '__self__',
+ '__setattr__',
+ '__sizeof__',
+ '__str__',
+ '__subclasshook__',
+ '__text_signature__']
+
+In [26]: dir(nr.inventory.hosts['arista1'].data.values)
+Out[26]:
+['__call__',
+ '__class__',
+ '__delattr__',
+ '__dir__',
+ '__doc__',
+ '__eq__',
+ '__format__',
+ '__ge__',
+ '__getattribute__',
+ '__getstate__',
+ '__gt__',
+ '__hash__',
+ '__init__',
+ '__init_subclass__',
+ '__le__',
+ '__lt__',
+ '__module__',
+ '__name__',
+ '__ne__',
+ '__new__',
+ '__qualname__',
+ '__reduce__',
+ '__reduce_ex__',
+ '__repr__',
+ '__self__',
+ '__setattr__',
+ '__sizeof__',
+ '__str__',
+ '__subclasshook__',
+ '__text_signature__']
+
+In [27]: print(nr.inventory.hosts['arista1'].data.values)
+<built-in method values of dict object at 0x7f9006397080>
+
+In [28]: print(nr.inventory.hosts['arista1'].data)
+{}
+
+In [29]: dir(nr.inventory.data)
+---------------------------------------------------------------------------
+AttributeError                            Traceback (most recent call last)
+<ipython-input-29-9c1f7f19bfd7> in <module>
+----> 1 dir(nr.inventory.data)
+
+AttributeError: 'Inventory' object has no attribute 'data'
+
+In [30]: print(nr.inventory.hosts['arista1'])
+arista1
+
+In [31]: dir(nr.inventory.hosts['arista1'])
+Out[31]:
+['__bool__',
+ '__class__',
+ '__delattr__',
+ '__dir__',
+ '__doc__',
+ '__eq__',
+ '__format__',
+ '__ge__',
+ '__getattribute__',
+ '__getitem__',
+ '__getstate__',
+ '__gt__',
+ '__hash__',
+ '__init__',
+ '__init_subclass__',
+ '__iter__',
+ '__le__',
+ '__len__',
+ '__lt__',
+ '__module__',
+ '__ne__',
+ '__new__',
+ '__reduce__',
+ '__reduce_ex__',
+ '__repr__',
+ '__setattr__',
+ '__setitem__',
+ '__sizeof__',
+ '__slots__',
+ '__str__',
+ '__subclasshook__',
+ '_get_connection_options_recursively',
+ '_has_parent_group_by_name',
+ '_has_parent_group_by_object',
+ 'close_connection',
+ 'close_connections',
+ 'connection_options',
+ 'connections',
+ 'data',
+ 'defaults',
+ 'dict',
+ 'extended_data',
+ 'extended_groups',
+ 'get',
+ 'get_connection',
+ 'get_connection_parameters',
+ 'groups',
+ 'has_parent_group',
+ 'hostname',
+ 'items',
+ 'keys',
+ 'name',
+ 'open_connection',
+ 'password',
+ 'platform',
+ 'port',
+ 'schema',
+ 'username',
+ 'values']
+
+In [32]: nr.inventory.hosts['arista1'].platform
+Out[32]: 'eos'
+
+In [33]: nr.inventory.hosts['arista1'].data
+Out[33]: {}
+
+In [34]: nr.inventory.hosts['arista1'].keys()
+Out[34]: dict_keys(['file_name'])
+
+In [35]: nr.inventory.hosts['arista1'].items()
+Out[35]: dict_items([('file_name', 'arista_test.txt')])
+
+In [36]: nr.inventory.hosts['arista1']['file_name']
+Out[36]: 'arista_test.txt'
+
+In [37]:
+Do you really want to exit ([y]/n)? y
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2a.py
+(py3_venv) [niroshen@norn19a ex2]$ python ex2a.py
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py", line 13
+    base_file = task.host.['file_name']
+                          ^
+SyntaxError: invalid syntax
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2a.py
+(py3_venv) [niroshen@norn19a ex2]$ python ex2a.py
+Host 'cisco3': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py", line 13, in file_copy
+    base_file = task.host['file_name']
+                ~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/inventory.py", line 335, in __getitem__
+    return self.data[item]
+           ~~~~~~~~~^^^^^^
+KeyError: 'file_name'
+
+Host 'cisco4': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py", line 13, in file_copy
+    base_file = task.host['file_name']
+                ~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/inventory.py", line 335, in __getitem__
+    return self.data[item]
+           ~~~~~~~~~^^^^^^
+KeyError: 'file_name'
+
+Host 'nxos1': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py", line 13, in file_copy
+    base_file = task.host['file_name']
+                ~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/inventory.py", line 335, in __getitem__
+    return self.data[item]
+           ~~~~~~~~~^^^^^^
+KeyError: 'file_name'
+
+Host 'nxos2': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py", line 13, in file_copy
+    base_file = task.host['file_name']
+                ~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/inventory.py", line 335, in __getitem__
+    return self.data[item]
+           ~~~~~~~~~^^^^^^
+KeyError: 'file_name'
+
+ printing base file name arista_test.txt
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py(16)file_copy()
+     15     import ipdb; ipdb.set_trace()
+---> 16     source_file = f"{group_name}/{base_file}"
+     17     dest_file = base_file
+
+ipdb> exit
+Host 'arista1': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py", line 16, in file_copy
+    source_file = f"{group_name}/{base_file}"
+                     ^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+                      ^^^^^^^^^^^^^
+bdb.BdbQuit
+
+ printing base file name arista_test.txt
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py(16)file_copy()
+     15     import ipdb; ipdb.set_trace()
+---> 16     source_file = f"{group_name}/{base_file}"
+     17     dest_file = base_file
+
+ipdb> quit
+Host 'arista2': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py", line 16, in file_copy
+    source_file = f"{group_name}/{base_file}"
+                     ^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+                      ^^^^^^^^^^^^^
+bdb.BdbQuit
+
+ printing base file name arista_test.txt
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py(16)file_copy()
+     15     import ipdb; ipdb.set_trace()
+---> 16     source_file = f"{group_name}/{base_file}"
+     17     dest_file = base_file
+
+ipdb>
+
+Host 'arista3': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py", line 16, in file_copy
+    source_file = f"{group_name}/{base_file}"
+                     ^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+                      ^^^^^^^^^^^^^
+bdb.BdbQuit
+
+ printing base file name arista_test.txt
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py(16)file_copy()
+     15     import ipdb; ipdb.set_trace()
+---> 16     source_file = f"{group_name}/{base_file}"
+     17     dest_file = base_file
+
+ipdb>
+
+Host 'arista4': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py", line 16, in file_copy
+    source_file = f"{group_name}/{base_file}"
+                     ^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+                      ^^^^^^^^^^^^^
+bdb.BdbQuit
+
+Host 'srx2': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py", line 13, in file_copy
+    base_file = task.host['file_name']
+                ~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/inventory.py", line 335, in __getitem__
+    return self.data[item]
+           ~~~~~~~~~^^^^^^
+KeyError: 'file_name'
+
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2a.py
+(py3_venv) [niroshen@norn19a ex2]$ python ex2a.py
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py(14)file_copy()
+     13     # Set the filename based on the platform (ios, eos, et cetera)
+---> 14     base_file = task.host['file_name']
+     15     print(f" printing base file name {base_file}")
+
+ipdb> dir()
+['group_name', 'ipdb', 'task']
+ipdb> group_name
+'ios'
+ipdb> task
+file_copy
+ipdb> dir(task)
+['__class__', '__delattr__', '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getstate__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', '__weakref__', 'copy', 'global_dry_run', 'host', 'is_dry_run', 'name', 'nornir', 'params', 'parent_task', 'processors', 'results', 'run', 'severity_level', 'start', 'task']
+ipdb> task.host
+Host: cisco3
+ipdb> host
+*** NameError: name 'host' is not defined
+ipdb> dir(task.host)
+['__bool__', '__class__', '__delattr__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getitem__', '__getstate__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__iter__', '__le__', '__len__', '__lt__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__setitem__', '__sizeof__', '__slots__', '__str__', '__subclasshook__', '_get_connection_options_recursively', '_has_parent_group_by_name', '_has_parent_group_by_object', 'close_connection', 'close_connections', 'connection_options', 'connections', 'data', 'defaults', 'dict', 'extended_data', 'extended_groups', 'get', 'get_connection', 'get_connection_parameters', 'groups', 'has_parent_group', 'hostname', 'items', 'keys', 'name', 'open_connection', 'password', 'platform', 'port', 'schema', 'username', 'values']
+ipdb> task.host.items()
+dict_items([])
+ipdb> task.host
+Host: cisco3
+ipdb> task.host.platform
+'ios'
+ipdb> task.host.data
+{}
+ipdb> task.host.data.items()
+dict_items([])
+ipdb> task.host.data
+{}
+ipdb> !host = task.host
+ipdb> host
+Host: cisco3
+ipdb> host.items()
+dict_items([])
+ipdb> !host.items()
+dict_items([])
+ipdb> host["file_name"]
+*** KeyError: 'file_name'
+ipdb>
+
+Host 'cisco3': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py", line 14, in file_copy
+    base_file = task.host['file_name']
+                ^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+                      ^^^^^^^^^^^^^
+bdb.BdbQuit
+
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py(14)file_copy()
+     13     # Set the filename based on the platform (ios, eos, et cetera)
+---> 14     base_file = task.host['file_name']
+     15     print(f" printing base file name {base_file}")
+
+ipdb>
+
+Host 'cisco4': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py", line 14, in file_copy
+    base_file = task.host['file_name']
+                ^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+                      ^^^^^^^^^^^^^
+bdb.BdbQuit
+
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py(14)file_copy()
+     13     # Set the filename based on the platform (ios, eos, et cetera)
+---> 14     base_file = task.host['file_name']
+     15     print(f" printing base file name {base_file}")
+
+ipdb>
+
+Host 'nxos1': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py", line 14, in file_copy
+    base_file = task.host['file_name']
+                ^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+                      ^^^^^^^^^^^^^
+bdb.BdbQuit
+
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py(14)file_copy()
+     13     # Set the filename based on the platform (ios, eos, et cetera)
+---> 14     base_file = task.host['file_name']
+     15     print(f" printing base file name {base_file}")
+
+ipdb>
+
+Host 'nxos2': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py", line 14, in file_copy
+    base_file = task.host['file_name']
+                ^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+                      ^^^^^^^^^^^^^
+bdb.BdbQuit
+
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py(14)file_copy()
+     13     # Set the filename based on the platform (ios, eos, et cetera)
+---> 14     base_file = task.host['file_name']
+     15     print(f" printing base file name {base_file}")
+
+
+[1]+  Stopped                 python ex2a.py
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2a.py
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2a.py
+(py3_venv) [niroshen@norn19a ex2]$ rm .ex2a.py.swp
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2a.py
+(py3_venv) [niroshen@norn19a ex2]$ python ex2a.py
+Traceback (most recent call last):
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py", line 51, in <module>
+    eos = nr.filter(F(platform__contains="eos"))
+                    ^
+NameError: name 'F' is not defined
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2a.py
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ python ex2a.py
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py(16)file_copy()
+     15     # Set the filename based on the platform (ios, eos, et cetera)
+---> 16     base_file = task.host['file_name']
+     17     print(f" printing base file name {base_file}")
+
+ipdb> dir()
+['group_name', 'ipdb', 'task']
+ipdb> group_name
+'eos'
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py(17)file_copy()
+     16     base_file = task.host['file_name']
+---> 17     print(f" printing base file name {base_file}")
+     18     #import ipdb; ipdb.set_trace()
+
+ipdb> dir()
+['base_file', 'group_name', 'ipdb', 'task']
+ipdb> base_file
+'arista_test.txt'
+ipdb> n
+ printing base file name arista_test.txt
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py(19)file_copy()
+     18     #import ipdb; ipdb.set_trace()
+---> 19     source_file = f"{group_name}/{base_file}"
+     20     dest_file = base_file
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py(20)file_copy()
+     19     source_file = f"{group_name}/{base_file}"
+---> 20     dest_file = base_file
+     21
+
+ipdb> source_file
+'eos/arista_test.txt'
+ipdb> exit()
+Host 'arista1': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py", line 20, in file_copy
+    dest_file = base_file
+                ^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+                      ^^^^^^^^^^^^^
+bdb.BdbQuit
+
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py(16)file_copy()
+     15     # Set the filename based on the platform (ios, eos, et cetera)
+---> 16     base_file = task.host['file_name']
+     17     print(f" printing base file name {base_file}")
+
+ipdb> quit()
+Host 'arista2': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py", line 16, in file_copy
+    base_file = task.host['file_name']
+                ^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+                      ^^^^^^^^^^^^^
+bdb.BdbQuit
+
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py(16)file_copy()
+     15     # Set the filename based on the platform (ios, eos, et cetera)
+---> 16     base_file = task.host['file_name']
+     17     print(f" printing base file name {base_file}")
+
+ipdb> quit
+Host 'arista3': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py", line 16, in file_copy
+    base_file = task.host['file_name']
+                ^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+                      ^^^^^^^^^^^^^
+bdb.BdbQuit
+
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py(16)file_copy()
+     15     # Set the filename based on the platform (ios, eos, et cetera)
+---> 16     base_file = task.host['file_name']
+     17     print(f" printing base file name {base_file}")
+
+ipdb> quit
+Host 'arista4': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py", line 16, in file_copy
+    base_file = task.host['file_name']
+                ^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+                      ^^^^^^^^^^^^^
+bdb.BdbQuit
+
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2a.py
+(py3_venv) [niroshen@norn19a ex2]$ python ex2a.py
+ printing base file name arista_test.txt
+Host 'arista1': task 'netmiko_file_transfer' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_netmiko/tasks/netmiko_file_transfer.py", line 26, in netmiko_file_transfer
+    scp_result = file_transfer(
+                 ^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/scp_functions.py", line 144, in file_transfer
+    raise ValueError(msg)
+ValueError: File already exists and overwrite_file is disabled
+
+Host 'arista1': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py", line 23, in file_copy
+    results = task.run(
+              ^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 177, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: netmiko_file_transfer (failed)
+
+
+ printing base file name arista_test.txt
+Host 'arista2': task 'netmiko_file_transfer' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_netmiko/tasks/netmiko_file_transfer.py", line 26, in netmiko_file_transfer
+    scp_result = file_transfer(
+                 ^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/scp_functions.py", line 144, in file_transfer
+    raise ValueError(msg)
+ValueError: File already exists and overwrite_file is disabled
+
+Host 'arista2': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py", line 23, in file_copy
+    results = task.run(
+              ^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 177, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: netmiko_file_transfer (failed)
+
+
+ printing base file name arista_test.txt
+Host 'arista3': task 'netmiko_file_transfer' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_netmiko/tasks/netmiko_file_transfer.py", line 26, in netmiko_file_transfer
+    scp_result = file_transfer(
+                 ^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/scp_functions.py", line 144, in file_transfer
+    raise ValueError(msg)
+ValueError: File already exists and overwrite_file is disabled
+
+Host 'arista3': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py", line 23, in file_copy
+    results = task.run(
+              ^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 177, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: netmiko_file_transfer (failed)
+
+
+ printing base file name arista_test.txt
+Host 'arista4': task 'netmiko_file_transfer' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_netmiko/tasks/netmiko_file_transfer.py", line 26, in netmiko_file_transfer
+    scp_result = file_transfer(
+                 ^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/scp_functions.py", line 144, in file_transfer
+    raise ValueError(msg)
+ValueError: File already exists and overwrite_file is disabled
+
+Host 'arista4': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2a.py", line 23, in file_copy
+    results = task.run(
+              ^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 177, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: netmiko_file_transfer (failed)
+
+
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2a.py
+(py3_venv) [niroshen@norn19a ex2]$ python ex2a.py
+ printing base file name arista_test.txt
+
+----------------------------------------
+arista1
+eos/arista_test.txt
+
+File transferred
+Remote file exists and is correct
+----------------------------------------
+
+ printing base file name arista_test.txt
+
+----------------------------------------
+arista2
+eos/arista_test.txt
+
+File transferred
+Remote file exists and is correct
+----------------------------------------
+
+ printing base file name arista_test.txt
+
+----------------------------------------
+arista3
+eos/arista_test.txt
+
+File transferred
+Remote file exists and is correct
+----------------------------------------
+
+ printing base file name arista_test.txt
+
+----------------------------------------
+arista4
+eos/arista_test.txt
+
+File transferred
+Remote file exists and is correct
+----------------------------------------
+
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ cat ex2a.py
+from nornir import InitNornir
+from nornir_netmiko import netmiko_file_transfer
+from nornir.core.task import Result
+from nornir_utils.plugins.functions import print_result
+from nornir_netmiko import netmiko_send_command
+from nornir.core.filter import F
+
+
+def file_copy(task):
+    # Obtain the group_name
+    group_name = task.host.platform
+
+
+    #import ipdb; ipdb.set_trace()
+    # Set the filename based on the platform (ios, eos, et cetera)
+    base_file = task.host['file_name']
+    print(f" printing base file name {base_file}")
+    #import ipdb; ipdb.set_trace()
+    source_file = f"{group_name}/{base_file}"
+    dest_file = base_file
+
+    # Transfer the file
+    results = task.run(
+        netmiko_file_transfer,
+        source_file=source_file,
+        dest_file=dest_file,
+        overwrite_file=True,
+        direction="put",
+    )
+
+    print()
+    print("-" * 40)
+    print(task.host)
+    print(source_file)
+    print()
+    if results[0].changed is False:
+        print("File not transferred: correct file is already on the device")
+    else:
+        print("File transferred")
+
+    if results[0].result is True:
+        print("Remote file exists and is correct")
+    print("-" * 40)
+    print()
+
+
+if __name__ == "__main__":
+
+    nr = InitNornir(
+        config_file="config.yaml",
+        logging={"enabled": False},
+        runner={"plugin": "serial"}
+    )
+    eos = nr.filter(F(platform__contains="eos"))
+    results = eos.run(task=file_copy)
+
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2a.py
+(py3_venv) [niroshen@norn19a ex2]$ python ex2a.py
+ printing base file name arista_test.txt
+
+----------------------------------------
+arista1
+eos/arista_test.txt
+
+File not transferred: correct file is already on the device
+Remote file exists and is correct
+----------------------------------------
+
+ printing base file name arista_test.txt
+
+----------------------------------------
+arista2
+eos/arista_test.txt
+
+File not transferred: correct file is already on the device
+Remote file exists and is correct
+----------------------------------------
+
+ printing base file name arista_test.txt
+
+----------------------------------------
+arista3
+eos/arista_test.txt
+
+File not transferred: correct file is already on the device
+Remote file exists and is correct
+----------------------------------------
+
+ printing base file name arista_test.txt
+
+----------------------------------------
+arista4
+eos/arista_test.txt
+
+File not transferred: correct file is already on the device
+Remote file exists and is correct
+----------------------------------------
+
+(py3_venv) [niroshen@norn19a ex2]$ cat ex2a.py
+from nornir import InitNornir
+from nornir_netmiko import netmiko_file_transfer
+from nornir_netmiko import netmiko_send_command
+from nornir.core.filter import F
+
+
+def file_copy(task):
+    # Obtain the group_name
+    group_name = task.host.platform
+
+
+    #import ipdb; ipdb.set_trace()
+    base_file = task.host['file_name']
+    print(f" printing base file name {base_file}")
+    #import ipdb; ipdb.set_trace()
+    source_file = f"{group_name}/{base_file}"
+    dest_file = base_file
+
+    # Transfer the file
+    results = task.run(
+        netmiko_file_transfer,
+        source_file=source_file,
+        dest_file=dest_file,
+        overwrite_file=True,
+        direction="put",
+    )
+
+    print()
+    print("-" * 40)
+    print(task.host)
+    print(source_file)
+    print()
+    if results[0].changed is False:
+        print("File not transferred: correct file is already on the device")
+    else:
+        print("File transferred")
+
+    if results[0].result is True:
+        print("Remote file exists and is correct")
+    print("-" * 40)
+    print()
+
+
+if __name__ == "__main__":
+
+    nr = InitNornir(
+        config_file="config.yaml",
+        logging={"enabled": False},
+        runner={"plugin": "serial"}
+    )
+    eos = nr.filter(F(platform__contains="eos"))
+    results = eos.run(task=file_copy)
+
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+

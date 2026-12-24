@@ -1,0 +1,344 @@
+
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2c.py
+(py3_venv) [niroshen@norn19a ex2]$ python ex2c.py
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2c.py", line 42
+    ~
+     ^
+SyntaxError: invalid syntax
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2c.py
+(py3_venv) [niroshen@norn19a ex2]$ python ex2c.py
+(py3_venv) [niroshen@norn19a ex2]$ ls -l eos
+total 4
+-rw-r--r--. 1 niroshen niroshen 249 Dec 24 01:43 arista_test991.txt
+(py3_venv) [niroshen@norn19a ex2]$ python ex2c.py
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2c.py
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ vi kirk_2c.py
+(py3_venv) [niroshen@norn19a ex2]$ python kirk_2c.py
+file_copy***********************************************************************
+* arista1 ** changed : True ****************************************************
+vvvv file_copy ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+SCP get completed: eos/arista1-saved.txt
+---- netmiko_file_transfer ** changed : True ----------------------------------- INFO
+True
+^^^^ END file_copy ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista2 ** changed : True ****************************************************
+vvvv file_copy ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+SCP get completed: eos/arista2-saved.txt
+---- netmiko_file_transfer ** changed : True ----------------------------------- INFO
+True
+^^^^ END file_copy ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista3 ** changed : True ****************************************************
+vvvv file_copy ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+SCP get completed: eos/arista3-saved.txt
+---- netmiko_file_transfer ** changed : True ----------------------------------- INFO
+True
+^^^^ END file_copy ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista4 ** changed : True ****************************************************
+vvvv file_copy ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+SCP get completed: eos/arista4-saved.txt
+---- netmiko_file_transfer ** changed : True ----------------------------------- INFO
+True
+^^^^ END file_copy ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(py3_venv) [niroshen@norn19a ex2]$ ls eos
+arista1-saved.txt  arista2-saved.txt  arista3-saved.txt  arista4-saved.txt  arista_test991.txt
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2c.py
+(py3_venv) [niroshen@norn19a ex2]$ python ex2c.py
+(py3_venv) [niroshen@norn19a ex2]$ ls eos
+arista1-saved.txt  arista2-saved.txt  arista3-saved.txt  arista4-saved.txt  arista_test991.txt
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2c.py
+(py3_venv) [niroshen@norn19a ex2]$ python ex2c.py
+Traceback (most recent call last):
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2c.py", line 44, in <module>
+    print_result(result)
+                 ^^^^^^
+NameError: name 'result' is not defined. Did you mean: 'results'?
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2c.py
+(py3_venv) [niroshen@norn19a ex2]$ python ex2c.py
+file_copy***********************************************************************
+* arista1 ** changed : False ***************************************************
+vvvv file_copy ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv ERROR
+Subtask: netmiko_file_transfer (failed)
+
+---- netmiko_file_transfer ** changed : False ---------------------------------- ERROR
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_netmiko/tasks/netmiko_file_transfer.py", line 26, in netmiko_file_transfer
+    scp_result = file_transfer(
+                 ^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/scp_functions.py", line 121, in file_transfer
+    with TransferClass(**scp_args) as scp_transfer:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 646, in FileTransfer
+    return FileTransferClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/arista/arista.py", line 134, in __init__
+    return super().__init__(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/scp_handler.py", line 112, in __init__
+    self.source_md5 = self.remote_md5(remote_file=source_file) if hash_supported else None
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/arista/arista.py", line 164, in remote_md5
+    dest_md5 = self.process_md5(dest_md5)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/scp_handler.py", line 356, in process_md5
+    raise ValueError(f"Invalid output from MD5 command: {md5_output}")
+ValueError: Invalid output from MD5 command: % Error: file file:/mnt/flash/test_file999.txt not found
+
+^^^^ END file_copy ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista2 ** changed : False ***************************************************
+vvvv file_copy ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv ERROR
+Subtask: netmiko_file_transfer (failed)
+
+---- netmiko_file_transfer ** changed : False ---------------------------------- ERROR
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_netmiko/tasks/netmiko_file_transfer.py", line 26, in netmiko_file_transfer
+    scp_result = file_transfer(
+                 ^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/scp_functions.py", line 121, in file_transfer
+    with TransferClass(**scp_args) as scp_transfer:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 646, in FileTransfer
+    return FileTransferClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/arista/arista.py", line 134, in __init__
+    return super().__init__(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/scp_handler.py", line 112, in __init__
+    self.source_md5 = self.remote_md5(remote_file=source_file) if hash_supported else None
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/arista/arista.py", line 164, in remote_md5
+    dest_md5 = self.process_md5(dest_md5)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/scp_handler.py", line 356, in process_md5
+    raise ValueError(f"Invalid output from MD5 command: {md5_output}")
+ValueError: Invalid output from MD5 command: % Error: file file:/mnt/flash/test_file999.txt not found
+
+^^^^ END file_copy ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista3 ** changed : False ***************************************************
+vvvv file_copy ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv ERROR
+Subtask: netmiko_file_transfer (failed)
+
+---- netmiko_file_transfer ** changed : False ---------------------------------- ERROR
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_netmiko/tasks/netmiko_file_transfer.py", line 26, in netmiko_file_transfer
+    scp_result = file_transfer(
+                 ^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/scp_functions.py", line 121, in file_transfer
+    with TransferClass(**scp_args) as scp_transfer:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 646, in FileTransfer
+    return FileTransferClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/arista/arista.py", line 134, in __init__
+    return super().__init__(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/scp_handler.py", line 112, in __init__
+    self.source_md5 = self.remote_md5(remote_file=source_file) if hash_supported else None
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/arista/arista.py", line 164, in remote_md5
+    dest_md5 = self.process_md5(dest_md5)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/scp_handler.py", line 356, in process_md5
+    raise ValueError(f"Invalid output from MD5 command: {md5_output}")
+ValueError: Invalid output from MD5 command: % Error: file file:/mnt/flash/test_file999.txt not found
+
+^^^^ END file_copy ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista4 ** changed : False ***************************************************
+vvvv file_copy ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv ERROR
+Subtask: netmiko_file_transfer (failed)
+
+---- netmiko_file_transfer ** changed : False ---------------------------------- ERROR
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_netmiko/tasks/netmiko_file_transfer.py", line 26, in netmiko_file_transfer
+    scp_result = file_transfer(
+                 ^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/scp_functions.py", line 121, in file_transfer
+    with TransferClass(**scp_args) as scp_transfer:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 646, in FileTransfer
+    return FileTransferClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/arista/arista.py", line 134, in __init__
+    return super().__init__(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/scp_handler.py", line 112, in __init__
+    self.source_md5 = self.remote_md5(remote_file=source_file) if hash_supported else None
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/arista/arista.py", line 164, in remote_md5
+    dest_md5 = self.process_md5(dest_md5)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/scp_handler.py", line 356, in process_md5
+    raise ValueError(f"Invalid output from MD5 command: {md5_output}")
+ValueError: Invalid output from MD5 command: % Error: file file:/mnt/flash/test_file999.txt not found
+
+^^^^ END file_copy ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ cat defaults.yaml
+---
+username: pyclass
+password: 88newclass
+(py3_venv) [niroshen@norn19a ex2]$ ssh arista4.lasthop.io
+The authenticity of host 'arista4.lasthop.io (184.105.247.75)' can't be established.
+ED25519 key fingerprint is SHA256:hDgUOr8fnUVkPYAFSIj0MjvJnQH2jswHRoXXVTvxZjI.
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added 'arista4.lasthop.io' (ED25519) to the list of known hosts.
+(niroshen@arista4.lasthop.io) Password:
+
+(py3_venv) [niroshen@norn19a ex2]$ ssh pyclass@arista4.lasthop.io
+(pyclass@arista4.lasthop.io) Password:
+Last login: Thu Dec 24 03:27:18 2026 from 54.183.159.156
+arista4#
+arista4#
+arista4#dir file:/mnt/flash
+Directory of file:/mnt/flash
+
+       -rw-         924           Feb 28  2024  AsuFastPktTransmit.log
+       drwx        4096           Jul 13  2022  Fossil
+       -rw-         568           Feb 28  2024  SsuRestore.log
+       -rw-         568           Feb 28  2024  SsuRestoreLegacy.log
+       -rw-        1186           Jul 13  2022  arista4-default.txt
+       -rw-          38            Oct 9  2022  arista_aaaa.txt
+       -rw-         249           Dec 24 02:37  arista_test.txt
+       -rw-         249           Dec 24 03:11  arista_test991.txt
+       -rw-         249           Dec 24 02:59  arista_test999.txt
+       -rw-          27            Sep 9  2024  arista_test_fiore.txt
+       -rw-          29           Sep 14  2024  arista_test_silviu.txt
+       -rw-          20           Sep 22  2024  arista_test_tvasilopo.txt
+       -rw-           7           Jul 12  2023  arista_text.txt
+       -rw-          36           Nov 28 10:01  arista_zzzzz.txt
+       -rw-          24           Apr 13  2022  boot-config
+       drwx        4096           Jul 13  2022  debug
+       drwx        4096           Jul 13  2022  fastpkttx.backup
+       -rw-          11           Jun 24  2023  flash:
+       drwx       16384           Apr 13  2022  lost+found
+       drwx        4096           Dec 24 03:24  persist
+       -rw-        1798           Nov 30 04:15  rollback-0
+       drwx        4096           Jul 13  2022  schedule
+       -rw-        1419           Nov 30 04:15  startup-config
+       -rw-          11           Jul 15  2022  test_file1.txt
+       -rw-          15           Sep 11  2024  test_file1_gfior.txt
+       -rw-          11           Dec 20 00:38  test_file4.txt
+       -rw-   509379353           Apr 13  2022  vEOS-lab.swi
+       -rw-          13           Jul 13  2022  zerotouch-config
+
+614445056 bytes total (587251712 bytes free)
+arista4#exit
+Connection to arista4.lasthop.io closed.
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2c.py
+(py3_venv) [niroshen@norn19a ex2]$ python ex2c.py
+
+----------------------------------------
+arista1
+arista_test999.txt
+
+File downloaded
+Retrieved file exists and is correct
+----------------------------------------
+
+
+----------------------------------------
+arista2
+arista_test999.txt
+
+File downloaded
+Retrieved file exists and is correct
+----------------------------------------
+
+
+----------------------------------------
+arista3
+arista_test999.txt
+
+File downloaded
+Retrieved file exists and is correct
+----------------------------------------
+
+
+----------------------------------------
+arista4
+arista_test999.txt
+
+File downloaded
+Retrieved file exists and is correct
+----------------------------------------
+
+(py3_venv) [niroshen@norn19a ex2]$ ls -l eos
+total 36
+-rw-r--r--. 1 niroshen niroshen 249 Dec 24 03:30 arista1-arista_test999.txt
+-rw-r--r--. 1 niroshen niroshen 249 Dec 24 03:21 arista1-saved.txt
+-rw-r--r--. 1 niroshen niroshen 249 Dec 24 03:30 arista2-arista_test999.txt
+-rw-r--r--. 1 niroshen niroshen 249 Dec 24 03:21 arista2-saved.txt
+-rw-r--r--. 1 niroshen niroshen 249 Dec 24 03:30 arista3-arista_test999.txt
+-rw-r--r--. 1 niroshen niroshen 249 Dec 24 03:21 arista3-saved.txt
+-rw-r--r--. 1 niroshen niroshen 249 Dec 24 03:30 arista4-arista_test999.txt
+-rw-r--r--. 1 niroshen niroshen 249 Dec 24 03:21 arista4-saved.txt
+-rw-r--r--. 1 niroshen niroshen 249 Dec 24 01:43 arista_test991.txt
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ cat ex2c.py
+from nornir import InitNornir
+from nornir_netmiko import netmiko_file_transfer
+from nornir.core.filter import F
+from nornir_utils.plugins.functions import print_result
+
+def file_copy(task):
+    # Obtain the group_name
+    group_name = task.host.platform
+
+    # Set the filename based on the platform (ios, eos, et cetera)
+    source_file = "arista_test999.txt"
+    dest_file = f"{group_name}/{task.host.name}-{source_file}"
+
+    # Transfer the file
+    results = task.run(
+        netmiko_file_transfer,
+        source_file=source_file,
+        dest_file=dest_file,
+        direction="get",
+    )
+
+    print()
+    print("-" * 40)
+    print(task.host)
+    print(source_file)
+    print()
+    if results[0].changed is False:
+        print("File not transferred: correct local file already exists")
+    else:
+        print("File downloaded")
+
+    if results[0].result is True:
+        print("Retrieved file exists and is correct")
+    print("-" * 40)
+    print()
+
+
+if __name__ == "__main__":
+
+    nr = InitNornir(config_file="config.yaml")
+    #nr = nr.filter(name="arista1")
+    nr = nr.filter(F(groups__contains="eos"))
+    results = nr.run(task=file_copy)
+#    print_result(results)
+
+
+(py3_venv) [niroshen@norn19a ex2]$
+

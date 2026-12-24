@@ -1,0 +1,634 @@
+
+(py3_venv) [niroshen@norn19a ex2]$ ls
+config.yaml  defaults.yaml  eos  ex2a.py  groups.yaml  hosts.yaml  nornir.log  output_ex2a.txt
+(py3_venv) [niroshen@norn19a ex2]$ ls eos
+arista_test.txt
+(py3_venv) [niroshen@norn19a ex2]$ mv eos/arista_test.txt eos/arista_test999.txt
+(py3_venv) [niroshen@norn19a ex2]$ ls eos
+arista_test999.txt
+(py3_venv) [niroshen@norn19a ex2]$ vi groups.yaml
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ ls
+config.yaml  defaults.yaml  eos  ex2a.py  groups.yaml  hosts.yaml  nornir.log  output_ex2a.txt
+(py3_venv) [niroshen@norn19a ex2]$ cp ex2a.py ex2b.py
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2b.py
+(py3_venv) [niroshen@norn19a ex2]$ python ex2b.py
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2b.py", line 10
+    cmd = more flash:/arista_test999.txt
+               ^^^^^
+SyntaxError: invalid syntax
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2b.py
+(py3_venv) [niroshen@norn19a ex2]$ python ex2b.py
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2b.py", line 51
+    print(
+         ^
+SyntaxError: '(' was never closed
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2b.py
+(py3_venv) [niroshen@norn19a ex2]$ python ex2b.py
+ printing base file name arista_test999.txt
+Host 'arista1': task 'read_file' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2b.py", line 14, in read_file
+    return Result(host=task.host, changed=changed, failed=False, result="ran command", task_result=task_result)
+           ^^^^^^
+NameError: name 'Result' is not defined
+
+Host 'arista1': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2b.py", line 36, in file_copy
+    result = task.run(task=read_file)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 177, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: read_file (failed)
+
+
+ printing base file name arista_test999.txt
+Host 'arista2': task 'read_file' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2b.py", line 14, in read_file
+    return Result(host=task.host, changed=changed, failed=False, result="ran command", task_result=task_result)
+           ^^^^^^
+NameError: name 'Result' is not defined
+
+Host 'arista2': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2b.py", line 36, in file_copy
+    result = task.run(task=read_file)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 177, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: read_file (failed)
+
+
+ printing base file name arista_test999.txt
+Host 'arista3': task 'read_file' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2b.py", line 14, in read_file
+    return Result(host=task.host, changed=changed, failed=False, result="ran command", task_result=task_result)
+           ^^^^^^
+NameError: name 'Result' is not defined
+
+Host 'arista3': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2b.py", line 36, in file_copy
+    result = task.run(task=read_file)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 177, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: read_file (failed)
+
+
+ printing base file name arista_test999.txt
+Host 'arista4': task 'read_file' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2b.py", line 14, in read_file
+    return Result(host=task.host, changed=changed, failed=False, result="ran command", task_result=task_result)
+           ^^^^^^
+NameError: name 'Result' is not defined
+
+Host 'arista4': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2b.py", line 36, in file_copy
+    result = task.run(task=read_file)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 177, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: read_file (failed)
+
+
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2b.py
+(py3_venv) [niroshen@norn19a ex2]$ python ex2b.py
+ printing base file name arista_test999.txt
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2b.py(39)file_copy()
+     38     import ipdb; ipdb.set_trace()
+---> 39     print()
+     40     print("-" * 40)
+
+ipdb> dir()
+['base_file', 'dest_file', 'group_name', 'ipdb', 'result', 'results', 'source_file', 'task']
+ipdb> results
+MultiResult: [Result: "netmiko_file_transfer"]
+ipdb> results[0]
+Result: "netmiko_file_transfer"
+ipdb> results[0].result
+True
+ipdb> exit
+Host 'arista1': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2b.py", line 39, in file_copy
+    print()
+    ^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+                      ^^^^^^^^^^^^^
+bdb.BdbQuit
+
+ printing base file name arista_test999.txt
+
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2b.py(39)file_copy()
+     38     import ipdb; ipdb.set_trace()
+---> 39     print()
+     40     print("-" * 40)
+
+ipdb>
+ipdb> exit
+Host 'arista2': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2b.py", line 39, in file_copy
+    print()
+    ^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+                      ^^^^^^^^^^^^^
+bdb.BdbQuit
+
+ printing base file name arista_test999.txt
+
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2b.py(39)file_copy()
+     38     import ipdb; ipdb.set_trace()
+---> 39     print()
+     40     print("-" * 40)
+
+ipdb>
+ipdb> exit
+Host 'arista3': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2b.py", line 39, in file_copy
+    print()
+    ^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+                      ^^^^^^^^^^^^^
+bdb.BdbQuit
+
+ printing base file name arista_test999.txt
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2b.py(39)file_copy()
+     38     import ipdb; ipdb.set_trace()
+---> 39     print()
+     40     print("-" * 40)
+
+ipdb> quit
+Host 'arista4': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2b.py", line 39, in file_copy
+    print()
+    ^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+                      ^^^^^^^^^^^^^
+bdb.BdbQuit
+
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2b.py
+(py3_venv) [niroshen@norn19a ex2]$ python ex2b.py
+ printing base file name arista_test999.txt
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2b.py(39)file_copy()
+     38     import ipdb; ipdb.set_trace()
+---> 39     print()
+     40     print("-" * 40)
+
+ipdb> dir()
+['base_file', 'dest_file', 'file_output', 'group_name', 'ipdb', 'results', 'source_file', 'task']
+ipdb> file_output
+MultiResult: [Result: "read_file", Result: "netmiko_send_command"]
+ipdb> file_output[1]
+Result: "netmiko_send_command"
+ipdb> file_output[1].result
+"arita test fil\n   ,     #_\n   ~\\_  ####_        Amazon Linux 2023\n  ~~  \\_#####\\\n  ~~     \\###|\n  ~~       \\#/ ___   https://aws.amazon.com/linux/amazon-linux-2023\n   ~~       V~' '->\n    ~~~         /\n      ~~._.   _/\n         _/ _/\n       _/m/'\ne"
+ipdb> !print(file_output[1].result)
+arita test fil
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+e
+ipdb> quit
+Host 'arista1': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2b.py", line 39, in file_copy
+    print()
+    ^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+                      ^^^^^^^^^^^^^
+bdb.BdbQuit
+
+ printing base file name arista_test999.txt
+
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2b.py(39)file_copy()
+     38     import ipdb; ipdb.set_trace()
+---> 39     print()
+     40     print("-" * 40)
+
+ipdb>
+ipdb> quit
+Host 'arista2': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2b.py", line 39, in file_copy
+    print()
+    ^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+                      ^^^^^^^^^^^^^
+bdb.BdbQuit
+
+ printing base file name arista_test999.txt
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2b.py(39)file_copy()
+     38     import ipdb; ipdb.set_trace()
+---> 39     print()
+     40     print("-" * 40)
+
+ipdb> quit
+Host 'arista3': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2b.py", line 39, in file_copy
+    print()
+    ^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+                      ^^^^^^^^^^^^^
+bdb.BdbQuit
+
+ printing base file name arista_test999.txt
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2b.py(39)file_copy()
+     38     import ipdb; ipdb.set_trace()
+---> 39     print()
+     40     print("-" * 40)
+
+ipdb> quit
+Host 'arista4': task 'file_copy' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2b.py", line 39, in file_copy
+    print()
+    ^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+                      ^^^^^^^^^^^^^
+bdb.BdbQuit
+
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2b.py
+(py3_venv) [niroshen@norn19a ex2]$ python ex2b.py
+ printing base file name arista_test999.txt
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex2/ex2b.py(39)file_copy()
+     38     import ipdb; ipdb.set_trace()
+---> 39     print()
+     40     print("-" * 40)
+
+
+[2]+  Stopped                 python ex2b.py
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2b.py
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ python ex2b.py
+ printing base file name arista_test999.txt
+
+----------------------------------------
+arista1
+eos/arista_test999.txt
+
+File not transferred: correct file is already on the device
+Remote file exists and is correct
+
+Printing output of file
+arita test fil
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+e
+----------------------------------------
+
+ printing base file name arista_test999.txt
+
+----------------------------------------
+arista2
+eos/arista_test999.txt
+
+File not transferred: correct file is already on the device
+Remote file exists and is correct
+
+Printing output of file
+arita test fil
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+e
+----------------------------------------
+
+ printing base file name arista_test999.txt
+
+----------------------------------------
+arista3
+eos/arista_test999.txt
+
+File not transferred: correct file is already on the device
+Remote file exists and is correct
+
+Printing output of file
+arita test fil
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+e
+----------------------------------------
+
+ printing base file name arista_test999.txt
+
+----------------------------------------
+arista4
+eos/arista_test999.txt
+
+File not transferred: correct file is already on the device
+Remote file exists and is correct
+
+Printing output of file
+arita test fil
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+e
+----------------------------------------
+
+(py3_venv) [niroshen@norn19a ex2]$ mv eos/arista_test999.txt eos/arista_test991.txt
+(py3_venv) [niroshen@norn19a ex2]$ vi groups.yaml
+(py3_venv) [niroshen@norn19a ex2]$ cat ex2b.py
+from nornir import InitNornir
+from nornir_netmiko import netmiko_file_transfer
+from nornir_netmiko import netmiko_send_command
+from nornir.core.filter import F
+from nornir.core.task import Result
+
+
+def read_file(task):
+    changed = False
+    #host = task.host
+    cmd = f"more flash:/{task.host['file_name']}"
+    task_result = task.run(task=netmiko_send_command, command_string=cmd)
+    # avoid entering the pdbr while parallel or multi thread option is enabled on nornir runner.
+    #import pdbr; pdbr.set_trace()
+    return Result(host=task.host, changed=changed, failed=False, result="ran command", task_result=task_result)
+
+def file_copy(task):
+    # Obtain the group_name
+    group_name = task.host.platform
+
+
+    #import ipdb; ipdb.set_trace()
+    base_file = task.host['file_name']
+    print(f" printing base file name {base_file}")
+    #import ipdb; ipdb.set_trace()
+    source_file = f"{group_name}/{base_file}"
+    dest_file = base_file
+
+    # Transfer the file
+    results = task.run(
+        netmiko_file_transfer,
+        source_file=source_file,
+        dest_file=dest_file,
+        overwrite_file=True,
+        direction="put",
+    )
+    file_output = task.run(task=read_file)
+    #import ipdb; ipdb.set_trace()
+    print()
+    print("-" * 40)
+    print(task.host)
+    print(source_file)
+    print()
+    if results[0].changed is False:
+        print("File not transferred: correct file is already on the device")
+    else:
+        print("File transferred")
+
+    if results[0].result is True:
+        print("Remote file exists and is correct")
+        print("\nPrinting output of file")
+        print(file_output[1].result)
+    print("-" * 40)
+    print()
+
+
+if __name__ == "__main__":
+
+    nr = InitNornir(
+        config_file="config.yaml",
+        logging={"enabled": False},
+        runner={"plugin": "serial"}
+    )
+    eos = nr.filter(F(platform__contains="eos"))
+    results = eos.run(task=file_copy)
+
+(py3_venv) [niroshen@norn19a ex2]$ python ex2b.py
+ printing base file name arista_test991.txt
+
+----------------------------------------
+arista1
+eos/arista_test991.txt
+
+File transferred
+Remote file exists and is correct
+
+Printing output of file
+arita test fil
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+e
+----------------------------------------
+
+ printing base file name arista_test991.txt
+
+----------------------------------------
+arista2
+eos/arista_test991.txt
+
+File transferred
+Remote file exists and is correct
+
+Printing output of file
+arita test fil
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+e
+----------------------------------------
+
+ printing base file name arista_test991.txt
+
+----------------------------------------
+arista3
+eos/arista_test991.txt
+
+File transferred
+Remote file exists and is correct
+
+Printing output of file
+arita test fil
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+e
+----------------------------------------
+
+ printing base file name arista_test991.txt
+
+----------------------------------------
+arista4
+eos/arista_test991.txt
+
+File transferred
+Remote file exists and is correct
+
+Printing output of file
+arita test fil
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+e
+----------------------------------------
+
+(py3_venv) [niroshen@norn19a ex2]$
+

@@ -1,0 +1,120 @@
+(py3_venv) [niroshen@norn19a ex1]$ python ex1a.py
+cisco3
+--------------------------------------------------
+ran command
+
+cisco3 uptime is 31 weeks, 6 days, 12 hours, 37 minutes
+
+cisco4
+--------------------------------------------------
+ran command
+
+cisco4 uptime is 2 years, 29 weeks, 3 days, 14 hours, 26 minutes
+
+nxos1
+--------------------------------------------------
+ran command
+
+Kernel uptime is 568 day(s), 10 hour(s), 24 minute(s), 39 second(s)
+
+
+nxos2
+--------------------------------------------------
+ran command
+
+Kernel uptime is 568 day(s), 9 hour(s), 44 minute(s), 1 second(s)
+
+
+arista1
+--------------------------------------------------
+ran command
+
+Uptime: 146 weeks, 6 days, 19 hours and 38 minutes
+
+arista2
+--------------------------------------------------
+ran command
+
+Uptime: 146 weeks, 6 days, 19 hours and 36 minutes
+
+arista3
+--------------------------------------------------
+ran command
+
+Uptime: 146 weeks, 6 days, 19 hours and 34 minutes
+
+arista4
+--------------------------------------------------
+ran command
+
+Uptime: 146 weeks, 6 days, 19 hours and 32 minutes
+
+srx2
+--------------------------------------------------
+ran command
+
+System booted: 2024-02-28 07:29:03 PST (146w6d 19:41 ago)
+
+
+(py3_venv) [niroshen@norn19a ex1]$ vi ex1a.py
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$ cat ex1a.py
+from nornir import InitNornir
+from nornir.core.task import Result
+from nornir_utils.plugins.functions import print_result
+from nornir_netmiko import netmiko_send_command
+
+
+def my_task(task):
+    changed = False
+    if task.host.groups[0].name == "ios":
+        cmd = "show version | inc uptime"
+        task_result = task.run(task=netmiko_send_command, command_string=cmd)
+        changed = True
+    elif task.host.groups[0].name == "nxos":
+        cmd = "show version | inc uptime"
+        task_result = task.run(task=netmiko_send_command, command_string=cmd)
+        changed = True
+    elif task.host.groups[0].name == "junos":
+        cmd = "show system uptime | match System"
+        task_result = task.run(task=netmiko_send_command, command_string=cmd)
+        changed = True
+    elif task.host.groups[0].name == "eos":
+        cmd = "show version | inc Uptime"
+        task_result = task.run(task=netmiko_send_command, command_string=cmd)
+        changed = True
+
+        #import pdbr
+        #pdbr.set_trace()
+    return Result(host=task.host, changed=changed, failed=False, result="ran command", task_result=task_result)
+
+
+def main():
+    nr = InitNornir(
+        config_file="config.yaml",
+        logging={"enabled": False},
+        runner={"plugin": "threaded", "options": {"num_workers": 15}},
+    )
+    #nr = nr.filter(name="srx2")
+    result = nr.run(task=my_task)
+    #print(result.host)
+    #import pdbr; pdbr.set_trace()
+    for k, v in result.items():
+        print(k)
+        print("-" * 50)
+        print(v[0].result)
+        print()
+        print(v[0].task_result[0].result)
+        print()
+    #print_result(result)
+
+    #import pdbr; pdbr.set_trace()
+
+if __name__ == "__main__":
+    main()
+
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+
