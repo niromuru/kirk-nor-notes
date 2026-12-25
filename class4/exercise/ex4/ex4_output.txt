@@ -1,0 +1,1119 @@
+(py3_venv) [niroshen@norn19a ex3]$ ls
+config.yaml  ex3a.py  ex3a_output.txt  ex3b.py  ex3c.py  ex3c_output.txt  kirk_ex3b.py  nornir.log
+(py3_venv) [niroshen@norn19a ex3]$ cat ex3b.py
+from nornir import InitNornir
+from nornir_netmiko import netmiko_send_config
+from nornir.core.filter import F
+from nornir_utils.plugins.functions import print_result
+from nornir_netmiko import netmiko_send_command
+import sys
+
+
+
+def configure_vlan(task, vlan_id, vlan_name):
+
+    # import pdbr
+    # pdbr.set_trace()
+    print()
+    print(task.host)
+
+    multi_result = task.run(
+        task=netmiko_send_command, command_string=f"show vlan brief | i {vlan_id}"
+    )
+
+    # Inspect results and return if already correct
+    vlan_out = multi_result[0].result
+    if vlan_out:
+        existing_vlan_id = vlan_out.split()[0]
+        existing_vlan_name = vlan_out.split()[1]
+        if existing_vlan_id == vlan_id and existing_vlan_name == vlan_name:
+            print("\nNo changes: configuration already correct.")
+    else:
+        # To force enable mode
+        net_connect = task.host.get_connection("netmiko", task.nornir.config)
+        #net_connect.enable()   ### entering enable will become a requirement depending on user accout privillage
+        print("gloabal delay factor : ", net_connect.global_delay_factor)
+        print("fast_cli : ", net_connect.fast_cli)
+
+        # Direct inline configsi
+        commands = [f"vlan {vlan_id}", f"name {vlan_name}"]
+        #commands = ["interface loopback90", "ip address 172.31.90.1/32"]
+        results = task.run(task=netmiko_send_config, config_commands=commands)
+        print(f"Configurations Applied on {task.host}")
+        print(results[0].result)
+
+def main():
+
+    print("Script name:", sys.argv[0])
+    print("Arguments:", sys.argv[1:])
+
+    no_of_args = len(sys.argv)
+
+    print(f"Total arguments: {no_of_args}")
+
+    try:
+        if no_of_args != 3:
+                raise ValueError("Incorrect number of arguments")
+
+        vlan_id = sys.argv[1]
+        vlan_name = sys.argv[2]
+
+        print(f"VLAN ID: {vlan_id}")
+        print(f"VLAN Name: {vlan_name}")
+
+    except ValueError:
+        print("Error: This script requires two arguments: a VLAN ID followed by its name.")
+        sys.exit(1)
+
+
+    commands = [f"vlan {vlan_id}", f"name {vlan_name}"]
+    print("printing commands")
+    print(commands)
+
+    nr = InitNornir(
+           config_file="config.yaml", runner={"plugin": "serial", "options": {}}
+       )
+    nxos_filt = F(groups__contains="nxos")
+    eos_filt = F(groups__contains="eos")
+    nr = nr.filter(nxos_filt | eos_filt)
+    #nr = nr.filter(name="nxos1")
+    nr.run(task=configure_vlan, vlan_id = vlan_id, vlan_name = vlan_name)
+
+
+if __name__ == "__main__":
+
+        main()
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$ python ex3b.py 29 snmp29
+Script name: ex3b.py
+Arguments: ['29', 'snmp29']
+Total arguments: 3
+VLAN ID: 29
+VLAN Name: snmp29
+printing commands
+['vlan 29', 'name snmp29']
+
+nxos1
+gloabal delay factor :  0.1
+fast_cli :  True
+Configurations Applied on nxos1
+ configure terminal
+Enter configuration commands, one per line. End with CNTL/Z.
+
+nxos1(config)#  vlan 29
+
+nxos1(config-vlan)# name snmp29
+
+nxos1(config-vlan)#  end
+
+nxos1#
+
+nxos2
+gloabal delay factor :  0.1
+fast_cli :  True
+Configurations Applied on nxos2
+ configure terminal
+Enter configuration commands, one per line. End with CNTL/Z.
+
+nxos2(config)#  vlan 29
+
+nxos2(config-vlan)# name snmp29
+
+nxos2(config-vlan)#  end
+
+nxos2#
+
+arista1
+gloabal delay factor :  0.1
+fast_cli :  True
+Configurations Applied on arista1
+configure terminal
+arista1(config)#vlan 29
+arista1(config-vlan-29)#name snmp29
+arista1(config-vlan-29)#end
+arista1#
+
+arista2
+gloabal delay factor :  0.1
+fast_cli :  True
+Configurations Applied on arista2
+configure terminal
+arista2(config)#vlan 29
+arista2(config-vlan-29)#name snmp29
+arista2(config-vlan-29)#end
+arista2#
+
+arista3
+gloabal delay factor :  0.1
+fast_cli :  True
+Configurations Applied on arista3
+configure terminal
+arista3(config)#vlan 29
+arista3(config-vlan-29)#name snmp29
+arista3(config-vlan-29)#end
+arista3#
+
+arista4
+gloabal delay factor :  0.1
+fast_cli :  True
+Configurations Applied on arista4
+configure terminal
+arista4(config)#vlan 29
+arista4(config-vlan-29)#name snmp29
+arista4(config-vlan-29)#end
+arista4#
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$ python ex3b.py 29 snmp29
+Script name: ex3b.py
+Arguments: ['29', 'snmp29']
+Total arguments: 3
+VLAN ID: 29
+VLAN Name: snmp29
+printing commands
+['vlan 29', 'name snmp29']
+
+nxos1
+
+No changes: configuration already correct.
+
+nxos2
+
+No changes: configuration already correct.
+
+arista1
+
+No changes: configuration already correct.
+
+arista2
+
+No changes: configuration already correct.
+
+arista3
+
+No changes: configuration already correct.
+
+arista4
+
+No changes: configuration already correct.
+(py3_venv) [niroshen@norn19a ex3]$ vi ex3b_output.txt
+(py3_venv) [niroshen@norn19a ex3]$ cd ..
+(py3_venv) [niroshen@norn19a exercise]$ ls
+ex1  ex2  ex3
+(py3_venv) [niroshen@norn19a exercise]$ mkdir ex4
+(py3_venv) [niroshen@norn19a exercise]$
+(py3_venv) [niroshen@norn19a exercise]$
+(py3_venv) [niroshen@norn19a exercise]$
+(py3_venv) [niroshen@norn19a exercise]$
+(py3_venv) [niroshen@norn19a exercise]$
+(py3_venv) [niroshen@norn19a exercise]$
+(py3_venv) [niroshen@norn19a exercise]$
+(py3_venv) [niroshen@norn19a exercise]$
+(py3_venv) [niroshen@norn19a exercise]$
+(py3_venv) [niroshen@norn19a exercise]$ cp ex3/ex3b.py ex4
+(py3_venv) [niroshen@norn19a exercise]$ cp ex3/config.yaml ex4
+(py3_venv) [niroshen@norn19a exercise]$ cd ex4
+(py3_venv) [niroshen@norn19a ex4]$ ls
+config.yaml  ex3b.py
+(py3_venv) [niroshen@norn19a ex4]$ vi ex3b.py
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ python ex3b.py 30 snmp30
+Script name: ex3b.py
+Arguments: ['30', 'snmp30']
+Total arguments: 3
+VLAN ID: 30
+VLAN Name: snmp30
+printing commands
+['vlan 30', 'name snmp30']
+
+nxos1
+
+nxos2
+
+arista1
+
+arista2
+
+arista3
+
+arista4
+(py3_venv) [niroshen@norn19a ex4]$ ls
+config.yaml  ex3b.py  nornir.log
+(py3_venv) [niroshen@norn19a ex4]$ vi ex3b.py
+(py3_venv) [niroshen@norn19a ex4]$ mv ex3b.py ex4a.py
+(py3_venv) [niroshen@norn19a ex4]$ ls
+config.yaml  ex4a.py  nornir.log
+(py3_venv) [niroshen@norn19a ex4]$ vi ex4a.py
+(py3_venv) [niroshen@norn19a ex4]$ python ex4a.py 21 22 23
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(29)main()
+     28     import ipdb; ipdb.set_trace()
+---> 29     print("Script name:", sys.argv[0])
+     30     print("Arguments:", sys.argv[1:])
+
+ipdb> n
+Script name: ex4a.py
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(30)main()
+     29     print("Script name:", sys.argv[0])
+---> 30     print("Arguments:", sys.argv[1:])
+     31
+
+ipdb> n
+Arguments: ['21', '22', '23']
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(32)main()
+     31
+---> 32     no_of_args = len(sys.argv)
+     33
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(34)main()
+     33
+---> 34     print(f"Total arguments: {no_of_args}")
+     35
+
+ipdb> n
+Total arguments: 4
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(36)main()
+     35
+---> 36     try:
+     37         if no_of_args != 3:
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(37)main()
+     36     try:
+---> 37         if no_of_args != 3:
+     38                 raise ValueError("Incorrect number of arguments")
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(38)main()
+     37         if no_of_args != 3:
+---> 38                 raise ValueError("Incorrect number of arguments")
+     39
+
+ipdb> n
+ValueError: Incorrect number of arguments
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(38)main()
+     37         if no_of_args != 3:
+---> 38                 raise ValueError("Incorrect number of arguments")
+     39
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(46)main()
+     45
+---> 46     except ValueError:
+     47         print("Error: This script requires two arguments: a VLAN ID followed by its name.")
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(47)main()
+     46     except ValueError:
+---> 47         print("Error: This script requires two arguments: a VLAN ID followed by its name.")
+     48         sys.exit(1)
+
+ipdb> n
+Error: This script requires two arguments: a VLAN ID followed by its name.
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(48)main()
+     47         print("Error: This script requires two arguments: a VLAN ID followed by its name.")
+---> 48         sys.exit(1)
+     49
+
+ipdb> n
+SystemExit: 1
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(48)main()
+     47         print("Error: This script requires two arguments: a VLAN ID followed by its name.")
+---> 48         sys.exit(1)
+     49
+
+ipdb> n
+--Return--
+None
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(48)main()
+     47         print("Error: This script requires two arguments: a VLAN ID followed by its name.")
+---> 48         sys.exit(1)
+     49
+
+ipdb> n
+SystemExit: 1
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(67)<module>()
+     65 if __name__ == "__main__":
+     66
+---> 67         main()
+
+
+[4]+  Stopped                 python ex4a.py 21 22 23
+(py3_venv) [niroshen@norn19a ex4]$ vi ex4a.py
+(py3_venv) [niroshen@norn19a ex4]$ python ex4a.py 30 snmp30
+Script name: ex4a.py
+Arguments: ['30', 'snmp30']
+Total arguments: 3
+VLAN ID: 30
+VLAN Name: snmp30
+printing commands
+['vlan 30', 'name snmp30']
+
+nxos1
+
+nxos2
+
+arista1
+
+arista2
+
+arista3
+
+arista4
+(py3_venv) [niroshen@norn19a ex4]$ vi ex4a.py
+(py3_venv) [niroshen@norn19a ex4]$ python ex4a.py 30 snmp30
+Script name: ex4a.py
+Arguments: ['30', 'snmp30']
+Total arguments: 3
+VLAN ID: 30
+VLAN Name: snmp30
+printing commands
+['vlan 30', 'name snmp30']
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(13)configure_vlan()
+     11
+     12     import pdbr; pdbr.set_trace()
+---> 13     print()
+     14     print(task.host)
+     15
+
+(Pdbr) n
+
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(14)configure_vlan()
+     12     import pdbr; pdbr.set_trace()
+     13     print()
+---> 14     print(task.host)
+     15
+     16     # Direct inline configsi
+
+(Pdbr) n
+nxos1
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(17)configure_vlan()
+     15
+     16     # Direct inline configsi
+---> 17     commands = [f"vlan {vlan_id}", f"name {vlan_name}"]
+     18     results = task.run(task=napalm_configure, configurations=commands)
+     19     print(f"Configurations Applied on {task.host}")
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(18)configure_vlan()
+     16     # Direct inline configsi
+     17     commands = [f"vlan {vlan_id}", f"name {vlan_name}"]
+---> 18     results = task.run(task=napalm_configure, configurations=commands)
+     19     print(f"Configurations Applied on {task.host}")
+     20     print(results[0].result)
+
+(Pdbr) n
+nornir.core.exceptions.NornirSubTaskError: Subtask: napalm_configure (failed)
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(18)configure_vlan()
+     16     # Direct inline configsi
+     17     commands = [f"vlan {vlan_id}", f"name {vlan_name}"]
+---> 18     results = task.run(task=napalm_configure, configurations=commands)
+     19     print(f"Configurations Applied on {task.host}")
+     20     print(results[0].result)
+
+(Pdbr) dir()
+['__exception__', 'commands', 'pdbr', 'task', 'vlan_id', 'vlan_name']
+(Pdbr) vlan_name
+'snmp30'
+(Pdbr) vlan
+*** NameError: name 'vlan' is not defined
+(Pdbr) vlan_id
+'30'
+(Pdbr) n
+None
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(18)configure_vlan()
+     16     # Direct inline configsi
+     17     commands = [f"vlan {vlan_id}", f"name {vlan_name}"]
+---> 18     results = task.run(task=napalm_configure, configurations=commands)
+     19     print(f"Configurations Applied on {task.host}")
+     20     print(results[0].result)
+
+(Pdbr) n
+nornir.core.exceptions.NornirSubTaskError: Subtask: napalm_configure (failed)
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(102)start()
+    100         try:
+    101             logger.debug("Host %r: running task %r", self.host.name, self.name)
+--> 102             r = self.task(self, **self.params)
+    103             if not isinstance(r, Result):
+    104                 r = Result(host=host, result=r)
+
+(Pdbr) dir()
+['__exception__', 'host', 'self']
+(Pdbr) up
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/plugins/runners/__init__.py(20)run()
+     18         result = AggregatedResult(task.name)
+     19         for host in hosts:
+---> 20             result[host.name] = task.copy().start(host)
+     21         return result
+     22
+
+(Pdbr) up
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/__init__.py(148)run()
+    146             logger.warning("Task %r has not been run – 0 hosts selected", run_task.name)
+    147
+--> 148         result = self.runner.run(run_task, run_on)
+    149
+    150         raise_on_error = (
+
+(Pdbr) up
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(57)main()
+     55     nr = nr.filter(nxos_filt | eos_filt)
+     56     #nr = nr.filter(name="nxos1")
+---> 57     nr.run(task=configure_vlan, vlan_id = vlan_id, vlan_name = vlan_name)
+     58
+     59
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(13)configure_vlan()
+     11
+     12     import pdbr; pdbr.set_trace()
+---> 13     print()
+     14     print(task.host)
+     15
+
+(Pdbr) n
+
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(14)configure_vlan()
+     12     import pdbr; pdbr.set_trace()
+     13     print()
+---> 14     print(task.host)
+     15
+     16     # Direct inline configsi
+
+(Pdbr) n
+nxos2
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(17)configure_vlan()
+     15
+     16     # Direct inline configsi
+---> 17     commands = [f"vlan {vlan_id}", f"name {vlan_name}"]
+     18     results = task.run(task=napalm_configure, configurations=commands)
+     19     print(f"Configurations Applied on {task.host}")
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(18)configure_vlan()
+     16     # Direct inline configsi
+     17     commands = [f"vlan {vlan_id}", f"name {vlan_name}"]
+---> 18     results = task.run(task=napalm_configure, configurations=commands)
+     19     print(f"Configurations Applied on {task.host}")
+     20     print(results[0].result)
+
+(Pdbr) n
+nornir.core.exceptions.NornirSubTaskError: Subtask: napalm_configure (failed)
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(18)configure_vlan()
+     16     # Direct inline configsi
+     17     commands = [f"vlan {vlan_id}", f"name {vlan_name}"]
+---> 18     results = task.run(task=napalm_configure, configurations=commands)
+     19     print(f"Configurations Applied on {task.host}")
+     20     print(results[0].result)
+
+(Pdbr) dir()
+['__exception__', 'commands', 'pdbr', 'task', 'vlan_id', 'vlan_name']
+(Pdbr) __exception__
+(<class 'nornir.core.exceptions.NornirSubTaskError'>, NornirSubTaskError())
+
+[5]+  Stopped                 python ex4a.py 30 snmp30
+(py3_venv) [niroshen@norn19a ex4]$ vi ex4a.py
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ python ex4a.py 30 snmp30
+Script name: ex4a.py
+Arguments: ['30', 'snmp30']
+Total arguments: 3
+VLAN ID: 30
+VLAN Name: snmp30
+printing commands
+['vlan 30', 'name snmp30']
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(13)configure_vlan()
+     11
+     12     import pdbr; pdbr.set_trace()
+---> 13     print()
+     14     print(task.host)
+     15
+
+(Pdbr) n
+
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(14)configure_vlan()
+     12     import pdbr; pdbr.set_trace()
+     13     print()
+---> 14     print(task.host)
+     15
+     16     # Direct inline configsi
+
+(Pdbr) n
+nxos1
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(17)configure_vlan()
+     15
+     16     # Direct inline configsi
+---> 17     commands = [f"vlan {vlan_id}", f"name {vlan_name}"]
+     18     results = task.run(task=napalm_configure, configuration=commands)
+     19     print(f"Configurations Applied on {task.host}")
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(18)configure_vlan()
+     16     # Direct inline configsi
+     17     commands = [f"vlan {vlan_id}", f"name {vlan_name}"]
+---> 18     results = task.run(task=napalm_configure, configuration=commands)
+     19     print(f"Configurations Applied on {task.host}")
+     20     print(results[0].result)
+
+(Pdbr) n
+nornir.core.exceptions.NornirSubTaskError: Subtask: napalm_configure (failed)
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(18)configure_vlan()
+     16     # Direct inline configsi
+     17     commands = [f"vlan {vlan_id}", f"name {vlan_name}"]
+---> 18     results = task.run(task=napalm_configure, configuration=commands)
+     19     print(f"Configurations Applied on {task.host}")
+     20     print(results[0].result)
+
+
+[6]+  Stopped                 python ex4a.py 30 snmp30
+(py3_venv) [niroshen@norn19a ex4]$ vi ex4a.py
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ vi ex4a.py
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ python ex4a.py 30 snmp30
+Script name: ex4a.py
+Arguments: ['30', 'snmp30']
+Total arguments: 3
+VLAN ID: 30
+VLAN Name: snmp30
+printing commands
+['vlan 30', 'name snmp30']
+
+nxos1
+
+nxos2
+
+arista1
+Configurations Applied on arista1
+None
+
+arista2
+Configurations Applied on arista2
+None
+
+arista3
+Configurations Applied on arista3
+None
+
+arista4
+Configurations Applied on arista4
+None
+(py3_venv) [niroshen@norn19a ex4]$ python ex4a.py 31 snmp31
+Script name: ex4a.py
+Arguments: ['31', 'snmp31']
+Total arguments: 3
+VLAN ID: 31
+VLAN Name: snmp31
+printing commands
+['vlan 31', 'name snmp31']
+
+nxos1
+
+nxos2
+
+arista1
+Configurations Applied on arista1
+None
+
+arista2
+Configurations Applied on arista2
+None
+
+arista3
+Configurations Applied on arista3
+None
+
+arista4
+Configurations Applied on arista4
+None
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ vi kirk_ex4a.py
+(py3_venv) [niroshen@norn19a ex4]$ python kirk_ex4a.py 32 snmp32
+configure_vlan******************************************************************
+* arista1 ** changed : False ***************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : False --------------------------------------- INFO
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista2 ** changed : False ***************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : False --------------------------------------- INFO
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista3 ** changed : False ***************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : False --------------------------------------- INFO
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista4 ** changed : False ***************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : False --------------------------------------- INFO
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos1 ** changed : False *****************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : False --------------------------------------- INFO
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos2 ** changed : False *****************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : False --------------------------------------- INFO
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ vi test.py
+(py3_venv) [niroshen@norn19a ex4]$ python test.py 32 snmp32
+configure_vlan******************************************************************
+* arista1 ** changed : False ***************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : False --------------------------------------- INFO
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista2 ** changed : False ***************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : False --------------------------------------- INFO
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista3 ** changed : False ***************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : False --------------------------------------- INFO
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista4 ** changed : False ***************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : False --------------------------------------- INFO
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos1 ** changed : False *****************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : False --------------------------------------- INFO
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos2 ** changed : False *****************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : False --------------------------------------- INFO
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ python test.py
+configure_vlan******************************************************************
+* arista1 ** changed : False ***************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : False --------------------------------------- INFO
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista2 ** changed : False ***************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : False --------------------------------------- INFO
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista3 ** changed : False ***************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : False --------------------------------------- INFO
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista4 ** changed : False ***************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : False --------------------------------------- INFO
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos1 ** changed : False *****************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : False --------------------------------------- INFO
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos2 ** changed : False *****************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : False --------------------------------------- INFO
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ vi test2.py
+(py3_venv) [niroshen@norn19a ex4]$ python test.py 32 snmp32
+configure_vlan******************************************************************
+* arista1 ** changed : False ***************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : False --------------------------------------- INFO
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista2 ** changed : False ***************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : False --------------------------------------- INFO
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista3 ** changed : False ***************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : False --------------------------------------- INFO
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista4 ** changed : False ***************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : False --------------------------------------- INFO
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos1 ** changed : False *****************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : False --------------------------------------- INFO
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos2 ** changed : False *****************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : False --------------------------------------- INFO
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ python test2.py 32 snmp32
+--- Dry run: VLAN 32 (snmp32) ---
+configure_vlan******************************************************************
+* arista1 ** changed : True ****************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+@@ -48,6 +48,9 @@
+ vlan 31
+    name snmp31
+ !
++vlan 32
++   name snmp32
++!
+ vlan 123
+    name ntp_vlan
+ !
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista2 ** changed : True ****************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+@@ -48,6 +48,9 @@
+ vlan 31
+    name snmp31
+ !
++vlan 32
++   name snmp32
++!
+ vlan 123
+    name ntp_vlan
+ !
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista3 ** changed : True ****************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+@@ -48,6 +48,9 @@
+ vlan 31
+    name snmp31
+ !
++vlan 32
++   name snmp32
++!
+ vlan 123
+    name ntp_vlan
+ !
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista4 ** changed : True ****************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+@@ -48,6 +48,9 @@
+ vlan 31
+    name snmp31
+ !
++vlan 32
++   name snmp32
++!
+ vlan 123
+    name ntp_vlan
+ !
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos1 ** changed : True ******************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+vlan 32
+  name snmp32
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos2 ** changed : True ******************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+vlan 32
+  name snmp32
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Commit these changes? [y/N]: y
+--- Committing: VLAN 32 (snmp32) ---
+configure_vlan******************************************************************
+* arista1 ** changed : True ****************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+@@ -48,6 +48,9 @@
+ vlan 31
+    name snmp31
+ !
++vlan 32
++   name snmp32
++!
+ vlan 123
+    name ntp_vlan
+ !
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista2 ** changed : True ****************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+@@ -48,6 +48,9 @@
+ vlan 31
+    name snmp31
+ !
++vlan 32
++   name snmp32
++!
+ vlan 123
+    name ntp_vlan
+ !
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista3 ** changed : True ****************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+@@ -48,6 +48,9 @@
+ vlan 31
+    name snmp31
+ !
++vlan 32
++   name snmp32
++!
+ vlan 123
+    name ntp_vlan
+ !
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista4 ** changed : True ****************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+@@ -48,6 +48,9 @@
+ vlan 31
+    name snmp31
+ !
++vlan 32
++   name snmp32
++!
+ vlan 123
+    name ntp_vlan
+ !
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos1 ** changed : True ******************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+vlan 32
+  name snmp32
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos2 ** changed : True ******************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+vlan 32
+  name snmp32
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ ls
+config.yaml  ex4a.py  kirk_ex4a.py  nornir.log  test.py  test2.py
+(py3_venv) [niroshen@norn19a ex4]$ rm test.py
+(py3_venv) [niroshen@norn19a ex4]$ mv test2.py gemini_ex4a.py
+(py3_venv) [niroshen@norn19a ex4]$ python gemini_ex4a.py 33 snmp33
+--- Dry run: VLAN 33 (snmp33) ---
+configure_vlan******************************************************************
+* arista1 ** changed : True ****************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+@@ -51,6 +51,9 @@
+ vlan 32
+    name snmp32
+ !
++vlan 33
++   name snmp33
++!
+ vlan 123
+    name ntp_vlan
+ !
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista2 ** changed : True ****************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+@@ -51,6 +51,9 @@
+ vlan 32
+    name snmp32
+ !
++vlan 33
++   name snmp33
++!
+ vlan 123
+    name ntp_vlan
+ !
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista3 ** changed : True ****************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+@@ -51,6 +51,9 @@
+ vlan 32
+    name snmp32
+ !
++vlan 33
++   name snmp33
++!
+ vlan 123
+    name ntp_vlan
+ !
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista4 ** changed : True ****************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+@@ -51,6 +51,9 @@
+ vlan 32
+    name snmp32
+ !
++vlan 33
++   name snmp33
++!
+ vlan 123
+    name ntp_vlan
+ !
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos1 ** changed : True ******************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+vlan 33
+  name snmp33
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos2 ** changed : True ******************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+vlan 33
+  name snmp33
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Commit these changes? [y/N]: y
+--- Committing: VLAN 33 (snmp33) ---
+configure_vlan******************************************************************
+* arista1 ** changed : True ****************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+@@ -51,6 +51,9 @@
+ vlan 32
+    name snmp32
+ !
++vlan 33
++   name snmp33
++!
+ vlan 123
+    name ntp_vlan
+ !
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista2 ** changed : True ****************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+@@ -51,6 +51,9 @@
+ vlan 32
+    name snmp32
+ !
++vlan 33
++   name snmp33
++!
+ vlan 123
+    name ntp_vlan
+ !
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista3 ** changed : True ****************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+@@ -51,6 +51,9 @@
+ vlan 32
+    name snmp32
+ !
++vlan 33
++   name snmp33
++!
+ vlan 123
+    name ntp_vlan
+ !
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista4 ** changed : True ****************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+@@ -51,6 +51,9 @@
+ vlan 32
+    name snmp32
+ !
++vlan 33
++   name snmp33
++!
+ vlan 123
+    name ntp_vlan
+ !
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos1 ** changed : True ******************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+vlan 33
+  name snmp33
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos2 ** changed : True ******************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+vlan 33
+  name snmp33
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ ls
+config.yaml  ex4a.py  gemini_ex4a.py  kirk_ex4a.py  nornir.log
+(py3_venv) [niroshen@norn19a ex4]$  vi ex4a.py
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ python ex4a.py 34 snmp34
+Script name: ex4a.py
+Arguments: ['34', 'snmp34']
+Total arguments: 3
+VLAN ID: 34
+VLAN Name: snmp34
+printing commands
+['vlan 34', 'name snmp34']
+
+arista1
+Configurations Applied on arista1
+None
+
+arista2
+Configurations Applied on arista2
+None
+
+arista3
+Configurations Applied on arista3
+None
+
+arista4
+Configurations Applied on arista4
+None
+(py3_venv) [niroshen@norn19a ex4]$ python ex4a.py 35 snmp35
+Script name: ex4a.py
+Arguments: ['35', 'snmp35']
+Total arguments: 3
+VLAN ID: 35
+VLAN Name: snmp35
+printing commands
+['vlan 35', 'name snmp35']
+
+arista1
+Configurations Applied on arista1
+None
+
+arista2
+Configurations Applied on arista2
+None
+
+arista3
+Configurations Applied on arista3
+None
+
+arista4
+Configurations Applied on arista4
+None
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ mv gemini_ex4a.py gemini_ex4b.py
+(py3_venv) [niroshen@norn19a ex4]$ ls
+config.yaml  ex4a.py  gemini_ex4b.py  kirk_ex4a.py  nornir.log
+(py3_venv) [niroshen@norn19a ex4]$
+:wq
+

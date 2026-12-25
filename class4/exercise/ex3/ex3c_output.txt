@@ -1,0 +1,852 @@
+niroshen@norn19a.lasthop.io's password:
+    ┌──────────────────────────────────────────────────────────────────────┐
+    │                 • MobaXterm Personal Edition v26.2 •                 │
+    │               (SSH client, X server and network tools)               │
+    │                                                                      │
+    │ ⮞ SSH session to niroshen@norn19a.lasthop.io                         │
+    │   • Direct SSH      :  ✓                                             │
+    │   • SSH compression :  ✓                                             │
+    │   • SSH-browser     :  ✓                                             │
+    │   • X11-forwarding  :  ✗  (disabled or not supported by server)      │
+    │                                                                      │
+    │ ⮞ For more info, ctrl+click on help or visit our website.            │
+    └──────────────────────────────────────────────────────────────────────┘
+
+Updates Information Summary: available
+    1 Security notice(s)
+        1 Important Security notice(s)
+Security: kernel-1:6.1.193-244.422.amzn2023.x86_64 is an installed security update
+Security: kernel-1:6.1.193-244.421.amzn2023.x86_64 is the currently running version
+Run "sudo dnf update" to apply all updates.
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+Last login: Thu Dec 24 22:11:39 2026 from 62.56.17.140
+(py3_venv) [niroshen@norn19a ~]$
+(py3_venv) [niroshen@norn19a ~]$
+(py3_venv) [niroshen@norn19a ~]$ cd kirk-nor-notes/class4
+(py3_venv) [niroshen@norn19a class4]$ cd exercise/
+(py3_venv) [niroshen@norn19a exercise]$ ls
+ex1  ex2  ex3
+(py3_venv) [niroshen@norn19a exercise]$ cd ex3
+(py3_venv) [niroshen@norn19a ex3]$ ls
+config.yaml  ex3a.py  ex3a_output.txt  ex3b.py  ex3c.py  kirk_ex3b.py  nornir.log
+(py3_venv) [niroshen@norn19a ex3]$ vi ex3c.py
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$ python ex3c.py 25 snmp
+Script name: ex3c.py
+Arguments: ['25', 'snmp']
+Total arguments: 3
+VLAN ID: 25
+VLAN Name: snmp
+printing commands
+['vlan 25', 'name snmp']
+nxos1
+--------------------------------------------------
+Did the configuration change :  False
+Did the task fail :  False
+
+None
+
+Traceback (most recent call last):
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex3/ex3c.py", line 95, in <module>
+    main()
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex3/ex3c.py", line 90, in main
+    print(v[0].task_result[0].result)
+          ^^^^^^^^^^^^^^^^
+AttributeError: 'Result' object has no attribute 'task_result'
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$ vi ex3c.py
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$ python ex3c.py 25 snmp
+Script name: ex3c.py
+Arguments: ['25', 'snmp']
+Total arguments: 3
+VLAN ID: 25
+VLAN Name: snmp
+printing commands
+['vlan 25', 'name snmp']
+nxos1
+--------------------------------------------------
+Did the configuration change :  False
+Did the task fail :  False
+
+None
+
+Traceback (most recent call last):
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex3/ex3c.py", line 95, in <module>
+    main()
+  File "/home/niroshen/kirk-nor-notes/class4/exercise/ex3/ex3c.py", line 90, in main
+    print(v[0].task_result[0].result)
+          ^^^^^^^^^^^^^^^^
+AttributeError: 'Result' object has no attribute 'task_result'
+(py3_venv) [niroshen@norn19a ex3]$ vi ex3c.py
+(py3_venv) [niroshen@norn19a ex3]$ python ex3c.py 26 snmp1
+Script name: ex3c.py
+Arguments: ['26', 'snmp1']
+Total arguments: 3
+VLAN ID: 26
+VLAN Name: snmp1
+printing commands
+['vlan 26', 'name snmp1']
+nxos1
+--------------------------------------------------
+Did the configuration change :  False
+Did the task fail :  False
+
+Configurations Applied on nxos1
+
+ configure terminal
+Enter configuration commands, one per line. End with CNTL/Z.
+
+nxos1(config)#  vlan 26
+
+nxos1(config-vlan)# name snmp1
+
+nxos1(config-vlan)#  end
+
+nxos1#
+
+nxos2
+--------------------------------------------------
+Did the configuration change :  False
+Did the task fail :  False
+
+Configurations Applied on nxos2
+
+ configure terminal
+Enter configuration commands, one per line. End with CNTL/Z.
+
+nxos2(config)#  vlan 26
+
+nxos2(config-vlan)# name snmp1
+
+nxos2(config-vlan)#  end
+
+nxos2#
+
+arista1
+--------------------------------------------------
+Did the configuration change :  False
+Did the task fail :  False
+
+Configurations Applied on arista1
+
+configure terminal
+arista1(config)#vlan 26
+arista1(config-vlan-26)#name snmp1
+arista1(config-vlan-26)#end
+arista1#
+
+arista2
+--------------------------------------------------
+Did the configuration change :  False
+Did the task fail :  False
+
+Configurations Applied on arista2
+
+configure terminal
+arista2(config)#vlan 26
+arista2(config-vlan-26)#name snmp1
+arista2(config-vlan-26)#end
+arista2#
+
+arista3
+--------------------------------------------------
+Did the configuration change :  False
+Did the task fail :  False
+
+Configurations Applied on arista3
+
+configure terminal
+arista3(config)#vlan 26
+arista3(config-vlan-26)#name snmp1
+arista3(config-vlan-26)#end
+arista3#
+
+arista4
+--------------------------------------------------
+Did the configuration change :  False
+Did the task fail :  False
+
+Configurations Applied on arista4
+
+configure terminal
+arista4(config)#vlan 26
+arista4(config-vlan-26)#name snmp1
+arista4(config-vlan-26)#end
+arista4#
+
+(py3_venv) [niroshen@norn19a ex3]$ vi ex3c.py
+(py3_venv) [niroshen@norn19a ex3]$ python ex3c.py 27 snmp27
+Script name: ex3c.py
+Arguments: ['27', 'snmp27']
+Total arguments: 3
+VLAN ID: 27
+VLAN Name: snmp27
+printing commands
+['vlan 27', 'name snmp27']
+nxos1
+--------------------------------------------------
+Did the configuration change :  True
+Did the task fail :  False
+
+Configurations Applied on nxos1
+
+ configure terminal
+Enter configuration commands, one per line. End with CNTL/Z.
+
+nxos1(config)#  vlan 27
+
+nxos1(config-vlan)# name snmp27
+
+nxos1(config-vlan)#  end
+
+nxos1#
+
+nxos2
+--------------------------------------------------
+Did the configuration change :  True
+Did the task fail :  False
+
+Configurations Applied on nxos2
+
+ configure terminal
+Enter configuration commands, one per line. End with CNTL/Z.
+
+nxos2(config)#  vlan 27
+
+nxos2(config-vlan)# name snmp27
+
+nxos2(config-vlan)#  end
+
+nxos2#
+
+arista1
+--------------------------------------------------
+Did the configuration change :  True
+Did the task fail :  False
+
+Configurations Applied on arista1
+
+configure terminal
+arista1(config)#vlan 27
+arista1(config-vlan-27)#name snmp27
+arista1(config-vlan-27)#end
+arista1#
+
+arista2
+--------------------------------------------------
+Did the configuration change :  True
+Did the task fail :  False
+
+Configurations Applied on arista2
+
+configure terminal
+arista2(config)#vlan 27
+arista2(config-vlan-27)#name snmp27
+arista2(config-vlan-27)#end
+arista2#
+
+arista3
+--------------------------------------------------
+Did the configuration change :  True
+Did the task fail :  False
+
+Configurations Applied on arista3
+
+configure terminal
+arista3(config)#vlan 27
+arista3(config-vlan-27)#name snmp27
+arista3(config-vlan-27)#end
+arista3#
+
+arista4
+--------------------------------------------------
+Did the configuration change :  True
+Did the task fail :  False
+
+Configurations Applied on arista4
+
+configure terminal
+arista4(config)#vlan 27
+arista4(config-vlan-27)#name snmp27
+arista4(config-vlan-27)#end
+arista4#
+
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$ vi ex3c.py
+(py3_venv) [niroshen@norn19a ex3]$ python ex3c.py 27 snmp27
+Script name: ex3c.py
+Arguments: ['27', 'snmp27']
+Total arguments: 3
+VLAN ID: 27
+VLAN Name: snmp27
+printing commands
+['vlan 27', 'name snmp27']
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex3/ex3c.py(28)configure_vlan()
+     27         import ipdb; ipdb.set_trace()
+---> 28         if existing_vlan_id == vlan_id and existing_vlan_name == vlan_name:
+     29             task_result = multi_result
+
+ipdb> dir()
+['changed', 'existing_vlan_id', 'existing_vlan_name', 'ipdb', 'multi_result', 'task', 'vlan_id', 'vlan_name', 'vlan_out']
+ipdb> changed
+False
+ipdb> task.host
+Host: nxos1
+ipdb> multi_result
+MultiResult: [Result: "netmiko_send_command"]
+ipdb> multi_result[0]
+Result: "netmiko_send_command"
+ipdb> multi_result[0].result
+'27   snmp27                           active    \n'
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex3/ex3c.py(29)configure_vlan()
+     28         if existing_vlan_id == vlan_id and existing_vlan_name == vlan_name:
+---> 29             task_result = multi_result
+     30             return Result(host=task.host, changed=not-changed, failed=False, result="No changes: configuration already correct.", task_result=task_result)
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex3/ex3c.py(30)configure_vlan()
+     29             task_result = multi_result
+---> 30             return Result(host=task.host, changed=not-changed, failed=False, result="No changes: configuration already correct.", task_result=task_result)
+     31     else:
+
+ipdb> task_result[0].result
+'27   snmp27                           active    \n'
+ipdb> n
+--Return--
+Result: "None"
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex3/ex3c.py(30)configure_vlan()
+     29             task_result = multi_result
+---> 30             return Result(host=task.host, changed=not-changed, failed=False, result="No changes: configuration already correct.", task_result=task_result)
+     31     else:
+
+ipdb> n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(103)start()
+    102             r = self.task(self, **self.params)
+--> 103             if not isinstance(r, Result):
+    104                 r = Result(host=host, result=r)
+
+ipdb> n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(126)start()
+    125
+--> 126         r.name = self.name
+    127
+
+ipdb> n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(128)start()
+    127
+--> 128         if r.severity_level == DEFAULT_SEVERITY_LEVEL:
+    129             if r.failed:
+
+ipdb> n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(129)start()
+    128         if r.severity_level == DEFAULT_SEVERITY_LEVEL:
+--> 129             if r.failed:
+    130                 r.severity_level = logging.ERROR
+
+ipdb> n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(132)start()
+    131             else:
+--> 132                 r.severity_level = self.severity_level
+    133
+
+ipdb> up
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/plugins/runners/__init__.py(20)run()
+     19         for host in hosts:
+---> 20             result[host.name] = task.copy().start(host)
+     21         return result
+
+ipdb> up
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/__init__.py(148)run()
+    147
+--> 148         result = self.runner.run(run_task, run_on)
+    149
+
+ipdb> up
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex3/ex3c.py(82)main()
+     81     #nr = nr.filter(name="nxos1")
+---> 82     result = nr.run(task=configure_vlan, vlan_id = vlan_id, vlan_name = vlan_name)
+     83     for k, v in result.items():
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex3/ex3c.py(28)configure_vlan()
+     27         import ipdb; ipdb.set_trace()
+---> 28         if existing_vlan_id == vlan_id and existing_vlan_name == vlan_name:
+     29             task_result = multi_result
+
+ipdb> quit()
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex3/ex3c.py(28)configure_vlan()
+     27         import ipdb; ipdb.set_trace()
+---> 28         if existing_vlan_id == vlan_id and existing_vlan_name == vlan_name:
+     29             task_result = multi_result
+
+ipdb> q
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex3/ex3c.py(28)configure_vlan()
+     27         import ipdb; ipdb.set_trace()
+---> 28         if existing_vlan_id == vlan_id and existing_vlan_name == vlan_name:
+     29             task_result = multi_result
+
+ipdb> q
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex3/ex3c.py(28)configure_vlan()
+     27         import ipdb; ipdb.set_trace()
+---> 28         if existing_vlan_id == vlan_id and existing_vlan_name == vlan_name:
+     29             task_result = multi_result
+
+ipdb> q
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex3/ex3c.py(28)configure_vlan()
+     27         import ipdb; ipdb.set_trace()
+---> 28         if existing_vlan_id == vlan_id and existing_vlan_name == vlan_name:
+     29             task_result = multi_result
+
+
+[1]+  Stopped                 python ex3c.py 27 snmp27
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$ vi ex3c.py
+(py3_venv) [niroshen@norn19a ex3]$ python ex3c.py 27 snmp27
+Script name: ex3c.py
+Arguments: ['27', 'snmp27']
+Total arguments: 3
+VLAN ID: 27
+VLAN Name: snmp27
+printing commands
+['vlan 27', 'name snmp27']
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex3/ex3c.py(85)main()
+     84     import ipdb; ipdb.set_trace()
+---> 85     for k, v in result.items():
+     86         print(k)
+
+ipdb> dir()
+['commands', 'eos_filt', 'ipdb', 'no_of_args', 'nr', 'nxos_filt', 'result', 'test', 'vlan_id', 'vlan_name']
+ipdb> test
+dict_items([('nxos1', MultiResult: [Result: "configure_vlan", Result: "netmiko_send_command"]), ('nxos2', MultiResult: [Result: "configure_vlan", Result: "netmiko_send_command"]), ('arista1', MultiResult: [Result: "configure_vlan", Result: "netmiko_send_command"]), ('arista2', MultiResult: [Result: "configure_vlan", Result: "netmiko_send_command"]), ('arista3', MultiResult: [Result: "configure_vlan", Result: "netmiko_send_command"]), ('arista4', MultiResult: [Result: "configure_vlan", Result: "netmiko_send_command"])])
+ipdb> test['nxos1']
+*** TypeError: 'dict_items' object is not subscriptable
+ipdb> test[0]['nxos1']
+*** TypeError: 'dict_items' object is not subscriptable
+ipdb> test.items()
+*** AttributeError: 'dict_items' object has no attribute 'items'
+ipdb> dir(test)
+['__and__', '__class__', '__contains__', '__delattr__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getstate__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__iter__', '__le__', '__len__', '__lt__', '__ne__', '__new__', '__or__', '__rand__', '__reduce__', '__reduce_ex__', '__repr__', '__reversed__', '__ror__', '__rsub__', '__rxor__', '__setattr__', '__sizeof__', '__str__', '__sub__', '__subclasshook__', '__xor__', 'isdisjoint', 'mapping']
+ipdb> type(test)
+<class 'dict_items'>
+ipdb> !for k, v in test.items():
+*** IndentationError: expected an indented block after 'for' statement on line 1
+ipdb> l
+     80     nr = nr.filter(nxos_filt | eos_filt)
+     81     #nr = nr.filter(name="nxos1")
+     82     result = nr.run(task=configure_vlan, vlan_id = vlan_id, vlan_name = vlan_name)
+     83     test = result.items()
+     84     import ipdb; ipdb.set_trace()
+---> 85     for k, v in result.items():
+     86         print(k)
+     87         print("-" * 50)
+     88         print("Did the configuration change : ",v[0].changed)
+     89         print("Did the task fail : ", v[0].failed)
+     90         print()
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex3/ex3c.py(86)main()
+     85     for k, v in result.items():
+---> 86         print(k)
+     87         print("-" * 50)
+
+ipdb> k
+'nxos1'
+ipdb> v
+MultiResult: [Result: "configure_vlan", Result: "netmiko_send_command"]
+ipdb> v[0]
+Result: "configure_vlan"
+ipdb> v[1]
+Result: "netmiko_send_command"
+ipdb> dir(v)
+['__add__', '__class__', '__class_getitem__', '__contains__', '__delattr__', '__delitem__', '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattr__', '__getattribute__', '__getitem__', '__getstate__', '__gt__', '__hash__', '__iadd__', '__imul__', '__init__', '__init_subclass__', '__iter__', '__le__', '__len__', '__lt__', '__module__', '__mul__', '__ne__', '__new__', '__orig_bases__', '__reduce__', '__reduce_ex__', '__repr__', '__reversed__', '__rmul__', '__setattr__', '__setitem__', '__sizeof__', '__str__', '__subclasshook__', '__weakref__', 'append', 'changed', 'clear', 'copy', 'count', 'extend', 'failed', 'index', 'insert', 'name', 'pop', 'raise_on_error', 'remove', 'reverse', 'sort']
+ipdb> v.changed
+True
+ipdb> v.failed
+False
+ipdb> v.result
+'No changes: configuration already correct.'
+ipdb> v[0].result
+'No changes: configuration already correct.'
+ipdb> v[0].task_result
+MultiResult: [Result: "netmiko_send_command"]
+ipdb> v[0].task_result.result
+'27   snmp27                           active    \n'
+ipdb> v[1].task_result.result
+*** AttributeError: 'Result' object has no attribute 'task_result'
+ipdb> v[1].task_result[0]
+*** AttributeError: 'Result' object has no attribute 'task_result'
+
+[2]+  Stopped                 python ex3c.py 27 snmp27
+(py3_venv) [niroshen@norn19a ex3]$ vi ex3c.py
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$ python ex3c.py 27 snmp27
+Script name: ex3c.py
+Arguments: ['27', 'snmp27']
+Total arguments: 3
+VLAN ID: 27
+VLAN Name: snmp27
+printing commands
+['vlan 27', 'name snmp27']
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex3/ex3c.py(85)main()
+     84     import ipdb; ipdb.set_trace()
+---> 85     for k, v in result.items():
+     86         print(k)
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex3/ex3c.py(86)main()
+     85     for k, v in result.items():
+---> 86         print(k)
+     87         print("-" * 50)
+
+ipdb> n
+nxos1
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex3/ex3c.py(87)main()
+     86         print(k)
+---> 87         print("-" * 50)
+     88         print("Did the configuration change : ",v[0].changed)
+
+ipdb> n
+--------------------------------------------------
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex3/ex3c.py(88)main()
+     87         print("-" * 50)
+---> 88         print("Did the configuration change : ",v[0].changed)
+     89         print("Did the task fail : ", v[0].failed)
+
+ipdb> n
+Did the configuration change :  False
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex3/ex3c.py(89)main()
+     88         print("Did the configuration change : ",v[0].changed)
+---> 89         print("Did the task fail : ", v[0].failed)
+     90         print()
+
+ipdb> n
+Did the task fail :  False
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex3/ex3c.py(90)main()
+     89         print("Did the task fail : ", v[0].failed)
+---> 90         print()
+     91         print(v[0].result)
+
+ipdb> n
+
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex3/ex3c.py(91)main()
+     90         print()
+---> 91         print(v[0].result)
+     92         print()
+
+ipdb> n
+No changes: configuration already correct.
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex3/ex3c.py(92)main()
+     91         print(v[0].result)
+---> 92         print()
+     93         print(v[0].task_result[0].result)
+
+ipdb> n
+
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex3/ex3c.py(93)main()
+     92         print()
+---> 93         print(v[0].task_result[0].result)
+     94         print()
+
+ipdb> n
+27   snmp27                           active
+
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex3/ex3c.py(94)main()
+     93         print(v[0].task_result[0].result)
+---> 94         print()
+     95
+
+
+[3]+  Stopped                 python ex3c.py 27 snmp27
+(py3_venv) [niroshen@norn19a ex3]$ vi ex3c.py
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$ python ex3c.py 27 snmp27
+Script name: ex3c.py
+Arguments: ['27', 'snmp27']
+Total arguments: 3
+VLAN ID: 27
+VLAN Name: snmp27
+printing commands
+['vlan 27', 'name snmp27']
+nxos1
+--------------------------------------------------
+Did the configuration change :  False
+Did the task fail :  False
+
+No changes: configuration already correct.
+
+27   snmp27                           active
+
+
+nxos2
+--------------------------------------------------
+Did the configuration change :  False
+Did the task fail :  False
+
+No changes: configuration already correct.
+
+27   snmp27                           active
+
+
+arista1
+--------------------------------------------------
+Did the configuration change :  False
+Did the task fail :  False
+
+No changes: configuration already correct.
+
+27    snmp27                           active
+
+arista2
+--------------------------------------------------
+Did the configuration change :  False
+Did the task fail :  False
+
+No changes: configuration already correct.
+
+27    snmp27                           active
+
+arista3
+--------------------------------------------------
+Did the configuration change :  False
+Did the task fail :  False
+
+No changes: configuration already correct.
+
+27    snmp27                           active
+
+arista4
+--------------------------------------------------
+Did the configuration change :  False
+Did the task fail :  False
+
+No changes: configuration already correct.
+
+27    snmp27                           active
+
+(py3_venv) [niroshen@norn19a ex3]$ python ex3c.py 28 snmp28
+Script name: ex3c.py
+Arguments: ['28', 'snmp28']
+Total arguments: 3
+VLAN ID: 28
+VLAN Name: snmp28
+printing commands
+['vlan 28', 'name snmp28']
+nxos1
+--------------------------------------------------
+Did the configuration change :  True
+Did the task fail :  False
+
+Configurations Applied on nxos1
+
+ configure terminal
+Enter configuration commands, one per line. End with CNTL/Z.
+
+nxos1(config)#  vlan 28
+
+nxos1(config-vlan)# name snmp28
+
+nxos1(config-vlan)#  end
+
+nxos1#
+
+nxos2
+--------------------------------------------------
+Did the configuration change :  True
+Did the task fail :  False
+
+Configurations Applied on nxos2
+
+ configure terminal
+Enter configuration commands, one per line. End with CNTL/Z.
+
+nxos2(config)#  vlan 28
+
+nxos2(config-vlan)# name snmp28
+
+nxos2(config-vlan)#  end
+
+nxos2#
+
+arista1
+--------------------------------------------------
+Did the configuration change :  True
+Did the task fail :  False
+
+Configurations Applied on arista1
+
+configure terminal
+arista1(config)#vlan 28
+arista1(config-vlan-28)#name snmp28
+arista1(config-vlan-28)#end
+arista1#
+
+arista2
+--------------------------------------------------
+Did the configuration change :  True
+Did the task fail :  False
+
+Configurations Applied on arista2
+
+configure terminal
+arista2(config)#vlan 28
+arista2(config-vlan-28)#name snmp28
+arista2(config-vlan-28)#end
+arista2#
+
+arista3
+--------------------------------------------------
+Did the configuration change :  True
+Did the task fail :  False
+
+Configurations Applied on arista3
+
+configure terminal
+arista3(config)#vlan 28
+arista3(config-vlan-28)#name snmp28
+arista3(config-vlan-28)#end
+arista3#
+
+arista4
+--------------------------------------------------
+Did the configuration change :  True
+Did the task fail :  False
+
+Configurations Applied on arista4
+
+configure terminal
+arista4(config)#vlan 28
+arista4(config-vlan-28)#name snmp28
+arista4(config-vlan-28)#end
+arista4#
+
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$ cat ex3c.py
+from nornir import InitNornir
+from nornir_netmiko import netmiko_send_config
+from nornir.core.filter import F
+from nornir_utils.plugins.functions import print_result
+from nornir_netmiko import netmiko_send_command
+from nornir.core.task import Result
+import sys
+
+
+
+def configure_vlan(task, vlan_id, vlan_name):
+    changed = False
+    # import pdbr
+    # pdbr.set_trace()
+    #print()
+    #print(task.host)
+
+    multi_result = task.run(
+        task=netmiko_send_command, command_string=f"show vlan brief | i {vlan_id}"
+    )
+
+    # Inspect results and return if already correct
+    vlan_out = multi_result[0].result
+    if vlan_out:
+        existing_vlan_id = vlan_out.split()[0]
+        existing_vlan_name = vlan_out.split()[1]
+        #import ipdb; ipdb.set_trace()
+        if existing_vlan_id == vlan_id and existing_vlan_name == vlan_name:
+            task_result = multi_result
+            return Result(host=task.host, changed=False, failed=False, result="No changes: configuration already correct.", task_result=task_result)
+    else:
+        # To force enable mode
+        net_connect = task.host.get_connection("netmiko", task.nornir.config)
+        #net_connect.enable()   ### entering enable will become a requirement depending on user accout privillage
+        #print("gloabal delay factor : ", net_connect.global_delay_factor)
+        #print("fast_cli : ", net_connect.fast_cli)
+
+        # Direct inline configsi
+        commands = [f"vlan {vlan_id}", f"name {vlan_name}"]
+        #commands = ["interface loopback90", "ip address 172.31.90.1/32"]
+        task_result = task.run(task=netmiko_send_config, config_commands=commands)
+        #print(f"Configurations Applied on {task.host}")
+        #print(task_result[0].result)
+        return Result(host=task.host, changed=True, failed=False, result=f"Configurations Applied on {task.host}", task_result=task_result)
+
+
+def main():
+
+    print("Script name:", sys.argv[0])
+    print("Arguments:", sys.argv[1:])
+
+    no_of_args = len(sys.argv)
+
+    print(f"Total arguments: {no_of_args}")
+
+    try:
+        if no_of_args != 3:
+                raise ValueError("Incorrect number of arguments")
+
+        vlan_id = sys.argv[1]
+        vlan_name = sys.argv[2]
+
+        print(f"VLAN ID: {vlan_id}")
+        print(f"VLAN Name: {vlan_name}")
+
+    except ValueError:
+        print("Error: This script requires two arguments: a VLAN ID followed by its name.")
+        sys.exit(1)
+
+
+    commands = [f"vlan {vlan_id}", f"name {vlan_name}"]
+    print("printing commands")
+    print(commands)
+
+    nr = InitNornir(
+           config_file="config.yaml", runner={"plugin": "serial", "options": {}}
+       )
+    nxos_filt = F(groups__contains="nxos")
+    eos_filt = F(groups__contains="eos")
+    nr = nr.filter(nxos_filt | eos_filt)
+    #nr = nr.filter(name="nxos1")
+    result = nr.run(task=configure_vlan, vlan_id = vlan_id, vlan_name = vlan_name)
+    test = result.items()
+    #import ipdb; ipdb.set_trace()
+    for k, v in result.items():
+        print(k)
+        print("-" * 50)
+        print("Did the configuration change : ",v[0].changed)
+        print("Did the task fail : ", v[0].failed)
+        print()
+        print(v[0].result)
+        print()
+        print(v[0].task_result[0].result)
+        print()
+
+if __name__ == "__main__":
+
+        main()
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+
