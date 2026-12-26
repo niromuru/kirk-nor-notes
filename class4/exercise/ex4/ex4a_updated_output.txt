@@ -1,0 +1,732 @@
+niroshen@norn19a.lasthop.io's password:
+    ┌──────────────────────────────────────────────────────────────────────┐
+    │                 • MobaXterm Personal Edition v26.2 •                 │
+    │               (SSH client, X server and network tools)               │
+    │                                                                      │
+    │ ⮞ SSH session to niroshen@norn19a.lasthop.io                         │
+    │   • Direct SSH      :  ✓                                             │
+    │   • SSH compression :  ✓                                             │
+    │   • SSH-browser     :  ✓                                             │
+    │   • X11-forwarding  :  ✗  (disabled or not supported by server)      │
+    │                                                                      │
+    │ ⮞ For more info, ctrl+click on help or visit our website.            │
+    └──────────────────────────────────────────────────────────────────────┘
+
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+Last login: Fri Dec 25 03:24:00 2026 from 185.100.234.241
+(py3_venv) [niroshen@norn19a ~]$ cd kirk-nor-notes/class4/exercise/ex4
+(py3_venv) [niroshen@norn19a ex4]$ ls
+config.yaml  ex4_output.txt  ex4a.py  gemini_ex4b.py  kirk_ex4a.py  nornir.log
+(py3_venv) [niroshen@norn19a ex4]$ ls -l
+total 84
+-rw-r--r--. 1 niroshen niroshen   224 Dec 25 02:42 config.yaml
+-rw-r--r--. 1 niroshen niroshen 40051 Dec 25 03:38 ex4_output.txt
+-rw-r--r--. 1 niroshen niroshen  1715 Dec 25 03:35 ex4a.py
+-rw-r--r--. 1 niroshen niroshen  2158 Dec 25 03:22 gemini_ex4b.py
+-rw-r--r--. 1 niroshen niroshen   811 Dec 25 03:14 kirk_ex4a.py
+-rw-r--r--. 1 niroshen niroshen 26849 Dec 25 03:36 nornir.log
+(py3_venv) [niroshen@norn19a ex4]$ vi kirk_ex4a.py
+(py3_venv) [niroshen@norn19a ex4]$ python kirk_ex4a.py
+configure_vlan******************************************************************
+* arista1 ** changed : True ****************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+@@ -21,6 +21,9 @@
+ !
+ vlan 2-7
+ !
++vlan 35
++   name ntp_vlan_35
++!
+ management api http-commands
+    protocol https ssl profile selfSignedSSLProfile
+    no shutdown
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista2 ** changed : True ****************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+@@ -21,6 +21,9 @@
+ !
+ vlan 2-7
+ !
++vlan 35
++   name ntp_vlan_35
++!
+ management api http-commands
+    protocol https ssl profile selfSignedSSLProfile
+    no shutdown
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista3 ** changed : True ****************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+@@ -21,6 +21,9 @@
+ !
+ vlan 2-7
+ !
++vlan 35
++   name ntp_vlan_35
++!
+ management api http-commands
+    protocol https ssl profile selfSignedSSLProfile
+    no shutdown
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista4 ** changed : True ****************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+@@ -21,6 +21,9 @@
+ !
+ vlan 2-7
+ !
++vlan 35
++   name ntp_vlan_35
++!
+ management api http-commands
+    protocol https ssl profile selfSignedSSLProfile
+    no shutdown
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos1 ** changed : True ******************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+vlan 35
+  name ntp_vlan_35
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos2 ** changed : True ******************************************************
+vvvv configure_vlan ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+vlan 35
+  name ntp_vlan_35
+^^^^ END configure_vlan ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(py3_venv) [niroshen@norn19a ex4]$ history | grep netmiko
+   15  mv 0607_netmiko_textfsm.log 0607_netmiko_textfsm.py
+  150  cd netmiko_textfsm/
+  373  cd netmiko_textfsm/
+  419  cd netmiko_file_copy/
+  439  netmiko-show --cmd "dir | test_file4.txt" cisco3
+  440  netmiko-show --cmd "dir | inc test_file4.txt" cisco3
+  441  netmiko-show --cmd "dir | inc test_file4.txt" cisco
+  445  vi my_terminal_logs/netmiko_file_copy1.py
+  450  cd netmiko_file_copy/
+  460  netmiko-show --cmd "dir | inc test_file4.txt" arista
+  461  netmiko-show --cmd "dir flash:/test_file4.txt" arista
+  462  netmiko-show --cmd "dir bootflash:/test_file4.txt" nxos
+  463  netmiko-show --cmd "dir bootflash:/test_file4.txt" junos
+  464  netmiko-show --cmd "dir bootflash:/test_file4.txt" srx
+  466  vi ../my_terminal_logs/netmiko_file_copy02.py
+  468  mv ../my_terminal_logs/netmiko_file_copy1.py ../my_terminal_logs/netmiko_file_copy01.py
+  479  cd netmiko_config/
+  495  vi my_terminal_logs/netmiko_config.py
+  528  history | grep netmiko
+  529  netmiko-show --cmd "show run int lo123" arista
+  549  cd netmiko_file_copy/
+  680  cd netmiko_file_copy/
+  692  cd netmiko_file_copy/
+  800  cd netmiko_config/
+ 1005  history | grep netmiko
+(py3_venv) [niroshen@norn19a ex4]$ netmiko-show --cmd "show run vlan 35" nxos
+
+╭─ nxos1 ───────────────────────────────────────────────────────╮
+│                                                               │
+│                                                               │
+│ !Command: show running-config vlan 35                         │
+│ !Running configuration last done at: Sat Dec 26 06:05:56 2026 │
+│ !Time: Sat Dec 26 06:09:21 2026                               │
+│                                                               │
+│ version 9.2(3) Bios:version                                   │
+│ vlan dot1Q tag native                                         │
+│                                                               │
+│ vlan 35                                                       │
+│ vlan 35                                                       │
+│   name ntp_vlan_35                                            │
+│                                                               │
+│                                                               │
+│                                                               │
+│                                                               │
+╰───────────────────────────────────────────────────────────────╯
+
+
+╭─ nxos2 ───────────────────────────────────────────────────────╮
+│                                                               │
+│                                                               │
+│ !Command: show running-config vlan 35                         │
+│ !Running configuration last done at: Sat Dec 26 06:06:37 2026 │
+│ !Time: Sat Dec 26 06:09:22 2026                               │
+│                                                               │
+│ version 9.2(3) Bios:version                                   │
+│ vlan dot1Q tag native                                         │
+│                                                               │
+│ vlan 35                                                       │
+│ vlan 35                                                       │
+│   name ntp_vlan_35                                            │
+│                                                               │
+│                                                               │
+│                                                               │
+│                                                               │
+╰───────────────────────────────────────────────────────────────╯
+
+(py3_venv) [niroshen@norn19a ex4]$ netmiko-show --cmd "show run vlan 35" arista
+
+╭─ arista1 ───────╮
+│                 │
+│ % Invalid input │
+│                 │
+╰─────────────────╯
+
+
+╭─ arista2 ───────╮
+│                 │
+│ % Invalid input │
+│                 │
+╰─────────────────╯
+
+
+╭─ arista3 ───────╮
+│                 │
+│ % Invalid input │
+│                 │
+╰─────────────────╯
+
+
+╭─ arista4 ───────╮
+│                 │
+│ % Invalid input │
+│                 │
+╰─────────────────╯
+
+(py3_venv) [niroshen@norn19a ex4]$ netmiko-show --cmd "show run | sec vlan" arista
+
+╭─ arista1 ─────────────────────╮
+│                               │
+│ vlan 2-7                      │
+│ vlan 35                       │
+│    name ntp_vlan_35           │
+│ interface Ethernet2           │
+│    switchport access vlan 2   │
+│ interface Ethernet3           │
+│    switchport access vlan 3   │
+│ interface Ethernet4           │
+│    switchport access vlan 4   │
+│ interface Ethernet5           │
+│    switchport access vlan 5   │
+│ interface Ethernet6           │
+│    switchport access vlan 6   │
+│ interface Ethernet7           │
+│    switchport access vlan 7   │
+│ interface Vlan1               │
+│    ip address 10.220.88.28/24 │
+│                               │
+╰───────────────────────────────╯
+
+
+╭─ arista2 ─────────────────────╮
+│                               │
+│ vlan 2-7                      │
+│ vlan 35                       │
+│    name ntp_vlan_35           │
+│ interface Ethernet2           │
+│    switchport access vlan 2   │
+│ interface Ethernet3           │
+│    switchport access vlan 3   │
+│ interface Ethernet4           │
+│    switchport access vlan 4   │
+│ interface Ethernet5           │
+│    switchport access vlan 5   │
+│ interface Ethernet6           │
+│    switchport access vlan 6   │
+│ interface Ethernet7           │
+│    switchport access vlan 7   │
+│ interface Vlan1               │
+│    ip address 10.220.88.29/24 │
+│                               │
+╰───────────────────────────────╯
+
+
+╭─ arista3 ─────────────────────╮
+│                               │
+│ vlan 2-7                      │
+│ vlan 35                       │
+│    name ntp_vlan_35           │
+│ interface Ethernet2           │
+│    switchport access vlan 2   │
+│ interface Ethernet3           │
+│    switchport access vlan 3   │
+│ interface Ethernet4           │
+│    switchport access vlan 4   │
+│ interface Ethernet5           │
+│    switchport access vlan 5   │
+│ interface Ethernet6           │
+│    switchport access vlan 6   │
+│ interface Ethernet7           │
+│    switchport access vlan 7   │
+│ interface Vlan1               │
+│    ip address 10.220.88.30/24 │
+│                               │
+╰───────────────────────────────╯
+
+
+╭─ arista4 ─────────────────────╮
+│                               │
+│ vlan 2-7                      │
+│ vlan 35                       │
+│    name ntp_vlan_35           │
+│ interface Ethernet2           │
+│    switchport access vlan 2   │
+│ interface Ethernet3           │
+│    switchport access vlan 3   │
+│ interface Ethernet4           │
+│    switchport access vlan 4   │
+│ interface Ethernet5           │
+│    switchport access vlan 5   │
+│ interface Ethernet6           │
+│    switchport access vlan 6   │
+│ interface Ethernet7           │
+│    switchport access vlan 7   │
+│ interface Vlan1               │
+│    ip address 10.220.88.31/24 │
+│                               │
+╰───────────────────────────────╯
+
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ vi ex4a.py
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ vi ex4a.py 36 vlan36
+3 files to edit
+(py3_venv) [niroshen@norn19a ex4]$ python ex4a.py 36 vlan36
+Script name: ex4a.py
+Arguments: ['36', 'vlan36']
+Total arguments: 3
+VLAN ID: 36
+VLAN Name: vlan36
+printing commands
+['vlan 36', 'name vlan36']
+
+nxos1
+Configurations Applied on nxos1
+None
+(py3_venv) [niroshen@norn19a ex4]$ netmiko-show --cmd "show run vlan 36" arista
+
+╭─ arista1 ───────╮
+│                 │
+│ % Invalid input │
+│                 │
+╰─────────────────╯
+
+
+╭─ arista2 ───────╮
+│                 │
+│ % Invalid input │
+│                 │
+╰─────────────────╯
+
+
+╭─ arista3 ───────╮
+│                 │
+│ % Invalid input │
+│                 │
+╰─────────────────╯
+
+
+╭─ arista4 ───────╮
+│                 │
+│ % Invalid input │
+│                 │
+╰─────────────────╯
+
+(py3_venv) [niroshen@norn19a ex4]$ netmiko-show --cmd "show run vlan 36" nxos
+
+╭─ nxos1 ───────────────────────────────────────────────────────╮
+│                                                               │
+│                                                               │
+│ !Command: show running-config vlan 36                         │
+│ !Running configuration last done at: Sat Dec 26 06:15:54 2026 │
+│ !Time: Sat Dec 26 06:17:01 2026                               │
+│                                                               │
+│ version 9.2(3) Bios:version                                   │
+│ vlan dot1Q tag native                                         │
+│                                                               │
+│ vlan 36                                                       │
+│ vlan 36                                                       │
+│   name vlan36                                                 │
+│                                                               │
+│                                                               │
+│                                                               │
+│                                                               │
+╰───────────────────────────────────────────────────────────────╯
+
+
+╭─ nxos2 ───────────────────────────────────────────────────────╮
+│                                                               │
+│                                                               │
+│ !Command: show running-config vlan 36                         │
+│ !Running configuration last done at: Sat Dec 26 06:06:37 2026 │
+│ !Time: Sat Dec 26 06:17:02 2026                               │
+│                                                               │
+│ version 9.2(3) Bios:version                                   │
+│ vlan dot1Q tag native                                         │
+│                                                               │
+│                                                               │
+│                                                               │
+│                                                               │
+╰───────────────────────────────────────────────────────────────╯
+
+(py3_venv) [niroshen@norn19a ex4]$ vi ex4a.py
+(py3_venv) [niroshen@norn19a ex4]$ python ex4a.py 37 vlan37
+Script name: ex4a.py
+Arguments: ['37', 'vlan37']
+Total arguments: 3
+VLAN ID: 37
+VLAN Name: vlan37
+printing commands
+['vlan 37', 'name vlan37']
+
+nxos1
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(25)configure_vlan()
+     23     results = task.run(task=napalm_configure, configuration=commands)
+     24     import pdbr; pdbr.set_trace()
+---> 25     print(f"Configurations Applied on {task.host}")
+     26     print(results[0].result)
+     27
+
+(Pdbr) dir()
+['commands', 'pdbr', 'results', 'task', 'vlan_id', 'vlan_name']
+(Pdbr) results
+MultiResult: [Result: "napalm_configure"]
+(Pdbr) results[0]
+Result: "napalm_configure"
+(Pdbr) dir(results[0])
+[
+    '__class__',
+    '__delattr__',
+    '__dict__',
+    '__dir__',
+    '__doc__',
+    '__eq__',
+    '__format__',
+    '__ge__',
+    '__getattribute__',
+    '__getstate__',
+    '__gt__',
+    '__hash__',
+    '__init__',
+    '__init_subclass__',
+    '__le__',
+    '__lt__',
+    '__module__',
+    '__ne__',
+    '__new__',
+    '__reduce__',
+    '__reduce_ex__',
+    '__repr__',
+    '__setattr__',
+    '__sizeof__',
+    '__str__',
+    '__subclasshook__',
+    '__weakref__',
+    'changed',
+    'diff',
+    'exception',
+    'failed',
+    'host',
+    'name',
+    'result',
+    'severity_level',
+    'stderr',
+    'stdout'
+]
+(Pdbr) results[0].result
+(Pdbr) results[0].changed
+True
+(Pdbr) results[0].stdout
+(Pdbr) results[0].diff
+'vlan 37\n     name vlan37'
+(Pdbr) print(results[0].diff)
+vlan 37
+     name vlan37
+
+[1]+  Stopped                 python ex4a.py 37 vlan37
+(py3_venv) [niroshen@norn19a ex4]$ vi ex4a.py
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ python ex4a.py 27 vlan28
+Script name: ex4a.py
+Arguments: ['27', 'vlan28']
+Total arguments: 3
+VLAN ID: 27
+VLAN Name: vlan28
+printing commands
+['vlan 27', 'name vlan28']
+
+nxos1
+> /home/niroshen/kirk-nor-notes/class4/exercise/ex4/ex4a.py(25)configure_vlan()
+     23     results = task.run(task=napalm_configure, configuration=commands)
+     24     import pdbr; pdbr.set_trace()
+---> 25     print(f"Configurations Applied on {task.host}")
+     26     #print(results[0].diff)
+     27     print_result(results)
+
+
+[2]+  Stopped                 python ex4a.py 27 vlan28
+(py3_venv) [niroshen@norn19a ex4]$ vi ex4a.py
+(py3_venv) [niroshen@norn19a ex4]$ vi ex4a.py
+(py3_venv) [niroshen@norn19a ex4]$ python ex4a.py 26 vlan26
+Script name: ex4a.py
+Arguments: ['26', 'vlan26']
+Total arguments: 3
+VLAN ID: 26
+VLAN Name: vlan26
+printing commands
+['vlan 26', 'name vlan26']
+
+nxos1
+
+nxos2
+
+arista1
+
+arista2
+
+arista3
+
+arista4
+Configurations Applied on arista4
+vvvv arista4: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+@@ -21,6 +21,9 @@
+ !
+ vlan 2-7
+ !
++vlan 26
++   name vlan26
++!
+ vlan 35
+    name ntp_vlan_35
+ !
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Configurations Applied on arista3
+vvvv arista3: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+@@ -21,6 +21,9 @@
+ !
+ vlan 2-7
+ !
++vlan 26
++   name vlan26
++!
+ vlan 35
+    name ntp_vlan_35
+ !
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Configurations Applied on arista1
+vvvv arista1: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+@@ -21,6 +21,9 @@
+ !
+ vlan 2-7
+ !
++vlan 26
++   name vlan26
++!
+ vlan 35
+    name ntp_vlan_35
+ !
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Configurations Applied on arista2
+vvvv arista2: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+@@ -21,6 +21,9 @@
+ !
+ vlan 2-7
+ !
++vlan 26
++   name vlan26
++!
+ vlan 35
+    name ntp_vlan_35
+ !
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Configurations Applied on nxos1
+vvvv nxos1: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+vlan 26
+     name vlan26
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Configurations Applied on nxos2
+vvvv nxos2: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+vlan 26
+     name vlan26
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(py3_venv) [niroshen@norn19a ex4]$ vi ex4a.py
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ python ex4a.py 25 vlan25
+Script name: ex4a.py
+Arguments: ['25', 'vlan25']
+Total arguments: 3
+VLAN ID: 25
+VLAN Name: vlan25
+printing commands
+['vlan 25', 'name vlan25']
+
+arista2
+--------------------------------------------------
+Configurations Applied on arista2
+vvvv arista2: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+@@ -21,6 +21,9 @@
+ !
+ vlan 2-7
+ !
++vlan 25
++   name vlan25
++!
+ vlan 26
+    name vlan26
+ !
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+arista4
+--------------------------------------------------
+Configurations Applied on arista4
+vvvv arista4: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+@@ -21,6 +21,9 @@
+ !
+ vlan 2-7
+ !
++vlan 25
++   name vlan25
++!
+ vlan 26
+    name vlan26
+ !
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+arista3
+--------------------------------------------------
+Configurations Applied on arista3
+vvvv arista3: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+@@ -21,6 +21,9 @@
+ !
+ vlan 2-7
+ !
++vlan 25
++   name vlan25
++!
+ vlan 26
+    name vlan26
+ !
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+arista1
+--------------------------------------------------
+Configurations Applied on arista1
+vvvv arista1: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+@@ -21,6 +21,9 @@
+ !
+ vlan 2-7
+ !
++vlan 25
++   name vlan25
++!
+ vlan 26
+    name vlan26
+ !
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+nxos1
+--------------------------------------------------
+Configurations Applied on nxos1
+vvvv nxos1: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+vlan 25
+     name vlan25
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+nxos2
+--------------------------------------------------
+Configurations Applied on nxos2
+vvvv nxos2: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+vlan 25
+     name vlan25
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ cat ex4a.py
+import napalm.eos  # noqa
+import napalm.nxos  # noqa
+from nornir import InitNornir
+from nornir.core.filter import F
+from nornir_utils.plugins.functions import print_result
+import sys
+from nornir_napalm.plugins.tasks import napalm_get
+from nornir_napalm.plugins.tasks import napalm_configure
+
+
+
+def configure_vlan(task, vlan_id, vlan_name):
+
+    #import pdbr; pdbr.set_trace()
+
+    # Direct inline configsi
+    commands = f"""vlan {vlan_id}
+     name {vlan_name}"""
+
+    results = task.run(task=napalm_configure, configuration=commands)
+    #import pdbr; pdbr.set_trace()
+    print()
+    print(task.host)
+    print("-" * 50)
+    print(f"Configurations Applied on {task.host}")
+    #print(results[0].diff)
+    print_result(results)
+
+
+def main():
+    #import ipdb; ipdb.set_trace()
+    print("Script name:", sys.argv[0])
+    print("Arguments:", sys.argv[1:])
+
+    no_of_args = len(sys.argv)
+
+    print(f"Total arguments: {no_of_args}")
+
+    try:
+        if no_of_args != 3:
+                raise ValueError("Incorrect number of arguments")
+
+        vlan_id = sys.argv[1]
+        vlan_name = sys.argv[2]
+
+        print(f"VLAN ID: {vlan_id}")
+        print(f"VLAN Name: {vlan_name}")
+
+    except ValueError:
+        print("Error: This script requires two arguments: a VLAN ID followed by its name.")
+        sys.exit(1)
+
+
+    commands = [f"vlan {vlan_id}", f"name {vlan_name}"]
+    print("printing commands")
+    print(commands)
+
+    nr = InitNornir(
+           #config_file="config.yaml", runner={"plugin": "serial", "options": {}}
+           config_file="config.yaml", runner={"plugin": "threaded", "options": {"num_workers" : 10}}
+       )
+    nxos_filt = F(groups__contains="nxos")
+    eos_filt = F(groups__contains="eos")
+    nr = nr.filter(eos_filt|nxos_filt)
+    #nr = nr.filter(name="nxos1")
+    nr.run(task=configure_vlan, vlan_id = vlan_id, vlan_name = vlan_name)
+
+
+if __name__ == "__main__":
+
+        main()
+(py3_venv) [niroshen@norn19a ex4]$
+

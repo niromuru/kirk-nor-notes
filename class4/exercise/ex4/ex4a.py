@@ -12,14 +12,20 @@ from nornir_napalm.plugins.tasks import napalm_configure
 def configure_vlan(task, vlan_id, vlan_name):
 
     #import pdbr; pdbr.set_trace()
-    print()
-    print(task.host)
 
     # Direct inline configsi
-    commands = [f"vlan {vlan_id}", f"name {vlan_name}"]
+    commands = f"""vlan {vlan_id}
+     name {vlan_name}"""
+
     results = task.run(task=napalm_configure, configuration=commands)
+    #import pdbr; pdbr.set_trace()
+    print()
+    print(task.host)
+    print("-" * 50)
     print(f"Configurations Applied on {task.host}")
-    print(results[0].result)
+    #print(results[0].diff)
+    print_result(results)
+
 
 def main():
     #import ipdb; ipdb.set_trace()
@@ -50,11 +56,12 @@ def main():
     print(commands)
     
     nr = InitNornir(
-           config_file="config.yaml", runner={"plugin": "serial", "options": {}}
+           #config_file="config.yaml", runner={"plugin": "serial", "options": {}}
+           config_file="config.yaml", runner={"plugin": "threaded", "options": {"num_workers" : 10}}
        )
     nxos_filt = F(groups__contains="nxos")
     eos_filt = F(groups__contains="eos")
-    nr = nr.filter(eos_filt)
+    nr = nr.filter(eos_filt|nxos_filt)
     #nr = nr.filter(name="nxos1")
     nr.run(task=configure_vlan, vlan_id = vlan_id, vlan_name = vlan_name)
 

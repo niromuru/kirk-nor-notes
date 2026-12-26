@@ -1,0 +1,37 @@
+config.yaml  kirk_exercise5c.py  nornir.log
+(py3_venv) [niroshen@norn19a ex5]$ python kirk_exercise5c.py
+napalm_configure****************************************************************
+* arista4 ** changed : True ****************************************************
+vvvv napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+@@ -62,6 +62,9 @@
+ interface Ethernet7
+    switchport access vlan 7
+ !
++interface Loopback123
++   description verycoolloopback
++!
+ interface Management1
+    shutdown
+ !
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+napalm_configure****************************************************************
+* arista4 ** changed : True ****************************************************
+vvvv napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+@@ -62,9 +62,6 @@
+ interface Ethernet7
+    switchport access vlan 7
+ !
+-interface Loopback123
+-   description verycoolloopback
+-!
+ interface Management1
+    shutdown
+ !
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ ls
+config.yaml  kirk_exercise5c.py  nornir.log
+(py3_venv) [niroshen@norn19a ex5]$
+

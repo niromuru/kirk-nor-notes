@@ -16,8 +16,8 @@ def configure_vlan(task, vlan_id, vlan_name):
 
 def main():
 
-    VLAN_ID = "123"
-    VLAN_NAME = "ntp_vlan"
+    VLAN_ID = "35"
+    VLAN_NAME = "ntp_vlan_35"
 
     nr = InitNornir(config_file="config.yaml")
     nr = nr.filter(F(groups__contains="eos") | F(groups__contains="nxos"))
