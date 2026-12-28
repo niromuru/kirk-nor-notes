@@ -1,0 +1,6 @@
+---
+username: pyclass
+password: 88newclass
+connection_options:
+  napalm:
+    port: 22

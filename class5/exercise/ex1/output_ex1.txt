@@ -1,0 +1,960 @@
+niroshen@norn19a.lasthop.io's password:
+    ┌──────────────────────────────────────────────────────────────────────┐
+    │                 • MobaXterm Personal Edition v26.2 •                 │
+    │               (SSH client, X server and network tools)               │
+    │                                                                      │
+    │ ⮞ SSH session to niroshen@norn19a.lasthop.io                         │
+    │   • Direct SSH      :  ✓                                             │
+    │   • SSH compression :  ✓                                             │
+    │   • SSH-browser     :  ✓                                             │
+    │   • X11-forwarding  :  ✗  (disabled or not supported by server)      │
+    │                                                                      │
+    │ ⮞ For more info, ctrl+click on help or visit our website.            │
+    └──────────────────────────────────────────────────────────────────────┘
+
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+Last login: Sun Dec 27 01:37:11 2026 from 62.56.17.140
+(py3_venv) [niroshen@norn19a ~]$
+(py3_venv) [niroshen@norn19a ~]$
+(py3_venv) [niroshen@norn19a ~]$ mkdir kirk-nor-notes/class5/exercise
+(py3_venv) [niroshen@norn19a ~]$ mkdir kirk-nor-notes/class5/exercise/ex1
+(py3_venv) [niroshen@norn19a ~]$ cp nornir_inventory/hosts.yaml kirk-nor-notes/class5/exercise/ex1
+(py3_venv) [niroshen@norn19a ~]$ cp nornir_inventory/groups.yaml kirk-nor-notes/class5/exercise/ex1
+(py3_venv) [niroshen@norn19a ~]$ cp kirk-nor-notes/class4/exercise/ex1/config.yaml kirk-nor-notes/class
+(py3_venv) [niroshen@norn19a ~]$ cd kirk-nor-notes/class5/exercise/ex1
+(py3_venv) [niroshen@norn19a ex1]$ ls
+config.yaml  groups.yaml  hosts.yaml
+(py3_venv) [niroshen@norn19a ex1]$ vi config.yaml
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$ vi hosts.yaml
+(py3_venv) [niroshen@norn19a ex1]$ vi groups.yaml
+(py3_venv) [niroshen@norn19a ex1]$ ipython
+Python 3.11.18 (main, Nov 30 2026, 00:00:00) [GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]
+Type 'copyright', 'credits' or 'license' for more information
+IPython 7.31.1 -- An enhanced Interactive Python. Type '?' for help.
+
+In [1]: from nornir import InitNornir
+   ...: nr = InitNornir(config_file="config.yaml")
+   ...:
+
+In [2]: nr
+Out[2]: <nornir.core.Nornir at 0x7f3731376350>
+
+In [3]: nr.inventory.hosts
+Out[3]:
+{'cisco3': Host: cisco3,
+ 'cisco4': Host: cisco4,
+ 'nxos1': Host: nxos1,
+ 'nxos2': Host: nxos2,
+ 'arista1': Host: arista1,
+ 'arista2': Host: arista2,
+ 'arista3': Host: arista3,
+ 'arista4': Host: arista4,
+ 'srx2': Host: srx2}
+
+In [4]: nr.inventory.hosts['cisco3'].items()
+---------------------------------------------------------------------------
+AttributeError                            Traceback (most recent call last)
+<ipython-input-4-adf13ca82a39> in <module>
+----> 1 nr.inventory.hosts['cisco3'].items()
+
+~/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/inventory.py in items(self)
+    310         the one inherited from parent groups
+    311         """
+--> 312         return self.extended_data().items()
+    313
+    314     def has_parent_group(self, group: str | Group) -> bool:
+
+~/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/inventory.py in extended_data(self)
+    268         processed = []
+    269         result = {}
+--> 270         for k, v in self.data.items():
+    271             processed.append(k)
+    272             result[k] = v
+
+AttributeError: 'list' object has no attribute 'items'
+
+In [5]: nr.inventory.hosts['cisco3'][0].items()
+Out[5]: dict_items([('snmp_id', 'sn_cisco3')])
+
+In [6]: nr.inventory.hosts['cisco4'][0].items()
+Out[6]: dict_items([('snmp_id', 'sn_cisco4')])
+
+In [7]: nr.inventory.hosts['arista4'][0].items()
+Out[7]: dict_items([('snmp_id', 'sn_arista')])
+
+In [8]:
+Do you really want to exit ([y]/n)? y
+(py3_venv) [niroshen@norn19a ex1]$ ls
+config.yaml  groups.yaml  hosts.yaml  nornir.log
+(py3_venv) [niroshen@norn19a ex1]$ ex1.py
+-bash: ex1.py: command not found
+(py3_venv) [niroshen@norn19a ex1]$ vi ex1.py
+(py3_venv) [niroshen@norn19a ex1]$ vi ex1.py
+(py3_venv) [niroshen@norn19a ex1]$ python ex1.py
+Host 'cisco3': task 'deploy_snmp' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: deploy_snmp() takes 0 positional arguments but 1 was given
+
+Host 'cisco4': task 'deploy_snmp' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: deploy_snmp() takes 0 positional arguments but 1 was given
+
+Host 'arista1': task 'deploy_snmp' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: deploy_snmp() takes 0 positional arguments but 1 was given
+
+Host 'arista2': task 'deploy_snmp' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: deploy_snmp() takes 0 positional arguments but 1 was given
+
+Host 'arista3': task 'deploy_snmp' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: deploy_snmp() takes 0 positional arguments but 1 was given
+
+Host 'arista4': task 'deploy_snmp' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: deploy_snmp() takes 0 positional arguments but 1 was given
+
+(py3_venv) [niroshen@norn19a ex1]$ vi ex1.py
+(py3_venv) [niroshen@norn19a ex1]$ python ex1.py
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex1/ex1.py(11)deploy_snmp()
+     10         import ipdb; ipdb.set_trace()
+---> 11         cmd = f"snmp-server chassis-id {snmp_string}"
+     12         dry_result = task.run(task=napalm_configure, configuration=cfg, dry_run=True)
+
+ipdb> n
+NameError: name 'snmp_string' is not defined
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex1/ex1.py(11)deploy_snmp()
+     10         import ipdb; ipdb.set_trace()
+---> 11         cmd = f"snmp-server chassis-id {snmp_string}"
+     12         dry_result = task.run(task=napalm_configure, configuration=cfg, dry_run=True)
+
+ipdb> dir()
+['__exception__', 'ipdb', 'task']
+ipdb> task.host
+Host: cisco3
+ipdb> n
+--Return--
+None
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex1/ex1.py(11)deploy_snmp()
+     10         import ipdb; ipdb.set_trace()
+---> 11         cmd = f"snmp-server chassis-id {snmp_string}"
+     12         dry_result = task.run(task=napalm_configure, configuration=cfg, dry_run=True)
+
+ipdb> dir()
+['__exception__', '__return__', 'ipdb', 'task']
+
+[1]+  Stopped                 python ex1.py
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$ python ex1.py
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex1/ex1.py(11)deploy_snmp()
+     10         import ipdb; ipdb.set_trace()
+---> 11         cmd = f"snmp-server chassis-id {snmp_string}"
+     12         dry_result = task.run(task=napalm_configure, configuration=cfg, dry_run=True)
+
+ipdb> task.host
+Host: cisco3
+ipdb> task.host.items()
+*** AttributeError: 'list' object has no attribute 'items'
+ipdb> task.host.data
+[{'snmp_id': 'sn_cisco3'}]
+ipdb> task.host
+Host: cisco3
+ipdb> task.host
+Host: cisco3
+ipdb> task.host[0]
+{'snmp_id': 'sn_cisco3'}
+ipdb> task.host[0][snmp_id]
+*** NameError: name 'snmp_id' is not defined
+ipdb> task.host[0]['snmp_id']
+'sn_cisco3'
+
+[2]+  Stopped                 python ex1.py
+(py3_venv) [niroshen@norn19a ex1]$ vi ex1.py
+(py3_venv) [niroshen@norn19a ex1]$ python ex1.py
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex1/ex1.py(12)deploy_snmp()
+     11         import ipdb; ipdb.set_trace()
+---> 12         cmd = f"snmp-server chassis-id {snmp_string}"
+     13         dry_result = task.run(task=napalm_configure, configuration=cfg, dry_run=True)
+
+ipdb> dir()
+['ipdb', 'snmp_string', 'task']
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex1/ex1.py(13)deploy_snmp()
+     12         cmd = f"snmp-server chassis-id {snmp_string}"
+---> 13         dry_result = task.run(task=napalm_configure, configuration=cfg, dry_run=True)
+     14
+
+ipdb> dir()
+['cmd', 'ipdb', 'snmp_string', 'task']
+ipdb> cmd
+'snmp-server chassis-id sn_cisco3'
+ipdb> d
+*** Newest frame
+ipdb> n
+NameError: name 'cfg' is not defined
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex1/ex1.py(13)deploy_snmp()
+     12         cmd = f"snmp-server chassis-id {snmp_string}"
+---> 13         dry_result = task.run(task=napalm_configure, configuration=cfg, dry_run=True)
+     14
+
+
+[3]+  Stopped                 python ex1.py
+(py3_venv) [niroshen@norn19a ex1]$ vi ex1.py
+(py3_venv) [niroshen@norn19a ex1]$ python ex1.py
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex1/ex1.py(12)deploy_snmp()
+     11         import ipdb; ipdb.set_trace()
+---> 12         cfg = f"snmp-server chassis-id {snmp_string}"
+     13         dry_result = task.run(task=napalm_configure, configuration=cfg, dry_run=True)
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex1/ex1.py(13)deploy_snmp()
+     12         cfg = f"snmp-server chassis-id {snmp_string}"
+---> 13         dry_result = task.run(task=napalm_configure, configuration=cfg, dry_run=True)
+     14
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex1/ex1.py(15)deploy_snmp()
+     14
+---> 15         if dry_result.failed:
+     16             print("One or more hosts failed during dry-run. Aborting commit.")
+
+ipdb> dir()
+['cfg', 'dry_result', 'ipdb', 'snmp_string', 'task']
+ipdb> dry_result
+MultiResult: [Result: "napalm_configure"]
+ipdb> dry_result[0].result
+ipdb> dry_result[0]
+Result: "napalm_configure"
+ipdb> dry(dry_result[0])
+*** NameError: name 'dry' is not defined
+ipdb> dir(dry_result[0])
+['__class__', '__delattr__', '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getstate__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', '__weakref__', 'changed', 'diff', 'exception', 'failed', 'host', 'name', 'result', 'severity_level', 'stderr', 'stdout']
+ipdb> dry_result[0].diff
+'+snmp-server chassis-id sn_cisco3'
+ipdb> l
+     10     if task.host.groups[0].name == "ios":
+     11         import ipdb; ipdb.set_trace()
+     12         cfg = f"snmp-server chassis-id {snmp_string}"
+     13         dry_result = task.run(task=napalm_configure, configuration=cfg, dry_run=True)
+     14
+---> 15         if dry_result.failed:
+     16             print("One or more hosts failed during dry-run. Aborting commit.")
+     17             sys.exit(1)
+     18
+     19         confirm = input("Commit these changes? [y/N]: ").strip().lower()
+     20
+
+
+[4]+  Stopped                 python ex1.py
+(py3_venv) [niroshen@norn19a ex1]$ vi ex1.py
+(py3_venv) [niroshen@norn19a ex1]$ python ex1.py
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex1/ex1.py(12)deploy_snmp()
+     11         import ipdb; ipdb.set_trace()
+---> 12         cfg = f"snmp-server chassis-id {snmp_string}"
+     13         dry_result = task.run(task=napalm_configure, configuration=cfg, dry_run=True)
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex1/ex1.py(13)deploy_snmp()
+     12         cfg = f"snmp-server chassis-id {snmp_string}"
+---> 13         dry_result = task.run(task=napalm_configure, configuration=cfg, dry_run=True)
+     14
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex1/ex1.py(15)deploy_snmp()
+     14
+---> 15         if dry_result.failed:
+     16             print("One or more hosts failed during dry-run. Aborting commit.")
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex1/ex1.py(20)deploy_snmp()
+     19
+---> 20         print_result(dry_result)
+     21         confirm = input("Commit these changes? [y/N]: ").strip().lower()
+
+ipdb> n
+vvvv cisco3: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
++snmp-server chassis-id sn_cisco3
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex1/ex1.py(21)deploy_snmp()
+     20         print_result(dry_result)
+---> 21         confirm = input("Commit these changes? [y/N]: ").strip().lower()
+     22
+
+ipdb> n
+Commit these changes? [y/N]: y
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex1/ex1.py(23)deploy_snmp()
+     22
+---> 23         if confirm not in ("y", "yes"):
+     24             print("Commit cancelled.")
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex1/ex1.py(28)deploy_snmp()
+     27
+---> 28         result = task.run(task=napalm_configure, configuration=cfg, dry_run=False)
+     29         print_result(result)
+
+
+[5]+  Stopped                 python ex1.py
+(py3_venv) [niroshen@norn19a ex1]$ vi ex1.py
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$ python ex1.py
+vvvv cisco3: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
++snmp-server chassis-id sn_cisco3
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Commit these changes? [y/N]: y
+vvvv cisco3: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
++snmp-server chassis-id sn_cisco3
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vvvv cisco4: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
++snmp-server chassis-id sn_cisco4
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Commit these changes? [y/N]: y
+vvvv cisco4: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
++snmp-server chassis-id sn_cisco4
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Host 'arista1': task 'napalm_configure' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/eos/eos.py", line 458, in _load_config
+    self._run_commands(commands)
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/eos/eos.py", line 273, in _run_commands
+    return self.device.run_commands(commands, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/pyeapi/client.py", line 899, in run_commands
+    response = self._connection.execute(commands, encoding, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/pyeapi/eapilib.py", line 629, in execute
+    response = self.send(request)
+               ^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/pyeapi/eapilib.py", line 463, in send
+    raise CommandError(code, msg, command_error=err, output=out)
+pyeapi.eapilib.CommandError: Error [1002]: CLI command 3 of 4 'snmp chassis-id sn_arista-arista1' failed: invalid command [errors: ["Incomplete token (at token 0: 'snmp')"]]
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_napalm/plugins/tasks/napalm_configure.py", line 36, in napalm_configure
+    device.load_merge_candidate(filename=filename, config=configuration)
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/eos/eos.py", line 473, in load_merge_candidate
+    self._load_config(filename, config, False)
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/eos/eos.py", line 465, in _load_config
+    raise MergeConfigException(msg)
+napalm.base.exceptions.MergeConfigException: Error [1002]: CLI command 3 of 4 'snmp chassis-id sn_arista-arista1' failed: invalid command [errors: ["Incomplete token (at token 0: 'snmp')"]]
+
+Host 'arista1': task 'deploy_snmp' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class5/exercise/ex1/ex1.py", line 35, in deploy_snmp
+    dry_result = task.run(task=napalm_configure, configuration=cfg, dry_run=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 177, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: napalm_configure (failed)
+
+
+Host 'arista2': task 'napalm_configure' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/eos/eos.py", line 458, in _load_config
+    self._run_commands(commands)
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/eos/eos.py", line 273, in _run_commands
+    return self.device.run_commands(commands, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/pyeapi/client.py", line 899, in run_commands
+    response = self._connection.execute(commands, encoding, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/pyeapi/eapilib.py", line 629, in execute
+    response = self.send(request)
+               ^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/pyeapi/eapilib.py", line 463, in send
+    raise CommandError(code, msg, command_error=err, output=out)
+pyeapi.eapilib.CommandError: Error [1002]: CLI command 3 of 4 'snmp chassis-id sn_arista-arista2' failed: invalid command [errors: ["Incomplete token (at token 0: 'snmp')"]]
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_napalm/plugins/tasks/napalm_configure.py", line 36, in napalm_configure
+    device.load_merge_candidate(filename=filename, config=configuration)
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/eos/eos.py", line 473, in load_merge_candidate
+    self._load_config(filename, config, False)
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/eos/eos.py", line 465, in _load_config
+    raise MergeConfigException(msg)
+napalm.base.exceptions.MergeConfigException: Error [1002]: CLI command 3 of 4 'snmp chassis-id sn_arista-arista2' failed: invalid command [errors: ["Incomplete token (at token 0: 'snmp')"]]
+
+Host 'arista2': task 'deploy_snmp' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class5/exercise/ex1/ex1.py", line 35, in deploy_snmp
+    dry_result = task.run(task=napalm_configure, configuration=cfg, dry_run=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 177, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: napalm_configure (failed)
+
+
+Host 'arista3': task 'napalm_configure' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/eos/eos.py", line 458, in _load_config
+    self._run_commands(commands)
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/eos/eos.py", line 273, in _run_commands
+    return self.device.run_commands(commands, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/pyeapi/client.py", line 899, in run_commands
+    response = self._connection.execute(commands, encoding, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/pyeapi/eapilib.py", line 629, in execute
+    response = self.send(request)
+               ^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/pyeapi/eapilib.py", line 463, in send
+    raise CommandError(code, msg, command_error=err, output=out)
+pyeapi.eapilib.CommandError: Error [1002]: CLI command 3 of 4 'snmp chassis-id sn_arista-arista3' failed: invalid command [errors: ["Incomplete token (at token 0: 'snmp')"]]
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_napalm/plugins/tasks/napalm_configure.py", line 36, in napalm_configure
+    device.load_merge_candidate(filename=filename, config=configuration)
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/eos/eos.py", line 473, in load_merge_candidate
+    self._load_config(filename, config, False)
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/eos/eos.py", line 465, in _load_config
+    raise MergeConfigException(msg)
+napalm.base.exceptions.MergeConfigException: Error [1002]: CLI command 3 of 4 'snmp chassis-id sn_arista-arista3' failed: invalid command [errors: ["Incomplete token (at token 0: 'snmp')"]]
+
+Host 'arista3': task 'deploy_snmp' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class5/exercise/ex1/ex1.py", line 35, in deploy_snmp
+    dry_result = task.run(task=napalm_configure, configuration=cfg, dry_run=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 177, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: napalm_configure (failed)
+
+
+Host 'arista4': task 'napalm_configure' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/eos/eos.py", line 458, in _load_config
+    self._run_commands(commands)
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/eos/eos.py", line 273, in _run_commands
+    return self.device.run_commands(commands, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/pyeapi/client.py", line 899, in run_commands
+    response = self._connection.execute(commands, encoding, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/pyeapi/eapilib.py", line 629, in execute
+    response = self.send(request)
+               ^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/pyeapi/eapilib.py", line 463, in send
+    raise CommandError(code, msg, command_error=err, output=out)
+pyeapi.eapilib.CommandError: Error [1002]: CLI command 3 of 4 'snmp chassis-id sn_arista-arista4' failed: invalid command [errors: ["Incomplete token (at token 0: 'snmp')"]]
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_napalm/plugins/tasks/napalm_configure.py", line 36, in napalm_configure
+    device.load_merge_candidate(filename=filename, config=configuration)
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/eos/eos.py", line 473, in load_merge_candidate
+    self._load_config(filename, config, False)
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/eos/eos.py", line 465, in _load_config
+    raise MergeConfigException(msg)
+napalm.base.exceptions.MergeConfigException: Error [1002]: CLI command 3 of 4 'snmp chassis-id sn_arista-arista4' failed: invalid command [errors: ["Incomplete token (at token 0: 'snmp')"]]
+
+Host 'arista4': task 'deploy_snmp' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class5/exercise/ex1/ex1.py", line 35, in deploy_snmp
+    dry_result = task.run(task=napalm_configure, configuration=cfg, dry_run=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 177, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: napalm_configure (failed)
+
+
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$ vi ex1.py
+(py3_venv) [niroshen@norn19a ex1]$ python ex1.py
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex1/ex1.py(34)deploy_snmp()
+     33         import ipdb; ipdb.set_trace()
+---> 34         cfg = f"snmp chassis-id {snmp_string}-{task.host}"
+     35         dry_result = task.run(task=napalm_configure, configuration=cfg, dry_run=True)
+
+ipdb> dir()
+['ipdb', 'snmp_string', 'task']
+ipdb> snmp_string
+'sn_arista'
+ipdb> task.host
+Host: arista1
+ipdb> task.host.name
+'arista1'
+ipdb> (task.host)
+Host: arista1
+ipdb> type(task.host)
+<class 'nornir.core.inventory.Host'>
+
+[6]+  Stopped                 python ex1.py
+(py3_venv) [niroshen@norn19a ex1]$ vi ex1.py
+(py3_venv) [niroshen@norn19a ex1]$ python ex1.py
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex1/ex1.py(34)deploy_snmp()
+     33         import ipdb; ipdb.set_trace()
+---> 34         cfg = f"snmp chassis-id {snmp_string}-{task.host.name}"
+     35         dry_result = task.run(task=napalm_configure, configuration=cfg, dry_run=True)
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex1/ex1.py(35)deploy_snmp()
+     34         cfg = f"snmp chassis-id {snmp_string}-{task.host.name}"
+---> 35         dry_result = task.run(task=napalm_configure, configuration=cfg, dry_run=True)
+     36
+
+ipdb> cfg
+'snmp chassis-id sn_arista-arista1'
+ipdb> n
+Host 'arista1': task 'napalm_configure' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/eos/eos.py", line 458, in _load_config
+    self._run_commands(commands)
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/eos/eos.py", line 273, in _run_commands
+    return self.device.run_commands(commands, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/pyeapi/client.py", line 899, in run_commands
+    response = self._connection.execute(commands, encoding, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/pyeapi/eapilib.py", line 629, in execute
+    response = self.send(request)
+               ^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/pyeapi/eapilib.py", line 463, in send
+    raise CommandError(code, msg, command_error=err, output=out)
+pyeapi.eapilib.CommandError: Error [1002]: CLI command 3 of 4 'snmp chassis-id sn_arista-arista1' failed: invalid command [errors: ["Incomplete token (at token 0: 'snmp')"]]
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_napalm/plugins/tasks/napalm_configure.py", line 36, in napalm_configure
+    device.load_merge_candidate(filename=filename, config=configuration)
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/eos/eos.py", line 473, in load_merge_candidate
+    self._load_config(filename, config, False)
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/eos/eos.py", line 465, in _load_config
+    raise MergeConfigException(msg)
+napalm.base.exceptions.MergeConfigException: Error [1002]: CLI command 3 of 4 'snmp chassis-id sn_arista-arista1' failed: invalid command [errors: ["Incomplete token (at token 0: 'snmp')"]]
+
+nornir.core.exceptions.NornirSubTaskError: Subtask: napalm_configure (failed)
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex1/ex1.py(35)deploy_snmp()
+     34         cfg = f"snmp chassis-id {snmp_string}-{task.host.name}"
+---> 35         dry_result = task.run(task=napalm_configure, configuration=cfg, dry_run=True)
+     36
+
+
+[7]+  Stopped                 python ex1.py
+(py3_venv) [niroshen@norn19a ex1]$ vi ex1.py
+(py3_venv) [niroshen@norn19a ex1]$ python ex1.py
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex1/ex1.py(34)deploy_snmp()
+     33         import ipdb; ipdb.set_trace()
+---> 34         cfg = f"snmp-server chassis-id {snmp_string}-{task.host.name}"
+     35         dry_result = task.run(task=napalm_configure, configuration=cfg, dry_run=True)
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex1/ex1.py(35)deploy_snmp()
+     34         cfg = f"snmp-server chassis-id {snmp_string}-{task.host.name}"
+---> 35         dry_result = task.run(task=napalm_configure, configuration=cfg, dry_run=True)
+     36
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex1/ex1.py(37)deploy_snmp()
+     36
+---> 37         if dry_result.failed:
+     38             print("One or more hosts failed during dry-run. Aborting commit.")
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex1/ex1.py(41)deploy_snmp()
+     40
+---> 41         print_result(dry_result)
+     42         confirm = input("Commit these changes? [y/N]: ").strip().lower()
+
+ipdb> n
+vvvv arista1: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+@@ -15,6 +15,8 @@
+ !
+ hostname arista1
+ !
++snmp-server chassis-id sn_arista-arista1
++!
+ spanning-tree mode rapid-pvst
+ !
+ clock timezone America/Los_Angeles
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex1/ex1.py(42)deploy_snmp()
+     41         print_result(dry_result)
+---> 42         confirm = input("Commit these changes? [y/N]: ").strip().lower()
+     43
+
+
+[8]+  Stopped                 python ex1.py
+(py3_venv) [niroshen@norn19a ex1]$ vi ex1.py
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$ python ex1.py
+vvvv arista1: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+@@ -15,6 +15,8 @@
+ !
+ hostname arista1
+ !
++snmp-server chassis-id sn_arista-arista1
++!
+ spanning-tree mode rapid-pvst
+ !
+ clock timezone America/Los_Angeles
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Commit these changes? [y/N]: y
+vvvv arista1: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+@@ -15,6 +15,8 @@
+ !
+ hostname arista1
+ !
++snmp-server chassis-id sn_arista-arista1
++!
+ spanning-tree mode rapid-pvst
+ !
+ clock timezone America/Los_Angeles
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vvvv arista2: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+@@ -15,6 +15,8 @@
+ !
+ hostname arista2
+ !
++snmp-server chassis-id sn_arista-arista2
++!
+ spanning-tree mode rapid-pvst
+ !
+ clock timezone America/Los_Angeles
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Commit these changes? [y/N]: y
+vvvv arista2: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+@@ -15,6 +15,8 @@
+ !
+ hostname arista2
+ !
++snmp-server chassis-id sn_arista-arista2
++!
+ spanning-tree mode rapid-pvst
+ !
+ clock timezone America/Los_Angeles
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vvvv arista3: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+@@ -15,6 +15,8 @@
+ !
+ hostname arista3
+ !
++snmp-server chassis-id sn_arista-arista3
++!
+ spanning-tree mode rapid-pvst
+ !
+ clock timezone America/Los_Angeles
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Commit these changes? [y/N]: y
+vvvv arista3: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+@@ -15,6 +15,8 @@
+ !
+ hostname arista3
+ !
++snmp-server chassis-id sn_arista-arista3
++!
+ spanning-tree mode rapid-pvst
+ !
+ clock timezone America/Los_Angeles
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vvvv arista4: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+@@ -15,6 +15,8 @@
+ !
+ hostname arista4
+ !
++snmp-server chassis-id sn_arista-arista4
++!
+ spanning-tree mode rapid-pvst
+ !
+ clock timezone America/Los_Angeles
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Commit these changes? [y/N]: y
+vvvv arista4: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+@@ -15,6 +15,8 @@
+ !
+ hostname arista4
+ !
++snmp-server chassis-id sn_arista-arista4
++!
+ spanning-tree mode rapid-pvst
+ !
+ clock timezone America/Los_Angeles
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$ cat groups.yaml
+---
+ios:
+  platform: ios
+  connection_options:
+    netmiko:
+      platform: cisco_ios
+      extras: {}
+    napalm:
+      extras:
+        optional_args: {}
+
+nxos:
+  platform: nxos
+  connection_options:
+    netmiko:
+      platform: cisco_nxos
+      extras: {}
+    napalm:
+      port: 8443
+      extras:
+        optional_args: {}
+
+eos:
+  platform: eos
+  connection_options:
+    netmiko:
+      platform: arista_eos
+      extras:
+        global_delay_factor: 1
+    napalm:
+      extras:
+        optional_args: {}
+  data:
+    - snmp_id : sn_arista
+
+junos:
+  platform: junos
+  connection_options:
+    netmiko:
+      platform: juniper_junos
+      extras: {}
+    napalm:
+      extras:
+        optional_args: {}
+(py3_venv) [niroshen@norn19a ex1]$ vi groups.yaml
+(py3_venv) [niroshen@norn19a ex1]$ vi ex1.py
+(py3_venv) [niroshen@norn19a ex1]$ python ex1.py
+vvvv arista1: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+@@ -15,7 +15,7 @@
+ !
+ hostname arista1
+ !
+-snmp-server chassis-id sn_arista-arista1
++snmp-server chassis-id sn_arista2-arista1
+ !
+ spanning-tree mode rapid-pvst
+ !
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Commit these changes? [y/N]: ^Z
+[9]+  Stopped                 python ex1.py
+(py3_venv) [niroshen@norn19a ex1]$ vi ex1.py
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$ cat ex1.py
+from nornir import InitNornir
+from nornir.core.filter import F
+from nornir_utils.plugins.functions import print_result
+from nornir_napalm.plugins.tasks import napalm_configure
+
+
+
+def deploy_snmp(task):
+    snmp_string = task.host[0]['snmp_id']
+    if task.host.groups[0].name == "ios":
+        #import ipdb; ipdb.set_trace()
+        cfg = f"snmp-server chassis-id {snmp_string}"
+        dry_result = task.run(task=napalm_configure, configuration=cfg, dry_run=True)
+
+        if dry_result.failed:
+            print("One or more hosts failed during dry-run. Aborting commit.")
+            sys.exit(1)
+
+
+        print_result(dry_result)
+        confirm = input("Commit these changes? [y/N]: ").strip().lower()
+
+        if confirm not in ("y", "yes"):
+            print("Commit cancelled.")
+            return
+
+
+        result = task.run(task=napalm_configure, configuration=cfg, dry_run=False)
+        print_result(result)
+        #return result
+
+    elif task.host.groups[0].name == "eos":
+        #import ipdb; ipdb.set_trace()
+        cfg = f"snmp-server chassis-id {snmp_string}-{task.host.name}"
+        dry_result = task.run(task=napalm_configure, configuration=cfg, dry_run=True)
+
+        if dry_result.failed:
+            print("One or more hosts failed during dry-run. Aborting commit.")
+            sys.exit(1)
+
+        print_result(dry_result)
+        confirm = input("Commit these changes? [y/N]: ").strip().lower()
+
+        if confirm not in ("y", "yes"):
+            print("Commit cancelled.")
+            return
+
+        result = task.run(task=napalm_configure, configuration=cfg, dry_run=False)
+        print_result(result)
+        #return result
+
+def main():
+    with InitNornir(config_file="config.yaml", logging={"enabled": False}) as nr:
+        nr = nr.filter(F(groups__contains="ios") | F(groups__contains="eos"))
+        #nr = nr.filter(F(groups__contains="eos"))
+        deploy_result = nr.run(task=deploy_snmp)
+        #print_result(deploy_result)
+
+
+if __name__ == "__main__":
+    main()
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$ python ex1.py
+vvvv cisco3: napalm_configure ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Commit these changes? [y/N]: y
+vvvv cisco3: napalm_configure ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vvvv cisco4: napalm_configure ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Commit these changes? [y/N]: n
+Commit cancelled.
+vvvv arista1: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+@@ -15,7 +15,7 @@
+ !
+ hostname arista1
+ !
+-snmp-server chassis-id sn_arista-arista1
++snmp-server chassis-id sn_arista2-arista1
+ !
+ spanning-tree mode rapid-pvst
+ !
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Commit these changes? [y/N]: y
+vvvv arista1: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+@@ -15,7 +15,7 @@
+ !
+ hostname arista1
+ !
+-snmp-server chassis-id sn_arista-arista1
++snmp-server chassis-id sn_arista2-arista1
+ !
+ spanning-tree mode rapid-pvst
+ !
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vvvv arista2: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+@@ -15,7 +15,7 @@
+ !
+ hostname arista2
+ !
+-snmp-server chassis-id sn_arista-arista2
++snmp-server chassis-id sn_arista2-arista2
+ !
+ spanning-tree mode rapid-pvst
+ !
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Commit these changes? [y/N]: n
+Commit cancelled.
+vvvv arista3: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+@@ -15,7 +15,7 @@
+ !
+ hostname arista3
+ !
+-snmp-server chassis-id sn_arista-arista3
++snmp-server chassis-id sn_arista2-arista3
+ !
+ spanning-tree mode rapid-pvst
+ !
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Commit these changes? [y/N]: n
+Commit cancelled.
+vvvv arista4: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+@@ -15,7 +15,7 @@
+ !
+ hostname arista4
+ !
+-snmp-server chassis-id sn_arista-arista4
++snmp-server chassis-id sn_arista2-arista4
+ !
+ spanning-tree mode rapid-pvst
+ !
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Commit these changes? [y/N]: y
+vvvv arista4: napalm_configure ** changed : True vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+@@ -15,7 +15,7 @@
+ !
+ hostname arista4
+ !
+-snmp-server chassis-id sn_arista-arista4
++snmp-server chassis-id sn_arista2-arista4
+ !
+ spanning-tree mode rapid-pvst
+ !
+^^^^ END napalm_configure ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(py3_venv) [niroshen@norn19a ex1]$
+(py3_venv) [niroshen@norn19a ex1]$
+
