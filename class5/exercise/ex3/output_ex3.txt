@@ -1,0 +1,344 @@
+niroshen@norn19a.lasthop.io's password:
+    ┌──────────────────────────────────────────────────────────────────────┐
+    │                 • MobaXterm Personal Edition v26.2 •                 │
+    │               (SSH client, X server and network tools)               │
+    │                                                                      │
+    │ ⮞ SSH session to niroshen@norn19a.lasthop.io                         │
+    │   • Direct SSH      :  ✓                                             │
+    │   • SSH compression :  ✓                                             │
+    │   • SSH-browser     :  ✓                                             │
+    │   • X11-forwarding  :  ✗  (disabled or not supported by server)      │
+    │                                                                      │
+    │ ⮞ For more info, ctrl+click on help or visit our website.            │
+    └──────────────────────────────────────────────────────────────────────┘
+
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+Last login: Mon Dec 28 02:41:10 2026 from 62.56.17.140
+(py3_venv) [niroshen@norn19a ~]$ cd /home/niroshen/kirk-nor-notes/class5/exercise/
+(py3_venv) [niroshen@norn19a exercise]$ mkdir ex3
+(py3_venv) [niroshen@norn19a exercise]$ ls
+ex1  ex2  ex3
+(py3_venv) [niroshen@norn19a exercise]$ cd ex3
+(py3_venv) [niroshen@norn19a ex3]$ pwd
+/home/niroshen/kirk-nor-notes/class5/exercise/ex3
+(py3_venv) [niroshen@norn19a ex3]$ ls
+config.yaml
+(py3_venv) [niroshen@norn19a ex3]$ cat config.yaml
+inventory:
+  plugin: SimpleInventory
+  options:
+    host_file: "~/nornir_inventory/hosts.yaml"
+    group_file: "~/nornir_inventory/groups.yaml"
+    defaults_file: "~/nornir_inventory/defaults.yaml"
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$ mkdir junos
+(py3_venv) [niroshen@norn19a ex3]$ vi junos/acl.yaml
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$ vi ex3.py
+(py3_venv) [niroshen@norn19a ex3]$ mv junos/acl.yaml srx2.yaml
+(py3_venv) [niroshen@norn19a ex3]$ ls junos/
+(py3_venv) [niroshen@norn19a ex3]$ mv srx2.yaml junos/
+(py3_venv) [niroshen@norn19a ex3]$ ls junos/
+srx2.yaml
+(py3_venv) [niroshen@norn19a ex3]$ vi ex3.py
+(py3_venv) [niroshen@norn19a ex3]$ python ex3.py
+{'my_acl': [{'protocol': 'tcp', 'destination_port': 22, 'destination_address': '1.2.3.4/32', 'term_name 'rule1', 'state': 'accept'}, {'protocol': 'tcp', 'destination_port': 443, 'destination_address': '1.2.4/32', 'term_name': 'rule2', 'state': 'accept'}, {'protocol': 'tcp', 'destination_port': 443, 'destinatn_address': '1.2.3.4/32', 'term_name': 'rule3', 'state': 'discard'}]}
+(py3_venv) [niroshen@norn19a ex3]$ vi ex3.py
+(py3_venv) [niroshen@norn19a ex3]$ python ex3.py
+(py3_venv) [niroshen@norn19a ex3]$ vi ex3.py
+(py3_venv) [niroshen@norn19a ex3]$ python ex3.py
+vvvv srx2: load_yaml ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+{ 'my_acl': [ { 'destination_address': '1.2.3.4/32',
+                'destination_port': 22,
+                'protocol': 'tcp',
+                'state': 'accept',
+                'term_name': 'rule1'},
+              { 'destination_address': '1.2.3.4/32',
+                'destination_port': 443,
+                'protocol': 'tcp',
+                'state': 'accept',
+                'term_name': 'rule2'},
+              { 'destination_address': '1.2.3.4/32',
+                'destination_port': 443,
+                'protocol': 'tcp',
+                'state': 'discard',
+                'term_name': 'rule3'}]}
+^^^^ END load_yaml ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$ vi ex3.py
+(py3_venv) [niroshen@norn19a ex3]$ python
+Python 3.11.18 (main, Nov 30 2026, 00:00:00) [GCC 11.5.0 20240719 (Red Hat 11.5.0-5)] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>>
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$ vi ex3.py
+(py3_venv) [niroshen@norn19a ex3]$ python ex3.py
+Host 'srx2': task 'load_data' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class5/exercise/ex3/ex3.py", line 14, in load_data
+    entries = inyaml['my_acl']
+              ~~~~~~^^^^^^^^^^
+TypeError: list indices must be integers or slices, not str
+
+(py3_venv) [niroshen@norn19a ex3]$ vi ex3.py
+(py3_venv) [niroshen@norn19a ex3]$ python ex3.py
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex3/ex3.py(15)load_data()
+     14     import ipdb; ipdb.set_trace()
+---> 15     entries = inyaml['my_acl']
+     16     my_acl = ("")
+
+ipdb> dir()
+['inyaml', 'ipdb', 'task']
+ipdb> dir(inyaml)
+['__add__', '__class__', '__class_getitem__', '__contains__', '__delattr__', '__delitem__', '__dict__',q__', '__format__', '__ge__', '__getattr__', '__getattribute__', '__getitem__', '__getstate__', '__gt__'__imul__', '__init__', '__init_subclass__', '__iter__', '__le__', '__len__', '__lt__', '__module__', '_', '__orig_bases__', '__reduce__', '__reduce_ex__', '__repr__', '__reversed__', '__rmul__', '__setattrof__', '__str__', '__subclasshook__', '__weakref__', 'append', 'changed', 'clear', 'copy', 'count', 'exinsert', 'name', 'pop', 'raise_on_error', 'remove', 'reverse', 'sort']
+ipdb> type(inyaml)
+<class 'nornir.core.task.MultiResult'>
+ipdb> inyaml
+MultiResult: [Result: "load_yaml"]
+ipdb> inyaml[0]
+Result: "load_yaml"
+ipdb> inyaml[0].result
+{'my_acl': [{'protocol': 'tcp', 'destination_port': 22, 'destination_address': '1.2.3.4/32', 'term_namet'}, {'protocol': 'tcp', 'destination_port': 443, 'destination_address': '1.2.3.4/32', 'term_name': 'ru'protocol': 'tcp', 'destination_port': 443, 'destination_address': '1.2.3.4/32', 'term_name': 'rule3',
+ipdb> inyaml[0].result['my_acl']
+[{'protocol': 'tcp', 'destination_port': 22, 'destination_address': '1.2.3.4/32', 'term_name': 'rule1',ocol': 'tcp', 'destination_port': 443, 'destination_address': '1.2.3.4/32', 'term_name': 'rule2', 'stat 'tcp', 'destination_port': 443, 'destination_address': '1.2.3.4/32', 'term_name': 'rule3', 'state': 'd
+ipdb> type(inyaml[0].result['my_acl'])
+<class 'list'>
+
+[1]+  Stopped                 python ex3.py
+(py3_venv) [niroshen@norn19a ex3]$ vi ex3.py
+(py3_venv) [niroshen@norn19a ex3]$ python ex3.py
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex3/ex3.py(15)load_data()
+     14     import ipdb; ipdb.set_trace()
+---> 15     entries = inyaml[0].result['my_acl']
+     16     my_acl = ("")
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex3/ex3.py(16)load_data()
+     15     entries = inyaml[0].result['my_acl']
+---> 16     my_acl = ("")
+     17     for item in entries:
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex3/ex3.py(17)load_data()
+     16     my_acl = ("")
+---> 17     for item in entries:
+     18         s1 = f"set firewall family inet filter my_acl term rule1 from protocol {entries['protoc
+
+ipdb> type(my_acl)
+<class 'str'>
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex3/ex3.py(18)load_data()
+     17     for item in entries:
+---> 18         s1 = f"set firewall family inet filter my_acl term rule1 from protocol {entries['protoc
+     19         s2 = f"set firewall family inet filter my_acl term rule1 from destination-port {entries
+
+ipdb> n
+TypeError: list indices must be integers or slices, not str
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex3/ex3.py(18)load_data()
+     17     for item in entries:
+---> 18         s1 = f"set firewall family inet filter my_acl term rule1 from protocol {entries['protoc
+     19         s2 = f"set firewall family inet filter my_acl term rule1 from destination-port {entries
+
+ipdb> s1
+*** NameError: name 's1' is not defined
+ipdb> n
+--Return--
+None
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex3/ex3.py(18)load_data()
+     17     for item in entries:
+---> 18         s1 = f"set firewall family inet filter my_acl term rule1 from protocol {entries['protoc
+     19         s2 = f"set firewall family inet filter my_acl term rule1 from destination-port {entries
+
+ipdb> dir()
+['__exception__', '__return__', 'entries', 'inyaml', 'ipdb', 'item', 'my_acl', 'task']
+ipdb> item
+{'protocol': 'tcp', 'destination_port': 22, 'destination_address': '1.2.3.4/32', 'term_name': 'rule1',
+ipdb> entries['protocol']
+*** TypeError: list indices must be integers or slices, not str
+ipdb> item['protocol']
+'tcp'
+
+[2]+  Stopped                 python ex3.py
+(py3_venv) [niroshen@norn19a ex3]$ vi ex3.py
+(py3_venv) [niroshen@norn19a ex3]$ python ex3.py
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex3/ex3.py(15)load_data()
+     14     import ipdb; ipdb.set_trace()
+---> 15     entries = inyaml[0].result['my_acl']
+     16     my_acl = ("")
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex3/ex3.py(16)load_data()
+     15     entries = inyaml[0].result['my_acl']
+---> 16     my_acl = ("")
+     17     for item in entries:
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex3/ex3.py(17)load_data()
+     16     my_acl = ("")
+---> 17     for item in entries:
+     18         s1 = f"set firewall family inet filter my_acl term rule1 from protocol {item['protocol'
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex3/ex3.py(18)load_data()
+     17     for item in entries:
+---> 18         s1 = f"set firewall family inet filter my_acl term rule1 from protocol {item['protocol'
+     19         s2 = f"set firewall family inet filter my_acl term rule1 from destination-port {item['d
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex3/ex3.py(19)load_data()
+     18         s1 = f"set firewall family inet filter my_acl term rule1 from protocol {item['protocol'
+---> 19         s2 = f"set firewall family inet filter my_acl term rule1 from destination-port {item['d
+     20         s3 = f"set firewall family inet filter my_acl term rule1 from destination-address {item
+
+ipdb> s1
+'set firewall family inet filter my_acl term rule1 from protocol tcp\n'
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex3/ex3.py(20)load_data()
+     19         s2 = f"set firewall family inet filter my_acl term rule1 from destination-port {item['d
+---> 20         s3 = f"set firewall family inet filter my_acl term rule1 from destination-address {item
+     21         s4 = f"set firewall family inet filter my_acl term rule1 then {item['state']}\n"
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex3/ex3.py(21)load_data()
+     20         s3 = f"set firewall family inet filter my_acl term rule1 from destination-address {item
+---> 21         s4 = f"set firewall family inet filter my_acl term rule1 then {item['state']}\n"
+     22     acl_rule = s1 + s2 + s3 + s4
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex3/ex3.py(17)load_data()
+     16     my_acl = ("")
+---> 17     for item in entries:
+     18         s1 = f"set firewall family inet filter my_acl term rule1 from protocol {item['protocol'
+
+ipdb> dir()
+['entries', 'inyaml', 'ipdb', 'item', 'my_acl', 's1', 's2', 's3', 's4', 'task']
+
+[3]+  Stopped                 python ex3.py
+(py3_venv) [niroshen@norn19a ex3]$ vi ex3.py
+(py3_venv) [niroshen@norn19a ex3]$ python ex3.py
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex3/ex3.py(15)load_data()
+     14     import ipdb; ipdb.set_trace()
+---> 15     entries = inyaml[0].result['my_acl']
+     16     my_acl = ("")
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex3/ex3.py(16)load_data()
+     15     entries = inyaml[0].result['my_acl']
+---> 16     my_acl = ("")
+     17     for item in entries:
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex3/ex3.py(17)load_data()
+     16     my_acl = ("")
+---> 17     for item in entries:
+     18         s1 = f"set firewall family inet filter my_acl term rule1 from protocol {item['protocol'
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex3/ex3.py(18)load_data()
+     17     for item in entries:
+---> 18         s1 = f"set firewall family inet filter my_acl term rule1 from protocol {item['protocol'
+     19         s2 = f"set firewall family inet filter my_acl term rule1 from destination-port {item['d
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex3/ex3.py(19)load_data()
+     18         s1 = f"set firewall family inet filter my_acl term rule1 from protocol {item['protocol'
+---> 19         s2 = f"set firewall family inet filter my_acl term rule1 from destination-port {item['d
+     20         s3 = f"set firewall family inet filter my_acl term rule1 from destination-address {item
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex3/ex3.py(20)load_data()
+     19         s2 = f"set firewall family inet filter my_acl term rule1 from destination-port {item['d
+---> 20         s3 = f"set firewall family inet filter my_acl term rule1 from destination-address {item
+     21         s4 = f"set firewall family inet filter my_acl term rule1 then {item['state']}\n"
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex3/ex3.py(21)load_data()
+     20         s3 = f"set firewall family inet filter my_acl term rule1 from destination-address {item
+---> 21         s4 = f"set firewall family inet filter my_acl term rule1 then {item['state']}\n"
+     22         acl_rule = s1 + s2 + s3 + s4
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex3/ex3.py(22)load_data()
+     21         s4 = f"set firewall family inet filter my_acl term rule1 then {item['state']}\n"
+---> 22         acl_rule = s1 + s2 + s3 + s4
+     23         print(acl_rule)
+
+ipdb> n
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex3/ex3.py(23)load_data()
+     22         acl_rule = s1 + s2 + s3 + s4
+---> 23         print(acl_rule)
+     24
+
+ipdb> acl_rule
+'set firewall family inet filter my_acl term rule1 from protocol tcp\nset firewall family inet filter mnation-port 22\nset firewall family inet filter my_acl term rule1 from destination-address 1.2.3.4/32\nlter my_acl term rule1 then accept\n'
+ipdb> n
+set firewall family inet filter my_acl term rule1 from protocol tcp
+set firewall family inet filter my_acl term rule1 from destination-port 22
+set firewall family inet filter my_acl term rule1 from destination-address 1.2.3.4/32
+set firewall family inet filter my_acl term rule1 then accept
+
+> /home/niroshen/kirk-nor-notes/class5/exercise/ex3/ex3.py(17)load_data()
+     16     my_acl = ("")
+---> 17     for item in entries:
+     18         s1 = f"set firewall family inet filter my_acl term rule1 from protocol {item['protocol'
+
+
+[4]+  Stopped                 python ex3.py
+(py3_venv) [niroshen@norn19a ex3]$ vi ex3.py
+(py3_venv) [niroshen@norn19a ex3]$ vi ex3.py
+(py3_venv) [niroshen@norn19a ex3]$ python ex3.py
+set firewall family inet filter my_acl term rule1 from protocol tcp
+set firewall family inet filter my_acl term rule1 from destination-port 22
+set firewall family inet filter my_acl term rule1 from destination-address 1.2.3.4/32
+set firewall family inet filter my_acl term rule1 then accept
+set firewall family inet filter my_acl term rule1 from protocol tcp
+set firewall family inet filter my_acl term rule1 from destination-port 443
+set firewall family inet filter my_acl term rule1 from destination-address 1.2.3.4/32
+set firewall family inet filter my_acl term rule1 then accept
+set firewall family inet filter my_acl term rule1 from protocol tcp
+set firewall family inet filter my_acl term rule1 from destination-port 443
+set firewall family inet filter my_acl term rule1 from destination-address 1.2.3.4/32
+set firewall family inet filter my_acl term rule1 then discard
+
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$ vi ex3.py
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$ python ex3.py
+set firewall family inet filter my_acl term rule1 from protocol tcp
+set firewall family inet filter my_acl term rule1 from destination-port 22
+set firewall family inet filter my_acl term rule1 from destination-address 1.2.3.4/32
+set firewall family inet filter my_acl term rule1 then accept
+set firewall family inet filter my_acl term rule2 from protocol tcp
+set firewall family inet filter my_acl term rule2 from destination-port 443
+set firewall family inet filter my_acl term rule2 from destination-address 1.2.3.4/32
+set firewall family inet filter my_acl term rule2 then accept
+set firewall family inet filter my_acl term rule3 from protocol tcp
+set firewall family inet filter my_acl term rule3 from destination-port 443
+set firewall family inet filter my_acl term rule3 from destination-address 1.2.3.4/32
+set firewall family inet filter my_acl term rule3 then discard
+
+(py3_venv) [niroshen@norn19a ex3]$
+

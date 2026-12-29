@@ -1,0 +1,593 @@
+
+(py3_venv) [niroshen@norn19a ex4]$ cd ..
+(py3_venv) [niroshen@norn19a exercise]$ mkdir ex5
+(py3_venv) [niroshen@norn19a exercise]$ cp ex4/config.yaml ex5
+(py3_venv) [niroshen@norn19a exercise]$ cp ex4/ex4a.py ex5
+(py3_venv) [niroshen@norn19a exercise]$ cp ex4/kirk_ex4c.py ex5
+(py3_venv) [niroshen@norn19a exercise]$ cd ex5
+(py3_venv) [niroshen@norn19a ex5]$ ls
+config.yaml  ex4a.py  kirk_ex4c.py
+(py3_venv) [niroshen@norn19a ex5]$ cp ~/nornir_inventory/hosts.yaml .
+(py3_venv) [niroshen@norn19a ex5]$ ls
+config.yaml  ex4a.py  hosts.yaml  kirk_ex4c.py
+(py3_venv) [niroshen@norn19a ex5]$ vi config.yaml
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ mkdir nxos
+(py3_venv) [niroshen@norn19a ex5]$ cd nxos
+(py3_venv) [niroshen@norn19a nxos]$ vi int.j2
+(py3_venv) [niroshen@norn19a nxos]$ vi bgp.j2
+(py3_venv) [niroshen@norn19a nxos]$
+(py3_venv) [niroshen@norn19a nxos]$
+(py3_venv) [niroshen@norn19a nxos]$
+(py3_venv) [niroshen@norn19a nxos]$
+(py3_venv) [niroshen@norn19a nxos]$
+(py3_venv) [niroshen@norn19a nxos]$
+Network error: Software caused connection abort
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Session stopped
+    - Press <Return> to exit tab
+    - Press R to restart session
+    - Press S to save terminal output to file
+niroshen@norn19a.lasthop.io's password:
+    ┌──────────────────────────────────────────────────────────────────────┐
+    │                 • MobaXterm Personal Edition v26.2 •                 │
+    │               (SSH client, X server and network tools)               │
+    │                                                                      │
+    │ ⮞ SSH session to niroshen@norn19a.lasthop.io                         │
+    │   • Direct SSH      :  ✓                                             │
+    │   • SSH compression :  ✓                                             │
+    │   • SSH-browser     :  ✓                                             │
+    │   • X11-forwarding  :  ✗  (disabled or not supported by server)      │
+    │                                                                      │
+    │ ⮞ For more info, ctrl+click on help or visit our website.            │
+    └──────────────────────────────────────────────────────────────────────┘
+
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+Last login: Mon Dec 28 23:19:26 2026 from 62.56.17.140
+(py3_venv) [niroshen@norn19a ~]$ cd kirk-nor-notes/class5/exercise/ex5
+(py3_venv) [niroshen@norn19a ex5]$ ls
+config.yaml  ex4a.py  hosts.yaml  kirk_ex4c.py  nxos
+(py3_venv) [niroshen@norn19a ex5]$ treee
+-bash: treee: command not found
+(py3_venv) [niroshen@norn19a ex5]$ tree
+.
+├── config.yaml
+├── ex4a.py
+├── hosts.yaml
+├── kirk_ex4c.py
+└── nxos
+    ├── bgp.j2
+    └── int.j2
+
+1 directory, 6 files
+(py3_venv) [niroshen@norn19a ex5]$ rm hosts.yaml
+(py3_venv) [niroshen@norn19a ex5]$ vi hosts.yaml
+(py3_venv) [niroshen@norn19a ex5]$ mv nxos/int.j2 nxos/routed_int.j2
+(py3_venv) [niroshen@norn19a ex5]$ tree
+.
+├── config.yaml
+├── ex4a.py
+├── hosts.yaml
+├── kirk_ex4c.py
+└── nxos
+    ├── bgp.j2
+    └── routed_int.j2
+
+1 directory, 6 files
+(py3_venv) [niroshen@norn19a ex5]$ mkdir rendered_configs
+(py3_venv) [niroshen@norn19a ex5]$ vi kirk_ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$ python kirk_ex5b.py
+render_configurations***********************************************************
+* nxos1 ** changed : False *****************************************************
+vvvv render_configurations ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- template_file ** changed : False ------------------------------------------ INFO
+router bgp 22
+  router-id 172.20.0.1
+  neighbor 172.20.0.2
+    remote-as 22
+    address-family ipv4 unicast
+---- template_file ** changed : False ------------------------------------------ INFO
+iinterface Ethernet1/4
+ no switchport
+ ip address 172.20.0.1 255.255.255.252
+ no shutdown
+^^^^ END render_configurations ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos2 ** changed : False *****************************************************
+vvvv render_configurations ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- template_file ** changed : False ------------------------------------------ INFO
+router bgp 22
+  router-id 172.20.0.2
+  neighbor 172.20.0.1
+    remote-as 22
+    address-family ipv4 unicast
+---- template_file ** changed : False ------------------------------------------ INFO
+iinterface Ethernet1/4
+ no switchport
+ ip address 172.20.0.2 255.255.255.252
+ no shutdown
+^^^^ END render_configurations ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+write_configurations************************************************************
+* nxos1 ** changed : True ******************************************************
+vvvv write_configurations ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- write_file ** changed : True ---------------------------------------------- INFO
+--- rendered_configs/nxos1_bgp
+
++++ new
+
+@@ -0,0 +1,5 @@
+
++router bgp 22
++  router-id 172.20.0.1
++  neighbor 172.20.0.2
++    remote-as 22
++    address-family ipv4 unicast
+---- write_file ** changed : True ---------------------------------------------- INFO
+--- rendered_configs/nxos1_intf
+
++++ new
+
+@@ -0,0 +1,4 @@
+
++iinterface Ethernet1/4
++ no switchport
++ ip address 172.20.0.1 255.255.255.252
++ no shutdown
+^^^^ END write_configurations ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos2 ** changed : True ******************************************************
+vvvv write_configurations ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- write_file ** changed : True ---------------------------------------------- INFO
+--- rendered_configs/nxos2_bgp
+
++++ new
+
+@@ -0,0 +1,5 @@
+
++router bgp 22
++  router-id 172.20.0.2
++  neighbor 172.20.0.1
++    remote-as 22
++    address-family ipv4 unicast
+---- write_file ** changed : True ---------------------------------------------- INFO
+--- rendered_configs/nxos2_intf
+
++++ new
+
+@@ -0,0 +1,4 @@
+
++iinterface Ethernet1/4
++ no switchport
++ ip address 172.20.0.2 255.255.255.252
++ no shutdown
+^^^^ END write_configurations ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(py3_venv) [niroshen@norn19a ex5]$ tree
+.
+├── config.yaml
+├── ex4a.py
+├── hosts.yaml
+├── kirk_ex4c.py
+├── kirk_ex5b.py
+├── nornir.log
+├── nxos
+│   ├── bgp.j2
+│   └── routed_int.j2
+└── rendered_configs
+    ├── nxos1_bgp
+    ├── nxos1_intf
+    ├── nxos2_bgp
+    └── nxos2_intf
+
+2 directories, 12 files
+(py3_venv) [niroshen@norn19a ex5]$ vi rendered_configs/nxos1_bgp
+(py3_venv) [niroshen@norn19a ex5]$ python
+Python 3.11.18 (main, Nov 30 2026, 00:00:00) [GCC 11.5.0 20240719 (Red Hat 11.5.0-5)] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> time.sleep(60)
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+NameError: name 'time' is not defined
+>>> import time
+>>> time.sleep(6)
+>>>
+(py3_venv) [niroshen@norn19a ex5]$ ls
+config.yaml  ex4a.py  hosts.yaml  kirk_ex4c.py  kirk_ex5b.py  nornir.log  nxos  rendered_configs
+(py3_venv) [niroshen@norn19a ex5]$ rm kirk_ex4c.py
+(py3_venv) [niroshen@norn19a ex5]$ rm ex4a.py
+(py3_venv) [niroshen@norn19a ex5]$ ls
+config.yaml  hosts.yaml  kirk_ex5b.py  nornir.log  nxos  rendered_configs
+(py3_venv) [niroshen@norn19a ex5]$ vi kirk_ex5c.py
+(py3_venv) [niroshen@norn19a ex5]$ python kirk_ex5c.py
+render_configurations***********************************************************
+* nxos1 ** changed : False *****************************************************
+vvvv render_configurations ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- template_file ** changed : False ------------------------------------------ INFO
+router bgp 22
+  router-id 172.20.0.1
+  neighbor 172.20.0.2
+    remote-as 22
+    address-family ipv4 unicast
+---- template_file ** changed : False ------------------------------------------ INFO
+iinterface Ethernet1/4
+ no switchport
+ ip address 172.20.0.1 255.255.255.252
+ no shutdown
+^^^^ END render_configurations ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos2 ** changed : False *****************************************************
+vvvv render_configurations ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- template_file ** changed : False ------------------------------------------ INFO
+router bgp 22
+  router-id 172.20.0.2
+  neighbor 172.20.0.1
+    remote-as 22
+    address-family ipv4 unicast
+---- template_file ** changed : False ------------------------------------------ INFO
+iinterface Ethernet1/4
+ no switchport
+ ip address 172.20.0.2 255.255.255.252
+ no shutdown
+^^^^ END render_configurations ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+write_configurations************************************************************
+* nxos1 ** changed : False *****************************************************
+vvvv write_configurations ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- write_file ** changed : False --------------------------------------------- INFO
+---- write_file ** changed : False --------------------------------------------- INFO
+^^^^ END write_configurations ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos2 ** changed : False *****************************************************
+vvvv write_configurations ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- write_file ** changed : False --------------------------------------------- INFO
+---- write_file ** changed : False --------------------------------------------- INFO
+^^^^ END write_configurations ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+deploy_configurations***********************************************************
+* nxos1 ** changed : False *****************************************************
+vvvv deploy_configurations ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv ERROR
+Subtask: napalm_configure (failed)
+
+---- napalm_configure ** changed : False --------------------------------------- ERROR
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/nxos/nxos.py", line 214, in _commit_merge
+    output = self._send_config(self.merge_candidate)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/nxos/nxos.py", line 812, in _send_config
+    return self.device.config_list(commands)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/nxapi_plumbing/device.py", line 131, in config_list
+    return self.api._nxapi_command_conf(commands)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/nxapi_plumbing/api_client.py", line 134, in _nxapi_command_conf
+    return self._nxapi_command(commands=commands, method=method)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/nxapi_plumbing/api_client.py", line 128, in _nxapi_command
+    api_response = self._process_api_response(response, commands, raw_text=raw_text)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/nxapi_plumbing/api_client.py", line 178, in _process_api_response
+    self._error_check(response)
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/nxapi_plumbing/api_client.py", line 203, in _error_check
+    raise NXAPICommandError(command, error["data"]["msg"])
+napalm.nxapi_plumbing.errors.NXAPICommandError: The command "iinterface Ethernet1/4" gave the error "% Invalid command
+".
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_napalm/plugins/tasks/napalm_configure.py", line 48, in napalm_configure
+    device.commit_config(**commit_kwargs)
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/nxos/nxos.py", line 299, in commit_config
+    self._commit_merge()
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/nxos/nxos.py", line 221, in _commit_merge
+    raise MergeConfigException(merge_error)
+napalm.base.exceptions.MergeConfigException: Configuration merge failed; automatic rollback attempted:
+'The command "iinterface Ethernet1/4" gave the error "% Invalid command\n".'
+
+^^^^ END deploy_configurations ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos2 ** changed : False *****************************************************
+vvvv deploy_configurations ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv ERROR
+Subtask: napalm_configure (failed)
+
+---- napalm_configure ** changed : False --------------------------------------- ERROR
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/nxos/nxos.py", line 214, in _commit_merge
+    output = self._send_config(self.merge_candidate)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/nxos/nxos.py", line 812, in _send_config
+    return self.device.config_list(commands)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/nxapi_plumbing/device.py", line 131, in config_list
+    return self.api._nxapi_command_conf(commands)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/nxapi_plumbing/api_client.py", line 134, in _nxapi_command_conf
+    return self._nxapi_command(commands=commands, method=method)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/nxapi_plumbing/api_client.py", line 128, in _nxapi_command
+    api_response = self._process_api_response(response, commands, raw_text=raw_text)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/nxapi_plumbing/api_client.py", line 178, in _process_api_response
+    self._error_check(response)
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/nxapi_plumbing/api_client.py", line 203, in _error_check
+    raise NXAPICommandError(command, error["data"]["msg"])
+napalm.nxapi_plumbing.errors.NXAPICommandError: The command "iinterface Ethernet1/4" gave the error "% Invalid command
+".
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_napalm/plugins/tasks/napalm_configure.py", line 48, in napalm_configure
+    device.commit_config(**commit_kwargs)
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/nxos/nxos.py", line 299, in commit_config
+    self._commit_merge()
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/napalm/nxos/nxos.py", line 221, in _commit_merge
+    raise MergeConfigException(merge_error)
+napalm.base.exceptions.MergeConfigException: Configuration merge failed; automatic rollback attempted:
+'The command "iinterface Ethernet1/4" gave the error "% Invalid command\n".'
+
+^^^^ END deploy_configurations ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Waitinng 30 seconds to let BGP establish....
+
+Traceback (most recent call last):
+  File "/home/niroshen/kirk-nor-notes/class5/exercise/ex5/kirk_ex5c.py", line 65, in <module>
+    main()
+  File "/home/niroshen/kirk-nor-notes/class5/exercise/ex5/kirk_ex5c.py", line 60, in main
+    time.sleep(30)
+    ^^^^
+NameError: name 'time' is not defined
+(py3_venv) [niroshen@norn19a ex5]$ vi hosts.yaml
+(py3_venv) [niroshen@norn19a ex5]$ ls
+config.yaml  hosts.yaml  kirk_ex5b.py  kirk_ex5c.py  nornir.log  nxos  rendered_configs
+(py3_venv) [niroshen@norn19a ex5]$ vi nxos/routed_int.j2
+(py3_venv) [niroshen@norn19a ex5]$ vi kirk_ex5c.py
+(py3_venv) [niroshen@norn19a ex5]$ python kirk_ex5c.py
+render_configurations***********************************************************
+* nxos1 ** changed : False *****************************************************
+vvvv render_configurations ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- template_file ** changed : False ------------------------------------------ INFO
+router bgp 22
+  router-id 172.20.0.1
+  neighbor 172.20.0.2
+    remote-as 22
+    address-family ipv4 unicast
+---- template_file ** changed : False ------------------------------------------ INFO
+interface Ethernet1/4
+ no switchport
+ ip address 172.20.0.1 255.255.255.252
+ no shutdown
+^^^^ END render_configurations ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos2 ** changed : False *****************************************************
+vvvv render_configurations ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- template_file ** changed : False ------------------------------------------ INFO
+router bgp 22
+  router-id 172.20.0.2
+  neighbor 172.20.0.1
+    remote-as 22
+    address-family ipv4 unicast
+---- template_file ** changed : False ------------------------------------------ INFO
+interface Ethernet1/4
+ no switchport
+ ip address 172.20.0.2 255.255.255.252
+ no shutdown
+^^^^ END render_configurations ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+write_configurations************************************************************
+* nxos1 ** changed : True ******************************************************
+vvvv write_configurations ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- write_file ** changed : False --------------------------------------------- INFO
+---- write_file ** changed : True ---------------------------------------------- INFO
+--- rendered_configs/nxos1_intf
+
++++ new
+
+@@ -1,4 +1,4 @@
+
+-iinterface Ethernet1/4
++interface Ethernet1/4
+  no switchport
+  ip address 172.20.0.1 255.255.255.252
+  no shutdown
+^^^^ END write_configurations ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos2 ** changed : True ******************************************************
+vvvv write_configurations ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- write_file ** changed : False --------------------------------------------- INFO
+---- write_file ** changed : True ---------------------------------------------- INFO
+--- rendered_configs/nxos2_intf
+
++++ new
+
+@@ -1,4 +1,4 @@
+
+-iinterface Ethernet1/4
++interface Ethernet1/4
+  no switchport
+  ip address 172.20.0.2 255.255.255.252
+  no shutdown
+^^^^ END write_configurations ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+deploy_configurations***********************************************************
+* nxos1 ** changed : True ******************************************************
+vvvv deploy_configurations ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+interface Ethernet1/4
+ no switchport
+ ip address 172.20.0.1 255.255.255.252
+ no shutdown
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+router bgp 22
+  router-id 172.20.0.1
+  neighbor 172.20.0.2
+    remote-as 22
+    address-family ipv4 unicast
+^^^^ END deploy_configurations ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos2 ** changed : True ******************************************************
+vvvv deploy_configurations ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+interface Ethernet1/4
+ no switchport
+ ip address 172.20.0.2 255.255.255.252
+ no shutdown
+---- napalm_configure ** changed : True ---------------------------------------- INFO
+router bgp 22
+  router-id 172.20.0.2
+  neighbor 172.20.0.1
+    remote-as 22
+    address-family ipv4 unicast
+^^^^ END deploy_configurations ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Waitinng 30 seconds to let BGP establish....
+
+
+********************************************************************************
+It's alive...success BGP is up!
+********************************************************************************
+
+
+********************************************************************************
+It's alive...success BGP is up!
+********************************************************************************
+
+(py3_venv) [niroshen@norn19a ex5]$ history | grep netmiko
+  122  cd netmiko_file_copy/
+  134  cd netmiko_file_copy/
+  242  cd netmiko_config/
+  447  history | grep netmiko
+  448  netmiko-show --cmd "show run vlan 35" nxos
+  449  netmiko-show --cmd "show run vlan 35" arista
+  450  netmiko-show --cmd "show run | sec vlan" arista
+  454  netmiko-show --cmd "show run vlan 36" arista
+  455  netmiko-show --cmd "show run vlan 36" nxos
+  680  history | grep netmiko
+  681  netmiko-show --cmd "show run int lo123" cisco3
+  682  netmiko-show --cmd "show run int lo10" cisco3
+  687  netmiko-show --cmd "show run int lo123" cisco3
+  688  netmiko-show --cmd "show run int lo10" cisco3
+  689  netmiko-show --cmd "show run int lo93" cisco4
+ 1025  history | grep netmiko
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ netmiko-show --cmd "show ip bgp sum" nxos
+
+╭─ nxos1 ──────────────────────────────────────────────────────────────────────────╮
+│                                                                                  │
+│ BGP summary information for VRF default, address family IPv4 Unicast             │
+│ BGP router identifier 172.20.0.1, local AS number 22                             │
+│ BGP table version is 12, IPv4 Unicast config peers 2, capable peers 1            │
+│ 4 network entries and 4 paths using 896 bytes of memory                          │
+│ BGP attribute entries [2/328], BGP AS path entries [0/0]                         │
+│ BGP community entries [0/0], BGP clusterlist entries [0/0]                       │
+│                                                                                  │
+│ Neighbor        V    AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd │
+│ 172.20.0.2      4    22       8       7       12    0    0 00:01:39 2            │
+│ 172.31.254.2    4    22     991     991        0    0    0 00:01:45 Idle         │
+│                                                                                  │
+│                                                                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯
+
+
+╭─ nxos2 ──────────────────────────────────────────────────────────────────────────╮
+│                                                                                  │
+│ BGP summary information for VRF default, address family IPv4 Unicast             │
+│ BGP router identifier 172.20.0.2, local AS number 22                             │
+│ BGP table version is 12, IPv4 Unicast config peers 2, capable peers 1            │
+│ 4 network entries and 4 paths using 896 bytes of memory                          │
+│ BGP attribute entries [2/328], BGP AS path entries [0/0]                         │
+│ BGP community entries [0/0], BGP clusterlist entries [0/0]                       │
+│                                                                                  │
+│ Neighbor        V    AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd │
+│ 172.20.0.1      4    22       8       7       12    0    0 00:01:39 2            │
+│ 172.31.254.1    4    22     991     991        0    0    0 00:01:42 Idle         │
+│                                                                                  │
+│                                                                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯
+
+(py3_venv) [niroshen@norn19a ex5]$ cat kirk_ex5c.py
+from nornir import InitNornir
+from nornir.core.filter import F
+from nornir_jinja2.plugins.tasks import template_file
+from nornir_utils.plugins.tasks.files import write_file
+from nornir_utils.plugins.functions import print_result
+from nornir_napalm.plugins.tasks import napalm_get, napalm_configure
+import time
+
+def render_configurations(task):
+    bgp = task.run(task=template_file, template="bgp.j2", path="nxos/", **task.host)
+    intf = task.run(
+        task=template_file, template="routed_int.j2", path="nxos/", **task.host
+    )
+    task.host["bgp_config"] = bgp.result
+    task.host["intf_config"] = intf.result
+
+
+def write_configurations(task):
+    task.run(
+        task=write_file,
+        filename=f"rendered_configs/{task.host}_bgp",
+        content=task.host["bgp_config"],
+    )
+    task.run(
+        task=write_file,
+        filename=f"rendered_configs/{task.host}_intf",
+        content=task.host["intf_config"],
+    )
+
+
+def deploy_configurations(task):
+    task.run(task=napalm_configure, configuration=task.host["intf_config"])
+    task.run(task=napalm_configure, configuration=task.host["bgp_config"])
+
+
+def validate_bgp(task):
+    bgp_result = task.run(task=napalm_get, getters=["bgp_neighbors"])
+    print()
+    print("*" * 80)
+    if not bgp_result.result["bgp_neighbors"]["global"]["peers"][task.host["bgp_peer"]][
+        "is_up"
+    ]:
+        print("Failed BGP peer is not up...")
+    else:
+        print("It's alive...success BGP is up!")
+    print("*" * 80)
+    print()
+
+
+def main():
+    nr = InitNornir(config_file="config.yaml")
+    nr = nr.filter(F(groups__contains="nxos"))
+    agg_result = nr.run(task=render_configurations)
+    print_result(agg_result)
+    agg_result = nr.run(task=write_configurations)
+    print_result(agg_result)
+    agg_result = nr.run(task=deploy_configurations)
+    print_result(agg_result)
+    print("Waitinng 30 seconds to let BGP establish....\n")
+    time.sleep(30)
+    nr.run(task=validate_bgp)
+
+
+if __name__ == "__main__":
+    main()
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ ls
+config.yaml  hosts.yaml  kirk_ex5b.py  kirk_ex5c.py  nornir.log  nxos  rendered_configs
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+

@@ -1,0 +1,180 @@
+
+(py3_venv) [niroshen@norn19a ex3]$ cd ..
+(py3_venv) [niroshen@norn19a exercise]$ mkdir ex4
+(py3_venv) [niroshen@norn19a exercise]$ cp ex3/* ex4
+cp: -r not specified; omitting directory 'ex3/junos'
+(py3_venv) [niroshen@norn19a exercise]$ cp -r ex3/* ex4
+(py3_venv) [niroshen@norn19a exercise]$ cd ex4
+(py3_venv) [niroshen@norn19a ex4]$ ls
+config.yaml  ex3.py  junos  output_ex3.txt
+(py3_venv) [niroshen@norn19a ex4]$ ls junos/
+srx2.yaml
+(py3_venv) [niroshen@norn19a ex4]$ rm output_ex3.txt
+(py3_venv) [niroshen@norn19a ex4]$ mv ex3.py ex4a.py
+(py3_venv) [niroshen@norn19a ex4]$ ls
+config.yaml  ex4a.py  junos
+(py3_venv) [niroshen@norn19a ex4]$ vi ex4a.py
+(py3_venv) [niroshen@norn19a ex4]$ vi ex4a.py
+(py3_venv) [niroshen@norn19a ex4]$ python ex4a.py
+{'my_acl': [{'protocol': 'tcp', 'destination_port': 22, 'destination_address': '1.2.3.4/32', 'term_name': 'rule1', 'state': 'accept'}, {'protocol': 'tcp', 'destination_port': 443, 'destination_address': '1.2.3.4/32', 'term_name': 'rule2', 'state': 'accept'}, {'protocol': 'tcp', 'destination_port': 443, 'destination_address': '1.2.3.4/32', 'term_name': 'rule3', 'state': 'discard'}]}
+Host 'srx2': task 'template_string' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_jinja2/plugins/tasks/template_string.py", line 41, in template_string
+    text = t.render(host=task.host, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "<template>", line 3, in top-level template code
+jinja2.exceptions.UndefinedError: 'term_name' is undefined
+
+Host 'srx2': task 'load_data' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class5/exercise/ex4/ex4a.py", line 31, in load_data
+    multi_result = task.run(task=template_string, template=TEMPLATE_STR, acls=acl)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 177, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: template_string (failed)
+
+
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ vi kirk_ex4.py
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ python kirk_ex4.py
+(py3_venv) [niroshen@norn19a ex4]$ vi kirk_ex4.py
+(py3_venv) [niroshen@norn19a ex4]$ cat ex4.py
+cat: ex4.py: No such file or directory
+(py3_venv) [niroshen@norn19a ex4]$ ls
+config.yaml  ex4a.py  junos  kirk_ex4.py  nornir.log
+(py3_venv) [niroshen@norn19a ex4]$ cat ex4a.py
+from nornir import InitNornir
+from nornir_utils.plugins.functions import print_result
+from nornir.core.filter import F
+from nornir_utils.plugins.tasks.data import load_yaml
+from nornir_utils.plugins.tasks.data import load_json  # noqa
+from nornir_jinja2.plugins.tasks import template_file
+from nornir_jinja2.plugins.tasks import template_string  # noqa
+
+
+TEMPLATE_STR = """{%- for acl, rules in acls.items() %}
+  {%- for entry in rules %}
+set firewall family inet filter my_acl term {{term_name}} from protocol {{protocol}}
+set firewall family inet filter my_acl term {{term_name}} from destination-port {{destination_port}}
+set firewall family inet filter my_acl term {{term_name}} from destination-address {{destination_address}}
+set firewall family inet filter my_acl term {{term_name}} then {{state}}
+  {%- endfor %}
+{%- endfor %}"""  # noqa
+
+def load_data(task):
+    #injson = task.run(task=load_json, file=f"junos/{task.host.name}.json")
+    #print(injson[0].result)
+    inyaml = task.run(task=load_yaml, file=f"junos/{task.host.name}.yaml")
+    #print_result(inyaml)
+    #print_result(inyaml[0].result)
+    #import ipdb; ipdb.set_trace()
+    #entries = inyaml[0].result['my_acl']
+    acl = inyaml[0].result
+
+    print(acl)
+
+    multi_result = task.run(task=template_string, template=TEMPLATE_STR, acls=acl)
+    print(multi_result[0].result)
+
+
+
+def main():
+    nr = InitNornir(config_file="config.yaml", logging={"enabled": False})
+    nr = nr.filter(F(groups__contains="junos"))
+    result = nr.run(task=load_data)
+    #print_result(result)
+
+
+if __name__ == "__main__":
+    main()
+
+(py3_venv) [niroshen@norn19a ex4]$ vi kirk_ex4.py
+(py3_venv) [niroshen@norn19a ex4]$ python kirk_ex4.py
+
+################################################################################
+set firewall family inet filter my_acl term rule1 from protocol tcp
+set firewall family inet filter my_acl term rule1 from destination-port 22
+set firewall family inet filter my_acl term rule1 from destination-address 1.2.3.4/32
+set firewall family inet filter my_acl term rule1 then accept
+set firewall family inet filter my_acl term rule2 from protocol tcp
+set firewall family inet filter my_acl term rule2 from destination-port 443
+set firewall family inet filter my_acl term rule2 from destination-address 1.2.3.4/32
+set firewall family inet filter my_acl term rule2 then accept
+set firewall family inet filter my_acl term rule3 from protocol tcp
+set firewall family inet filter my_acl term rule3 from destination-port 443
+set firewall family inet filter my_acl term rule3 from destination-address 1.2.3.4/32
+set firewall family inet filter my_acl term rule3 then discard
+################################################################################
+
+(py3_venv) [niroshen@norn19a ex4]$ vi ex4a.py
+(py3_venv) [niroshen@norn19a ex4]$ python ex4a.py
+{'my_acl': [{'protocol': 'tcp', 'destination_port': 22, 'destination_address': '1.2.3.4/32', 'term_name': 'rule1', 'state': 'accept'}, {'protocol': 'tcp', 'destination_port': 443, 'destination_address': '1.2.3.4/32', 'term_name': 'rule2', 'state': 'accept'}, {'protocol': 'tcp', 'destination_port': 443, 'destination_address': '1.2.3.4/32', 'term_name': 'rule3', 'state': 'discard'}]}
+
+set firewall family inet filter my_acl term rule1 from protocol tcp
+set firewall family inet filter my_acl term rule1 from destination-port 22
+set firewall family inet filter my_acl term rule1 from destination-address 1.2.3.4/32
+set firewall family inet filter my_acl term rule1 then accept
+set firewall family inet filter my_acl term rule2 from protocol tcp
+set firewall family inet filter my_acl term rule2 from destination-port 443
+set firewall family inet filter my_acl term rule2 from destination-address 1.2.3.4/32
+set firewall family inet filter my_acl term rule2 then accept
+set firewall family inet filter my_acl term rule3 from protocol tcp
+set firewall family inet filter my_acl term rule3 from destination-port 443
+set firewall family inet filter my_acl term rule3 from destination-address 1.2.3.4/32
+set firewall family inet filter my_acl term rule3 then discard
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ vi ex4a.py
+(py3_venv) [niroshen@norn19a ex4]$ ls
+config.yaml  ex4a.py  junos  kirk_ex4.py  nornir.log
+(py3_venv) [niroshen@norn19a ex4]$ mv kirk_ex4.py kirk_ex4a.py
+(py3_venv) [niroshen@norn19a ex4]$ vi acl.j2
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ vi kirk_ex4c.py
+(py3_venv) [niroshen@norn19a ex4]$ vi ex4a.py
+(py3_venv) [niroshen@norn19a ex4]$ vi kirk_ex4c.py
+(py3_venv) [niroshen@norn19a ex4]$ python kirk_ex4c.py
+
+################################################################################
+set firewall family inet filter my_acl term rule1 from protocol tcp
+set firewall family inet filter my_acl term rule1 from destination-port 22
+set firewall family inet filter my_acl term rule1 from destination-address 1.2.3.4/32
+set firewall family inet filter my_acl term rule1 then accept
+set firewall family inet filter my_acl term rule2 from protocol tcp
+set firewall family inet filter my_acl term rule2 from destination-port 443
+set firewall family inet filter my_acl term rule2 from destination-address 1.2.3.4/32
+set firewall family inet filter my_acl term rule2 then accept
+set firewall family inet filter my_acl term rule3 from protocol tcp
+set firewall family inet filter my_acl term rule3 from destination-port 443
+set firewall family inet filter my_acl term rule3 from destination-address 1.2.3.4/32
+set firewall family inet filter my_acl term rule3 then discard
+################################################################################
+
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ ls
+acl.j2  config.yaml  ex4a.py  junos  kirk_ex4a.py  kirk_ex4c.py  nornir.log
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+
