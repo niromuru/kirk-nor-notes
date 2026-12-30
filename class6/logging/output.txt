@@ -1,0 +1,9 @@
+2026-12-30 02:01:51,337 -       nornir -     INFO -   <module>() - Test message
+2026-12-30 02:01:51,337 -       nornir -     INFO -   <module>() - Test message
+2026-12-30 02:01:51,338 -       nornir -     INFO -   <module>() - Test message
+2026-12-30 02:01:51,338 -       nornir -     INFO -   <module>() - Test message
+2026-12-30 02:01:51,338 -       nornir - CRITICAL -   <module>() - Super critical
+2026-12-30 02:01:51,338 -       nornir -    ERROR -   <module>() - Super error
+2026-12-30 02:01:51,338 -       nornir -    DEBUG -   <module>() - Hello!!!
+2026-12-30 02:01:51,338 -       nornir -  WARNING -   <module>() - Foo
+2026-12-30 02:26:08,417 -  nornir.core -     INFO -        run() - Running task 'configure_vlan' with args {'vlan_id': '124', 'vlan_name': 'ntp_vlan2', 'dry_run': False} on 6 hosts
