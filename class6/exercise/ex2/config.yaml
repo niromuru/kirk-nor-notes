@@ -1,0 +1,17 @@
+runner:
+  plugin: threaded
+  options:
+    num_workers: 10
+
+inventory:
+  plugin: SimpleInventory
+  options:
+    host_file: "hosts.yaml"
+    group_file: "~/nornir_inventory/groups.yaml"
+    defaults_file: "~/nornir_inventory/defaults.yaml"
+
+logging:
+  enabled: True
+  level: INFO
+  log_file: output.txt
+  to_console: False

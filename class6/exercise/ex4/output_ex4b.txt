@@ -1,0 +1,404 @@
+
+(py3_venv) [niroshen@norn19a ex3]$ set NORNIR_PASSWORD="88newclass"
+(py3_venv) [niroshen@norn19a ex3]$ printenv | grep NORNIR
+(py3_venv) [niroshen@norn19a ex3]$ export NORNIR_PASSWORD="88newclass"
+(py3_venv) [niroshen@norn19a ex3]$ printenv | grep NORNIR
+NORNIR_PASSWORD=88newclass
+(py3_venv) [niroshen@norn19a ex3]$ cat ~/nornir_inventory/defaults.yaml
+---
+username: pyclass
+password: 88newclass
+(py3_venv) [niroshen@norn19a ex3]$ cat ../ex2/kirk_ex2b.py
+from nornir import InitNornir
+from nornir.core.filter import F
+from nornir_utils.plugins.functions import print_result
+from nornir_jinja2.plugins.tasks import template_file
+from nornir.core.exceptions import NornirSubTaskError
+
+
+def render_configurations(task):
+    try:
+        task.run(task=template_file, template="nxos.j2", path=".", **task.host)
+    except NornirSubTaskError:
+        return "Templating error occurred, but its okay...."
+
+
+def main():
+    nr = InitNornir(config_file="config.yaml")
+    nr = nr.filter(F(groups__contains="nxos"))
+    agg_result = nr.run(task=render_configurations)
+    print_result(agg_result)
+
+
+if __name__ == "__main__":
+    main()
+(py3_venv) [niroshen@norn19a ex3]$ ls
+config.yaml  ex3b.py  kirk_ex3a.py  output.txt  output_ex3b.py  output_kirk_ex3a.py
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$ cat kirk_ex3a.py
+from getpass import getpass
+import os
+from nornir import InitNornir
+from nornir.core.filter import F
+from nornir_netmiko import netmiko_send_command
+from nornir_utils.plugins.functions import print_result
+
+
+# Environment variable for automated testing purposes
+if os.environ.get("NORNIR_PASSWORD", False):
+    PASSWORD = os.environ["NORNIR_PASSWORD"]
+else:
+    PASSWORD = getpass()
+
+
+def main():
+    nr = InitNornir(config_file="config.yaml")
+    nr = nr.filter(F(groups__contains="eos"))
+    for hostname, host_obj in nr.inventory.hosts.items():
+        host_obj.password = PASSWORD
+    agg_result = nr.run(task=netmiko_send_command, command_string="show mac address-table")
+    print_result(agg_result)
+
+if __name__ == "__main__":
+    main()
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$
+(py3_venv) [niroshen@norn19a ex3]$ cd ..
+(py3_venv) [niroshen@norn19a exercise]$ mkdir ex4
+(py3_venv) [niroshen@norn19a exercise]$ cp ex3/config.yaml ex4
+(py3_venv) [niroshen@norn19a exercise]$ cd ex4
+(py3_venv) [niroshen@norn19a ex4]$ vi ex4b.py
+
+[1]+  Stopped                 vim ex4b.py
+(py3_venv) [niroshen@norn19a ex4]$ vi ex4b.py
+(py3_venv) [niroshen@norn19a ex4]$ vi ex4b.py
+(py3_venv) [niroshen@norn19a ex4]$ vi ex4b.py
+(py3_venv) [niroshen@norn19a ex4]$ vi ex4b.py
+(py3_venv) [niroshen@norn19a ex4]$ rm .ex4b.py.swp
+(py3_venv) [niroshen@norn19a ex4]$ vi ex4b.py
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ cat config.yaml
+runner:
+  plugin: threaded
+  options:
+    num_workers: 10
+
+inventory:
+  plugin: SimpleInventory
+  options:
+    host_file: "~/nornir_inventory/hosts.yaml"
+    group_file: "~/nornir_inventory/groups.yaml"
+    defaults_file: "~/nornir_inventory/defaults.yaml"
+
+logging:
+  enabled: True
+  level: DEBUG
+  log_file: output.txt
+  to_console: False
+(py3_venv) [niroshen@norn19a ex4]$ ls
+config.yaml  ex4b.py
+(py3_venv) [niroshen@norn19a ex4]$ vi config.yaml
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ ls
+config.yaml  ex4b.py
+(py3_venv) [niroshen@norn19a ex4]$ pwd
+/home/niroshen/kirk-nor-notes/class6/exercise/ex4
+(py3_venv) [niroshen@norn19a ex4]$ vi ~/nornir_inventory/hosts.yaml
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ ls
+config.yaml  ex4b.py  nxos1-output.txt
+(py3_venv) [niroshen@norn19a ex4]$ cat ex4b.py
+from nornir import InitNornir
+from nornir_netmiko import netmiko_send_command
+import os
+from nornir import InitNornir
+from nornir.core.filter import F
+from nornir_netmiko import netmiko_send_command
+from nornir_utils.plugins.functions import print_result
+
+
+# Environment variable for automated testing purposes
+if os.environ.get("NORNIR_PASSWORD", False):
+    PASSWORD = os.environ["NORNIR_PASSWORD"]
+else:
+    PASSWORD = getpass()
+
+def uptime(task):
+
+    # pdbr.set_trace()
+
+    # Dynamically set the session_log to be unique per host
+    filename = f"{task.host}-output.txt"
+    group_object = task.host.groups[0]
+    group_object.connection_options["netmiko"].extras["session_log"] = filename
+
+    cmd_mapper = {
+        "ios": "show version | inc uptime",
+        "eos": "show version | inc Uptime",
+        "nxos": "show version | inc uptime",
+        "junos": "show system uptime | match System",
+    }
+    host = task.host
+    platform = host.platform
+    cmd = cmd_mapper[platform]
+    multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+    print(multi_result)
+
+
+def main():
+    nr = InitNornir(config_file="config_serial.yaml")
+    nr = nr.filter(F(groups__contains="nxos"))
+    agg_result = nr.run(task=uptime)
+    for hostname, multi_result in agg_result.items():
+        print()
+        print("-" * 40)
+        print(f"{hostname}: {multi_result[1].result}")
+        print("-" * 40)
+        print()
+
+
+if __name__ == "__main__":
+    main()
+
+(py3_venv) [niroshen@norn19a ex4]$ cat config.yaml
+runner:
+  #plugin: threaded
+  plugin: serial
+  #options:
+    #num_workers: 10
+
+inventory:
+  plugin: SimpleInventory
+  options:
+    host_file: "~/nornir_inventory/hosts.yaml"
+    group_file: "~/nornir_inventory/groups.yaml"
+    defaults_file: "~/nornir_inventory/defaults.yaml"
+
+logging:
+  enabled: True
+  level: DEBUG
+  log_file: output.txt
+  to_console: False
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ python ex4b.py
+Traceback (most recent call last):
+  File "/home/niroshen/kirk-nor-notes/class6/exercise/ex4/ex4b.py", line 51, in <module>
+    main()
+  File "/home/niroshen/kirk-nor-notes/class6/exercise/ex4/ex4b.py", line 39, in main
+    nr = InitNornir(config_file="config_serial.yaml")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/init_nornir.py", line 64, in InitNornir
+    config = Config.from_file(config_file, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/configuration.py", line 296, in from_file
+    with open(config_file, "r") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'config_serial.yaml'
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ vi ex4b.py
+(py3_venv) [niroshen@norn19a ex4]$ cat config.yaml
+runner:
+  #plugin: threaded
+  plugin: serial
+  #options:
+    #num_workers: 10
+
+inventory:
+  plugin: SimpleInventory
+  options:
+    host_file: "~/nornir_inventory/hosts.yaml"
+    group_file: "~/nornir_inventory/groups.yaml"
+    defaults_file: "~/nornir_inventory/defaults.yaml"
+
+logging:
+  enabled: True
+  level: DEBUG
+  log_file: output.txt
+  to_console: False
+(py3_venv) [niroshen@norn19a ex4]$ cat ex4b.py
+from nornir import InitNornir
+from nornir_netmiko import netmiko_send_command
+import os
+from nornir import InitNornir
+from nornir.core.filter import F
+from nornir_netmiko import netmiko_send_command
+from nornir_utils.plugins.functions import print_result
+
+
+# Environment variable for automated testing purposes
+if os.environ.get("NORNIR_PASSWORD", False):
+    PASSWORD = os.environ["NORNIR_PASSWORD"]
+else:
+    PASSWORD = getpass()
+
+def uptime(task):
+
+    # pdbr.set_trace()
+
+    # Dynamically set the session_log to be unique per host
+    filename = f"{task.host}-output.txt"
+    group_object = task.host.groups[0]
+    group_object.connection_options["netmiko"].extras["session_log"] = filename
+
+    cmd_mapper = {
+        "ios": "show version | inc uptime",
+        "eos": "show version | inc Uptime",
+        "nxos": "show version | inc uptime",
+        "junos": "show system uptime | match System",
+    }
+    host = task.host
+    platform = host.platform
+    cmd = cmd_mapper[platform]
+    multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+    print(multi_result)
+
+
+def main():
+    nr = InitNornir(config_file="config.yaml")
+    nr = nr.filter(F(groups__contains="nxos"))
+    agg_result = nr.run(task=uptime)
+    for hostname, multi_result in agg_result.items():
+        print()
+        print("-" * 40)
+        print(f"{hostname}: {multi_result[1].result}")
+        print("-" * 40)
+        print()
+
+
+if __name__ == "__main__":
+    main()
+
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ python ex4b.py
+MultiResult: [Result: "netmiko_send_command"]
+MultiResult: [Result: "netmiko_send_command"]
+
+----------------------------------------
+nxos1: Kernel uptime is 576 day(s), 11 hour(s), 18 minute(s), 1 second(s)
+
+----------------------------------------
+
+
+----------------------------------------
+nxos2: Kernel uptime is 576 day(s), 10 hour(s), 37 minute(s), 36 second(s)
+
+----------------------------------------
+
+(py3_venv) [niroshen@norn19a ex4]$ ls
+config.yaml  ex4b.py  nxos1-output.txt  nxos2-output.txt  output.txt
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ cat nxos1-output.txt
+
+
+
+Cisco NX-OS Software
+Copyright (c) 2002-2019, Cisco Systems, Inc. All rights reserved.
+Nexus 9000v software ("Nexus 9000v Software") and related documentation,
+files or other reference materials ("Documentation") are
+the proprietary property and confidential information of Cisco
+Systems, Inc. ("Cisco") and are protected, without limitation,
+pursuant to United States and International copyright and trademark
+laws in the applicable jurisdiction which provide civil and criminal
+penalties for copying or distribution without Cisco's authorization.
+
+Any use or disclosure, in whole or in part, of the Nexus 9000v Software
+or Documentation to any third party for any purposes is expressly
+prohibited except as otherwise authorized by Cisco in writing.
+The copyrights to certain works contained herein are owned by other
+third parties and are used and distributed under license. Some parts
+of this software may be covered under the GNU Public License or the
+GNU Lesser General Public License. A copy of each such license is
+available at
+http://www.gnu.org/licenses/gpl.html and
+http://www.gnu.org/licenses/lgpl.html
+***************************************************************************
+*  Nexus 9000v is strictly limited to use for evaluation, demonstration   *
+*  and NX-OS education. Any use or disclosure, in whole or in part of     *
+*  the Nexus 9000v Software or Documentation to any third party for any   *
+*  purposes is expressly prohibited except as otherwise authorized by     *
+*  Cisco in writing.                                                      *
+***************************************************************************
+
+nxos1#
+
+nxos1# terminal width 511
+terminal length 0
+
+nxos1# terminal length 0
+nxos1#
+nxos1#
+nxos1#
+nxos1#
+nxos1# show version | inc uptime
+Kernel uptime is 576 day(s), 11 hour(s), 18 minute(s), 1 second(s)
+
+nxos1# (py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ cat nxos2-output.txt
+
+
+
+Cisco NX-OS Software
+Copyright (c) 2002-2019, Cisco Systems, Inc. All rights reserved.
+Nexus 9000v software ("Nexus 9000v Software") and related documentation,
+files or other reference materials ("Documentation") are
+the proprietary property and confidential information of Cisco
+Systems, Inc. ("Cisco") and are protected, without limitation,
+pursuant to United States and International copyright and trademark
+laws in the applicable jurisdiction which provide civil and criminal
+penalties for copying or distribution without Cisco's authorization.
+
+Any use or disclosure, in whole or in part, of the Nexus 9000v Software
+or Documentation to any third party for any purposes is expressly
+prohibited except as otherwise authorized by Cisco in writing.
+The copyrights to certain works contained herein are owned by other
+third parties and are used and distributed under license. Some parts
+of this software may be covered under the GNU Public License or the
+GNU Lesser General Public License. A copy of each such license is
+available at
+http://www.gnu.org/licenses/gpl.html and
+http://www.gnu.org/licenses/lgpl.html
+***************************************************************************
+*  Nexus 9000v is strictly limited to use for evaluation, demonstration   *
+*  and NX-OS education. Any use or disclosure, in whole or in part of     *
+*  the Nexus 9000v Software or Documentation to any third party for any   *
+*  purposes is expressly prohibited except as otherwise authorized by     *
+*  Cisco in writing.                                                      *
+***************************************************************************
+
+nxos2#
+nxos2# terminal width 511
+terminal length 0
+
+nxos2# terminal length 0
+nxos2#
+
+nxos2#
+nxos2#
+nxos2#
+nxos2#
+nxos2# show version | inc uptime
+Kernel uptime is 576 day(s), 10 hour(s), 37 minute(s), 36 second(s)
+
+nxos2# (py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$ ls
+config.yaml  ex4b.py  nxos1-output.txt  nxos2-output.txt  output.txt
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+(py3_venv) [niroshen@norn19a ex4]$
+

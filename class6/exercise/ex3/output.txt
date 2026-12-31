@@ -1,0 +1,11 @@
+2026-12-31 03:32:47,020 -  nornir.core -     INFO -        run() - Running task 'netmiko_send_command' with args {'command_string': 'show mac address-table'} on 4 hosts
+2026-12-31 03:34:57,271 -  nornir.core -     INFO -        run() - Running task 'netmiko_send_command' with args {'command_string': 'show mac address-table'} on 4 hosts
+2026-12-31 03:40:05,248 -  nornir.core -     INFO -        run() - Running task 'netmiko_send_command' with args {'command_string': 'show mac address-table'} on 4 hosts
+2026-12-31 03:44:22,536 -       nornir -     INFO -   <module>() - Test message
+2026-12-31 03:44:22,536 -       nornir -     INFO -   <module>() - Test message
+2026-12-31 03:44:22,536 -       nornir -     INFO -   <module>() - Test message
+2026-12-31 03:44:22,536 -       nornir -     INFO -   <module>() - Test message
+2026-12-31 03:44:22,536 -       nornir - CRITICAL -   <module>() - Super critical
+2026-12-31 03:44:22,536 -       nornir -    ERROR -   <module>() - Super error
+2026-12-31 03:44:22,537 -       nornir -    DEBUG -   <module>() - Hello!!!
+2026-12-31 03:44:22,537 -       nornir -  WARNING -   <module>() - Foo

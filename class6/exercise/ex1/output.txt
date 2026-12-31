@@ -1,0 +1,10 @@
+2026-12-31 02:18:23,480 -  nornir.core -     INFO -        run() - Running task 'custom_task' with args {} on 1 hosts
+2026-12-31 02:18:25,616 - nornir.core.task -    ERROR -      start() - Host 'srx2': task 'custom_task' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class6/exercise/ex1/ex1.py", line 15, in custom_task
+    raise ValueError("syntax error reported")
+ValueError: syntax error reported
+

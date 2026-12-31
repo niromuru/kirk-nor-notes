@@ -1,0 +1,65 @@
+2026-12-31 01:39:44,296 -  nornir.core -     INFO -        run() - Running task 'custom_task' with args {} on 1 hosts
+2026-12-31 01:41:37,969 -  nornir.core -     INFO -        run() - Running task 'custom_task' with args {} on 1 hosts
+2026-12-31 01:43:29,500 -  nornir.core -     INFO -        run() - Running task 'custom_task' with args {} on 1 hosts
+2026-12-31 01:45:57,944 - nornir.core.task -    ERROR -      start() - Host 'srx2': task 'custom_task' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class6/exercise/ex1/ex1.py", line 11, in custom_task
+    print_result(results)
+    ^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+                      ^^^^^^^^^^^^^
+bdb.BdbQuit
+
+2026-12-31 02:02:36,851 -  nornir.core -     INFO -        run() - Running task 'custom_task' with args {} on 1 hosts
+2026-12-31 02:03:59,045 -  nornir.core -     INFO -        run() - Running task 'custom_task' with args {} on 1 hosts
+2026-12-31 02:06:19,271 - nornir.core.task -    ERROR -      start() - Host 'srx2': task 'custom_task' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class6/exercise/ex1/ex1.py", line 14, in custom_task
+    try:
+  File "/usr/lib64/python3.11/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+                      ^^^^^^^^^^^^^
+bdb.BdbQuit
+
+2026-12-31 02:06:40,359 -  nornir.core -     INFO -        run() - Running task 'custom_task' with args {} on 1 hosts
+2026-12-31 02:13:02,635 -  nornir.core -     INFO -        run() - Running task 'custom_task' with args {} on 1 hosts
+2026-12-31 02:13:33,689 -  nornir.core -     INFO -        run() - Running task 'custom_task' with args {} on 1 hosts
+2026-12-31 02:14:24,490 - nornir.core.task -    ERROR -      start() - Host 'srx2': task 'custom_task' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class6/exercise/ex1/ex1.py", line 14, in custom_task
+    if "syntax error" in result.result:
+       ^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+                      ^^^^^^^^^^^^^
+bdb.BdbQuit
+
+2026-12-31 02:15:16,883 -  nornir.core -     INFO -        run() - Running task 'custom_task' with args {} on 1 hosts
+2026-12-31 02:15:19,002 - nornir.core.task -    ERROR -      start() - Host 'srx2': task 'custom_task' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class6/exercise/ex1/ex1.py", line 15, in custom_task
+    raise ValueError("syntax error reported")
+ValueError: syntax error reported
+

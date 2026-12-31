@@ -1,0 +1,416 @@
+
+(py3_venv) [niroshen@norn19a ex2]$ cat ex2b.py
+from nornir import InitNornir
+from nornir_jinja2.plugins.tasks import template_file
+from nornir_jinja2.plugins.tasks import template_string  # noqa
+from nornir.core.filter import F
+from nornir_utils.plugins.functions import print_result
+
+
+def my_task(task):
+    #import pdbr; pdbr.set_trace()
+    try:
+        render = task.run(
+            task=template_file, template="nxos.j2", path=".", **task.host
+        )
+    execpt NornirSubTaskError:
+        print("Something bad is going on")
+
+    print(render[0].result)
+
+
+def main():
+    #nr = InitNornir(config_file="config.yaml", logging={"enabled": False})
+    nr = InitNornir(
+        config_file="config.yaml",
+        runner={"plugin": "serial", "options": {}}
+    )
+
+    nr = nr.filter(F(groups__contains="nxos"))
+    #import pdbr; pdbr.set_trace()
+
+    agg_result = nr.run(task=my_task)
+    #print_result(agg_result)
+
+
+if __name__ == "__main__":
+    main()
+
+(py3_venv) [niroshen@norn19a ex2]$ vi hosts.yaml
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ cat hosts.yaml
+---
+cisco3:
+    hostname: cisco3.lasthop.io
+    groups:
+      - ios
+
+cisco4:
+    hostname: cisco4.lasthop.io
+    groups:
+      - ios
+
+nxos1:
+    hostname: nxos1.lasthop.io
+    groups:
+      - nxos
+    data:
+#     loopbacks:
+#       - id: 123
+#         description: nxos-1 ntp source1
+#         ip: 1.2.3.1
+#         mask: 255.255.255.255
+#       - id: 124
+#         description: nxos-1 ntp source2
+#         ip: 1.2.4.1
+#         mask: 255.255.255.255
+#       - id: 125
+#         description: nxos-1 ntp source3
+#         ip: 1.2.5.1
+#         mask: 255.255.255.255
+
+nxos2:
+    hostname: nxos2.lasthop.io
+    groups:
+      - nxos
+    data:
+#     loopbacks:
+#       - id: 123
+#         description: nxos-2 ntp source1
+#         ip: 1.2.3.1
+#         mask: 255.255.255.255
+#       - id: 124
+#         description: nxos-1 ntp source2
+#         ip: 1.2.4.1
+#         mask: 255.255.255.255
+#       - id: 125
+#         description: nxos-1 ntp source3
+#         ip: 1.2.5.1
+#         mask: 255.255.255.255
+
+arista1:
+    hostname: arista1.lasthop.io
+    groups:
+      - eos
+
+arista2:
+    hostname: arista2.lasthop.io
+    groups:
+      - eos
+
+arista3:
+    hostname: arista3.lasthop.io
+    groups:
+      - eos
+
+arista4:
+    hostname: arista4.lasthop.io
+    groups:
+      - eos
+
+srx2:
+    hostname: srx2.lasthop.io
+    groups:
+      - junos
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ cat config.yaml
+runner:
+  plugin: threaded
+  options:
+    num_workers: 10
+
+inventory:
+  plugin: SimpleInventory
+  options:
+    host_file: "hosts.yaml"
+    group_file: "~/nornir_inventory/groups.yaml"
+    defaults_file: "~/nornir_inventory/defaults.yaml"
+
+logging:
+  enabled: True
+  level: INFO
+  log_file: output.txt
+  to_console: False
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ python ex2b.py
+  File "/home/niroshen/kirk-nor-notes/class6/exercise/ex2/ex2b.py", line 14
+    execpt NornirSubTaskError:
+    ^^^^^^
+SyntaxError: expected 'except' or 'finally' block
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2b.py
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ cat ex2b.py
+from nornir import InitNornir
+from nornir_jinja2.plugins.tasks import template_file
+from nornir_jinja2.plugins.tasks import template_string  # noqa
+from nornir.core.filter import F
+from nornir_utils.plugins.functions import print_result
+
+
+def my_task(task):
+    #import pdbr; pdbr.set_trace()
+    try:
+        render = task.run(
+            task=template_file, template="nxos.j2", path=".", **task.host
+        )
+    except NornirSubTaskError:
+        print("Something bad is going on")
+
+    print(render[0].result)
+
+
+def main():
+    #nr = InitNornir(config_file="config.yaml", logging={"enabled": False})
+    nr = InitNornir(
+        config_file="config.yaml",
+        runner={"plugin": "serial", "options": {}}
+    )
+
+    nr = nr.filter(F(groups__contains="nxos"))
+    #import pdbr; pdbr.set_trace()
+
+    agg_result = nr.run(task=my_task)
+    #print_result(agg_result)
+
+
+if __name__ == "__main__":
+    main()
+
+(py3_venv) [niroshen@norn19a ex2]$ python ex2b.py
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2b.py
+(py3_venv) [niroshen@norn19a ex2]$ python ex2b.py
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2b.py
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ cat ex2b.py
+from nornir import InitNornir
+from nornir_jinja2.plugins.tasks import template_file
+from nornir_jinja2.plugins.tasks import template_string  # noqa
+from nornir.core.filter import F
+from nornir_utils.plugins.functions import print_result
+from nornir.core.exceptions import NornirSubTaskError
+
+def my_task(task):
+    #import pdbr; pdbr.set_trace()
+    try:
+        render = task.run(
+            task=template_file, template="nxos.j2", path=".", **task.host
+        )
+    except NornirSubTaskError:
+        return "Something bad is going on"
+
+    print(render[0].result)
+
+
+def main():
+    #nr = InitNornir(config_file="config.yaml", logging={"enabled": False})
+    nr = InitNornir(
+        config_file="config.yaml",
+        runner={"plugin": "serial", "options": {}}
+    )
+
+    nr = nr.filter(F(groups__contains="nxos"))
+    #import pdbr; pdbr.set_trace()
+
+    agg_result = nr.run(task=my_task)
+    #print_result(agg_result)
+
+
+if __name__ == "__main__":
+    main()
+
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ ## imported "from nornir.core.exceptions import NornirSubTaskError"
+(py3_venv) [niroshen@norn19a ex2]$ python ex2b.py
+(py3_venv) [niroshen@norn19a ex2]$ vi kirk_ex2b.py
+(py3_venv) [niroshen@norn19a ex2]$ python kirk_ex2b.py
+render_configurations***********************************************************
+* nxos1 ** changed : False *****************************************************
+vvvv render_configurations ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+Templating error occurred, but its okay....
+---- template_file ** changed : False ------------------------------------------ ERROR
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_jinja2/plugins/tasks/template_file.py", line 54, in template_file
+    text = t.render(host=task.host, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "nxos.j2", line 1, in top-level template code
+    {% for loopback in loopbacks %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'loopbacks' is undefined
+
+^^^^ END render_configurations ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos2 ** changed : False *****************************************************
+vvvv render_configurations ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+Templating error occurred, but its okay....
+---- template_file ** changed : False ------------------------------------------ ERROR
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_jinja2/plugins/tasks/template_file.py", line 54, in template_file
+    text = t.render(host=task.host, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "nxos.j2", line 1, in top-level template code
+    {% for loopback in loopbacks %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'loopbacks' is undefined
+
+^^^^ END render_configurations ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2b.py
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ cat ex2b.py
+from nornir import InitNornir
+from nornir_jinja2.plugins.tasks import template_file
+from nornir_jinja2.plugins.tasks import template_string  # noqa
+from nornir.core.filter import F
+from nornir_utils.plugins.functions import print_result
+from nornir.core.exceptions import NornirSubTaskError
+
+def my_task(task):
+    #import pdbr; pdbr.set_trace()
+    try:
+        render = task.run(
+            task=template_file, template="nxos.j2", path=".", **task.host
+        )
+    except NornirSubTaskError:
+        return "Something bad is going on"
+
+    #print(render[0].result)
+
+
+def main():
+    #nr = InitNornir(config_file="config.yaml", logging={"enabled": False})
+    nr = InitNornir(
+        config_file="config.yaml",
+        runner={"plugin": "serial", "options": {}}
+    )
+
+    nr = nr.filter(F(groups__contains="nxos"))
+    #import pdbr; pdbr.set_trace()
+
+    agg_result = nr.run(task=my_task)
+    print_result(agg_result)
+
+
+if __name__ == "__main__":
+    main()
+
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ ### uncommented the print_result in main()
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ python kirk_ex2b.py
+render_configurations***********************************************************
+* nxos1 ** changed : False *****************************************************
+vvvv render_configurations ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+Templating error occurred, but its okay....
+---- template_file ** changed : False ------------------------------------------ ERROR
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_jinja2/plugins/tasks/template_file.py", line 54, in template_file
+    text = t.render(host=task.host, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "nxos.j2", line 1, in top-level template code
+    {% for loopback in loopbacks %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'loopbacks' is undefined
+
+^^^^ END render_configurations ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos2 ** changed : False *****************************************************
+vvvv render_configurations ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+Templating error occurred, but its okay....
+---- template_file ** changed : False ------------------------------------------ ERROR
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_jinja2/plugins/tasks/template_file.py", line 54, in template_file
+    text = t.render(host=task.host, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "nxos.j2", line 1, in top-level template code
+    {% for loopback in loopbacks %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'loopbacks' is undefined
+
+^^^^ END render_configurations ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ python ex2b.py
+my_task*************************************************************************
+* nxos1 ** changed : False *****************************************************
+vvvv my_task ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+Something bad is going on
+---- template_file ** changed : False ------------------------------------------ ERROR
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_jinja2/plugins/tasks/template_file.py", line 54, in template_file
+    text = t.render(host=task.host, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "nxos.j2", line 1, in top-level template code
+    {% for loopback in loopbacks %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'loopbacks' is undefined
+
+^^^^ END my_task ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos2 ** changed : False *****************************************************
+vvvv my_task ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+Something bad is going on
+---- template_file ** changed : False ------------------------------------------ ERROR
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_jinja2/plugins/tasks/template_file.py", line 54, in template_file
+    text = t.render(host=task.host, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "nxos.j2", line 1, in top-level template code
+    {% for loopback in loopbacks %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'loopbacks' is undefined
+
+^^^^ END my_task ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(py3_venv) [niroshen@norn19a ex2]$
+

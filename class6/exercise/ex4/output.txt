@@ -1,0 +1,5 @@
+2026-12-31 04:03:25,940 -  nornir.core -     INFO -        run() - Running task 'uptime' with args {} on 2 hosts
+2026-12-31 04:03:25,940 - nornir.core.task -    DEBUG -      start() - Host 'nxos1': running task 'uptime'
+2026-12-31 04:03:25,940 - nornir.core.task -    DEBUG -      start() - Host 'nxos1': running task 'netmiko_send_command'
+2026-12-31 04:03:36,213 - nornir.core.task -    DEBUG -      start() - Host 'nxos2': running task 'uptime'
+2026-12-31 04:03:36,213 - nornir.core.task -    DEBUG -      start() - Host 'nxos2': running task 'netmiko_send_command'

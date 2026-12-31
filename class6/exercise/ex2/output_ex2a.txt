@@ -1,0 +1,592 @@
+
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2a.py
+(py3_venv) [niroshen@norn19a ex2]$ rm .ex2a.py.swp
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2a.py
+(py3_venv) [niroshen@norn19a ex2]$ python ex2a.py
+Traceback (most recent call last):
+  File "/home/niroshen/kirk-nor-notes/class6/exercise/ex2/ex2a.py", line 26, in <module>
+    main()
+  File "/home/niroshen/kirk-nor-notes/class6/exercise/ex2/ex2a.py", line 19, in main
+    nr = nr.filter(nxos)
+         ^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/__init__.py", line 87, in filter
+    b.inventory = self.inventory.filter(*args, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/inventory.py", line 598, in filter
+    filtered = Hosts({n: h for n, h in self.hosts.items() if filter_func(h, **kwargs)})
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/inventory.py", line 598, in <dictcomp>
+    filtered = Hosts({n: h for n, h in self.hosts.items() if filter_func(h, **kwargs)})
+                                                             ^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'Nornir' object is not callable
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2a.py
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2a.py
+(py3_venv) [niroshen@norn19a ex2]$ python ex2a.py
+Host 'nxos1': task 'template_file' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_jinja2/plugins/tasks/template_file.py", line 54, in template_file
+    text = t.render(host=task.host, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "nxos.j2", line 1, in top-level template code
+    {% for loopback in loopbacks %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'loopbacks' is undefined
+
+Host 'nxos2': task 'template_file' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_jinja2/plugins/tasks/template_file.py", line 54, in template_file
+    text = t.render(host=task.host, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "nxos.j2", line 1, in top-level template code
+    {% for loopback in loopbacks %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'loopbacks' is undefined
+
+Host 'nxos1': task 'my_task' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class6/exercise/ex2/ex2a.py", line 10, in my_task
+    result = task.run(
+             ^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 177, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: template_file (failed)
+
+
+Host 'nxos2': task 'my_task' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class6/exercise/ex2/ex2a.py", line 10, in my_task
+    result = task.run(
+             ^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 177, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: template_file (failed)
+
+
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2a.py
+(py3_venv) [niroshen@norn19a ex2]$ ls
+config.yaml  ex2a.py  hosts.yaml  nxos.j2
+(py3_venv) [niroshen@norn19a ex2]$ vi nxos.j2
+(py3_venv) [niroshen@norn19a ex2]$ vi config.yaml
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ cat config.yaml
+runner:
+  plugin: threaded
+  options:
+    num_workers: 10
+
+inventory:
+  plugin: SimpleInventory
+  options:
+    host_file: "hosts.yaml"
+    group_file: "~/nornir_inventory/groups.yaml"
+    defaults_file: "~/nornir_inventory/defaults.yaml"
+
+logging:
+  enabled: True
+  level: INFO
+  log_file: output.txt
+  to_console: False
+(py3_venv) [niroshen@norn19a ex2]$ cat nxos.j2
+{% for loopback in loopbacks %}
+interface loopback{{ loopback.id }}
+  description {{ loopback.description }}
+  ip address {{ loopback.ip }} {{ loopback.mask }}
+{% endfor %}
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ cat ex2a.py
+from nornir import InitNornir
+from nornir_jinja2.plugins.tasks import template_file
+from nornir_jinja2.plugins.tasks import template_string  # noqa
+from nornir.core.filter import F
+from nornir_utils.plugins.functions import print_result
+
+
+def my_task(task):
+    # import pdbr; pdbr.set_trace()
+    result = task.run(
+        task=template_file, template="nxos.j2", path=".", **task.host
+    )
+    printi_result(result.result)
+
+
+def main():
+    nr = InitNornir(config_file="config.yaml", logging={"enabled": False})
+    nr = nr.filter(F(groups__contains="nxos"))
+    # import pdbr; pdbr.set_trace()
+
+    nr.run(task=my_task)
+
+
+if __name__ == "__main__":
+    main()
+
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ python ex2a.py
+Host 'nxos1': task 'my_task' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class6/exercise/ex2/ex2a.py", line 13, in my_task
+    printi_result(result.result)
+    ^^^^^^^^^^^^^
+NameError: name 'printi_result' is not defined
+
+Host 'nxos2': task 'my_task' failed with traceback:
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/kirk-nor-notes/class6/exercise/ex2/ex2a.py", line 13, in my_task
+    printi_result(result.result)
+    ^^^^^^^^^^^^^
+NameError: name 'printi_result' is not defined
+
+(py3_venv) [niroshen@norn19a ex2]$ vi config.yaml
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2a.py
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ cat ex2a.py
+from nornir import InitNornir
+from nornir_jinja2.plugins.tasks import template_file
+from nornir_jinja2.plugins.tasks import template_string  # noqa
+from nornir.core.filter import F
+from nornir_utils.plugins.functions import print_result
+
+
+def my_task(task):
+    # import pdbr; pdbr.set_trace()
+    result = task.run(
+        task=template_file, template="nxos.j2", path=".", **task.host
+    )
+    print_result(result.result)
+
+
+def main():
+    nr = InitNornir(config_file="config.yaml", logging={"enabled": False})
+    nr = nr.filter(F(groups__contains="nxos"))
+    # import pdbr; pdbr.set_trace()
+
+    nr.run(task=my_task)
+
+
+if __name__ == "__main__":
+    main()
+
+(py3_venv) [niroshen@norn19a ex2]$ python ex2a.py
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2a.py
+(py3_venv) [niroshen@norn19a ex2]$ cat ex2a.py
+from nornir import InitNornir
+from nornir_jinja2.plugins.tasks import template_file
+from nornir_jinja2.plugins.tasks import template_string  # noqa
+from nornir.core.filter import F
+from nornir_utils.plugins.functions import print_result
+
+
+def my_task(task):
+    # import pdbr; pdbr.set_trace()
+    result = task.run(
+        task=template_file, template="nxos.j2", path=".", **task.host
+    )
+    print_result(result[0].result)
+
+
+def main():
+    nr = InitNornir(config_file="config.yaml", logging={"enabled": False})
+    nr = nr.filter(F(groups__contains="nxos"))
+    # import pdbr; pdbr.set_trace()
+
+    nr.run(task=my_task)
+
+
+if __name__ == "__main__":
+    main()
+
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ python ex2a.py
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2a.py
+(py3_venv) [niroshen@norn19a ex2]$ vi config.yaml
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2a.py
+(py3_venv) [niroshen@norn19a ex2]$ python ex2a.py
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex2/ex2a.py(26)main()
+     24     import pdbr; pdbr.set_trace()
+     25
+---> 26     nr.run(task=my_task)
+     27
+     28
+
+(Pdbr) dir
+<built-in function dir>
+(Pdbr) dir()
+['nr', 'pdbr']
+(Pdbr) nr.inventory.hoss
+*** AttributeError: 'Inventory' object has no attribute 'hoss'
+(Pdbr) nr.inventory.hosts
+{'nxos1': Host: nxos1, 'nxos2': Host: nxos2}
+(Pdbr) n
+None
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex2/ex2a.py(26)main()
+     24     import pdbr; pdbr.set_trace()
+     25
+---> 26     nr.run(task=my_task)
+     27
+     28
+
+(Pdbr) n
+None
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex2/ex2a.py(30)<module>()
+     27
+     28
+     29 if __name__ == "__main__":
+---> 30     main()
+     31
+
+(Pdbr) n
+--Call--
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/colorama/ansitowin32.py(28)__getattr__(
+     26         self.__convertor = converter
+     27
+---> 28     def __getattr__(self, name):
+     29         return getattr(self.__wrapped, name)
+     30
+
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/colorama/ansitowin32.py(29)__getattr__(
+     27
+     28     def __getattr__(self, name):
+---> 29         return getattr(self.__wrapped, name)
+     30
+     31     def __enter__(self, *args, **kwargs):
+
+(Pdbr) up
+*** Oldest frame
+(Pdbr) up
+*** Oldest frame
+(Pdbr) up
+*** Oldest frame
+(Pdbr) back
+*** NameError: name 'back' is not defined
+(Pdbr) c
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2a.py
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ python ex2a.py
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex2/ex2a.py(10)my_task()
+      8 def my_task(task):
+      9     import pdbr; pdbr.set_trace()
+---> 10     result = task.run(
+     11         task=template_file, template="nxos.j2", path=".", **task.host
+     12     )
+
+(Pdbr) dir()
+['pdbr', 'task']
+(Pdbr) task.host
+Host: nxos1
+(Pdbr) list
+      5 from nornir_utils.plugins.functions import print_result
+      6
+      7
+      8 def my_task(task):
+      9     import pdbr; pdbr.set_trace()
+---> 10     result = task.run(
+     11         task=template_file, template="nxos.j2", path=".", **task.host
+     12     )
+     13     print_result(result[0].result)
+     14
+     15
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex2/ex2a.py(11)my_task()
+      9     import pdbr; pdbr.set_trace()
+     10     result = task.run(
+---> 11         task=template_file, template="nxos.j2", path=".", **task.host
+     12     )
+     13     print_result(result[0].result)
+
+(Pdbr) dir()
+['pdbr', 'task']
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex2/ex2a.py(10)my_task()
+      8 def my_task(task):
+      9     import pdbr; pdbr.set_trace()
+---> 10     result = task.run(
+     11         task=template_file, template="nxos.j2", path=".", **task.host
+     12     )
+
+(Pdbr) dir()
+['pdbr', 'task']
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex2/ex2a.py(11)my_task()
+      9     import pdbr; pdbr.set_trace()
+     10     result = task.run(
+---> 11         task=template_file, template="nxos.j2", path=".", **task.host
+     12     )
+     13     print_result(result[0].result)
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex2/ex2a.py(10)my_task()
+      8 def my_task(task):
+      9     import pdbr; pdbr.set_trace()
+---> 10     result = task.run(
+     11         task=template_file, template="nxos.j2", path=".", **task.host
+     12     )
+
+(Pdbr) dir()
+['pdbr', 'task']
+(Pdbr) task.result
+*** AttributeError: 'Task' object has no attribute 'result'
+(Pdbr) quit()
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex2/ex2a.py(10)my_task()
+      8 def my_task(task):
+      9     import pdbr; pdbr.set_trace()
+---> 10     result = task.run(
+     11         task=template_file, template="nxos.j2", path=".", **task.host
+     12     )
+
+(Pdbr)
+(Pdbr) exit()
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2a.py
+(py3_venv) [niroshen@norn19a ex2]$ python ex2a.py
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex2/ex2a.py(10)my_task()
+      8 def my_task(task):
+      9     import pdbr; pdbr.set_trace()
+---> 10     result = task.run(
+     11         task=template_file, template="nxos.j2", path=".", **task.host
+     12     )
+
+(Pdbr) c
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex2/ex2a.py(10)my_task()
+      8 def my_task(task):
+      9     import pdbr; pdbr.set_trace()
+---> 10     result = task.run(
+     11         task=template_file, template="nxos.j2", path=".", **task.host
+     12     )
+
+(Pdbr) c
+my_task*************************************************************************
+* nxos1 ** changed : False *****************************************************
+vvvv my_task ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- template_file ** changed : False ------------------------------------------ INFO
+interface loopback123
+  description nxos-1 ntp source1
+  ip address 1.2.3.1 255.255.255.255
+interface loopback124
+  description nxos-1 ntp source2
+  ip address 1.2.4.1 255.255.255.255
+interface loopback125
+  description nxos-1 ntp source3
+  ip address 1.2.5.1 255.255.255.255
+
+^^^^ END my_task ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos2 ** changed : False *****************************************************
+vvvv my_task ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- template_file ** changed : False ------------------------------------------ INFO
+interface loopback123
+  description nxos-2 ntp source1
+  ip address 1.2.3.1 255.255.255.255
+interface loopback124
+  description nxos-1 ntp source2
+  ip address 1.2.4.1 255.255.255.255
+interface loopback125
+  description nxos-1 ntp source3
+  ip address 1.2.5.1 255.255.255.255
+
+^^^^ END my_task ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2a.py
+(py3_venv) [niroshen@norn19a ex2]$ python ex2a.py
+  File "/home/niroshen/kirk-nor-notes/class6/exercise/ex2/ex2a.py", line 10
+    render = task.run(
+                      ^
+IndentationError: unindent does not match any outer indentation level
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2a.py
+(py3_venv) [niroshen@norn19a ex2]$ python ex2a.py
+(py3_venv) [niroshen@norn19a ex2]$ vi ex2a.py
+(py3_venv) [niroshen@norn19a ex2]$ python ex2a.py
+interface loopback123
+  description nxos-1 ntp source1
+  ip address 1.2.3.1 255.255.255.255
+interface loopback124
+  description nxos-1 ntp source2
+  ip address 1.2.4.1 255.255.255.255
+interface loopback125
+  description nxos-1 ntp source3
+  ip address 1.2.5.1 255.255.255.255
+
+interface loopback123
+  description nxos-2 ntp source1
+  ip address 1.2.3.1 255.255.255.255
+interface loopback124
+  description nxos-1 ntp source2
+  ip address 1.2.4.1 255.255.255.255
+interface loopback125
+  description nxos-1 ntp source3
+  ip address 1.2.5.1 255.255.255.255
+
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ cat ex2a.py
+from nornir import InitNornir
+from nornir_jinja2.plugins.tasks import template_file
+from nornir_jinja2.plugins.tasks import template_string  # noqa
+from nornir.core.filter import F
+from nornir_utils.plugins.functions import print_result
+
+
+def my_task(task):
+    #import pdbr; pdbr.set_trace()
+    render = task.run(
+        task=template_file, template="nxos.j2", path=".", **task.host
+    )
+    print(render[0].result)
+
+
+def main():
+    #nr = InitNornir(config_file="config.yaml", logging={"enabled": False})
+    nr = InitNornir(
+        config_file="config.yaml",
+        runner={"plugin": "serial", "options": {}}
+    )
+
+    nr = nr.filter(F(groups__contains="nxos"))
+    #import pdbr; pdbr.set_trace()
+
+    agg_result = nr.run(task=my_task)
+    #print_result(agg_result)
+
+
+if __name__ == "__main__":
+    main()
+
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ hosts ex2a.py
+-bash: hosts: command not found
+(py3_venv) [niroshen@norn19a ex2]$ cat hosts.yaml
+---
+cisco3:
+    hostname: cisco3.lasthop.io
+    groups:
+      - ios
+
+cisco4:
+    hostname: cisco4.lasthop.io
+    groups:
+      - ios
+
+nxos1:
+    hostname: nxos1.lasthop.io
+    groups:
+      - nxos
+    data:
+      loopbacks:
+        - id: 123
+          description: nxos-1 ntp source1
+          ip: 1.2.3.1
+          mask: 255.255.255.255
+        - id: 124
+          description: nxos-1 ntp source2
+          ip: 1.2.4.1
+          mask: 255.255.255.255
+        - id: 125
+          description: nxos-1 ntp source3
+          ip: 1.2.5.1
+          mask: 255.255.255.255
+
+nxos2:
+    hostname: nxos2.lasthop.io
+    groups:
+      - nxos
+    data:
+      loopbacks:
+        - id: 123
+          description: nxos-2 ntp source1
+          ip: 1.2.3.1
+          mask: 255.255.255.255
+        - id: 124
+          description: nxos-1 ntp source2
+          ip: 1.2.4.1
+          mask: 255.255.255.255
+        - id: 125
+          description: nxos-1 ntp source3
+          ip: 1.2.5.1
+          mask: 255.255.255.255
+
+arista1:
+    hostname: arista1.lasthop.io
+    groups:
+      - eos
+
+arista2:
+    hostname: arista2.lasthop.io
+    groups:
+      - eos
+
+arista3:
+    hostname: arista3.lasthop.io
+    groups:
+      - eos
+
+arista4:
+    hostname: arista4.lasthop.io
+    groups:
+      - eos
+
+srx2:
+    hostname: srx2.lasthop.io
+    groups:
+      - junos
+(py3_venv) [niroshen@norn19a ex2]$ cat config.yaml
+runner:
+  plugin: threaded
+  options:
+    num_workers: 10
+
+inventory:
+  plugin: SimpleInventory
+  options:
+    host_file: "hosts.yaml"
+    group_file: "~/nornir_inventory/groups.yaml"
+    defaults_file: "~/nornir_inventory/defaults.yaml"
+
+logging:
+  enabled: True
+  level: INFO
+  log_file: output.txt
+  to_console: False
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+
