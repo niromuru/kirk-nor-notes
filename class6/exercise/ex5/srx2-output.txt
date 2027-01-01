@@ -1,0 +1,41 @@
+
+--- JUNOS 12.1X46-D35.1 built 2015-05-14 23:19:08 UTC
+
+***********************************************************************
+**                                                                   **
+**  WARNING: THIS DEVICE HAS BOOTED FROM THE BACKUP JUNOS IMAGE      **
+**                                                                   **
+**  It is possible that the primary copy of JUNOS failed to boot up  **
+**  properly, and so this device has booted from the backup copy.    **
+**                                                                   **
+**  Please re-install JUNOS to recover the primary copy in case      **
+**  it has been corrupted.                                           **
+**                                                                   **
+***********************************************************************
+
+pyclass@srx2> 
+
+
+pyclass@srx2> 
+
+pyclass@srx2> set cli screen-width 511 
+Screen width set to 511
+
+pyclass@srx2> set cli complete-on-space off 
+Disabling complete-on-space
+
+pyclass@srx2> set cli screen-length 0 
+Screen length set to 0
+
+pyclass@srx2> 
+
+pyclass@srx2> 
+
+pyclass@srx2> show system uptime 
+Current time: 2026-12-31 23:30:36 PST
+System booted: 2024-02-28 07:29:03 PST (148w1d 16:01 ago)
+Protocols started: 2024-02-28 07:31:32 PST (148w1d 15:59 ago)
+Last configured: 2026-09-17 11:53:11 PDT (15w0d 12:37 ago) by pyclass
+11:30PM  up 1037 days, 16:02, 1 user, load averages: 0.19, 0.12, 0.09
+
+pyclass@srx2> 

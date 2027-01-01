@@ -1,0 +1,2994 @@
+
+(py3_venv) [niroshen@norn19a ex5]$ vi config.yaml
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ cat config.yaml
+runner:
+  #plugin: threaded
+  plugin: serial
+  #options:
+    #num_workers: 10
+
+inventory:
+  plugin: SimpleInventory
+  options:
+    host_file: "~/nornir_inventory/hosts.yaml"
+    group_file: "~/nornir_inventory/groups.yaml"
+    defaults_file: "~/nornir_inventory/defaults.yaml"
+
+logging:
+  enabled: True
+  level: DEBUG
+  log_file: nornir_log.txt
+  to_console: False
+(py3_venv) [niroshen@norn19a ex5]$ ls
+arista1-output.txt  arista3-output.txt  cisco3-output.txt  config.yaml  ex5b.py           nxos2-output.txt  output_ex4a.txt
+arista2-output.txt  arista4-output.txt  cisco4-output.txt  ex5a.py      nxos1-output.txt  output.txt        srx2-output.txt
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ vi ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$ cat ex5b.py
+from nornir import InitNornir
+from nornir_netmiko import netmiko_send_command
+import os
+from nornir import InitNornir
+from nornir.core.filter import F
+from nornir_netmiko import netmiko_send_command
+from nornir_utils.plugins.functions import print_result
+
+
+# Environment variable for automated testing purposes
+#if os.environ.get("NORNIR_PASSWORD", False):
+#   PASSWORD = os.environ["NORNIR_PASSWORD"]
+#else:
+#   PASSWORD = getpass()
+
+def uptime(task):
+
+    # pdbr.set_trace()
+
+    # Dynamically set the session_log to be unique per host
+#   filename = f"{task.host}-output.txt"
+#   group_object = task.host.groups[0]
+#   group_object.connection_options["netmiko"].extras["session_log"] = filename
+
+    cmd_mapper = {
+        "ios": "show clock",
+        "eos": "show clock",
+        "nxos": "show clock",
+        "junos": "show system uptime",
+    }
+    host = task.host
+    platform = host.platform
+    cmd = cmd_mapper[platform]
+    multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+    print_result(multi_result)
+
+
+def main():
+    nr = InitNornir(config_file="config.yaml")
+    for host, data in nr.inventory.hosts.items():
+        if random.choice([True, False]):
+            data.password = BAD_PASSWORD
+
+
+    #nr = nr.filter(F(groups__contains="nxos"))
+    agg_result = nr.run(task=uptime)
+#   for hostname, multi_result in agg_result.items():
+#       print()
+#       print("-" * 40)
+#       print(f"{hostname}:")
+#       print(multi_result[1].result)
+#       print("-" * 40)
+#       print()
+
+
+if __name__ == "__main__":
+    main()
+
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ python ex5b.py
+Traceback (most recent call last):
+  File "/home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py", line 57, in <module>
+    main()
+  File "/home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py", line 41, in main
+    if random.choice([True, False]):
+       ^^^^^^
+NameError: name 'random' is not defined
+(py3_venv) [niroshen@norn19a ex5]$ vi ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ cat ex5b.py
+from nornir import InitNornir
+from nornir_netmiko import netmiko_send_command
+#import os
+#from nornir.core.filter import F
+from nornir_utils.plugins.functions import print_result
+import random
+
+# Environment variable for automated testing purposes
+#if os.environ.get("NORNIR_PASSWORD", False):
+#   PASSWORD = os.environ["NORNIR_PASSWORD"]
+#else:
+#   PASSWORD = getpass()
+
+def uptime(task):
+
+    # pdbr.set_trace()
+
+    # Dynamically set the session_log to be unique per host
+#   filename = f"{task.host}-output.txt"
+#   group_object = task.host.groups[0]
+#   group_object.connection_options["netmiko"].extras["session_log"] = filename
+
+    cmd_mapper = {
+        "ios": "show clock",
+        "eos": "show clock",
+        "nxos": "show clock",
+        "junos": "show system uptime",
+    }
+    host = task.host
+    platform = host.platform
+    cmd = cmd_mapper[platform]
+    multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+    print_result(multi_result)
+
+
+def main():
+    nr = InitNornir(config_file="config.yaml")
+    for host, data in nr.inventory.hosts.items():
+        if random.choice([True, False]):
+            data.password = BAD_PASSWORD
+
+
+    #nr = nr.filter(F(groups__contains="nxos"))
+    agg_result = nr.run(task=uptime)
+#   for hostname, multi_result in agg_result.items():
+#       print()
+#       print("-" * 40)
+#       print(f"{hostname}:")
+#       print(multi_result[1].result)
+#       print("-" * 40)
+#       print()
+
+
+if __name__ == "__main__":
+    main()
+
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ python ex5b.py
+Traceback (most recent call last):
+  File "/home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py", line 55, in <module>
+    main()
+  File "/home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py", line 40, in main
+    data.password = BAD_PASSWORD
+                    ^^^^^^^^^^^^
+NameError: name 'BAD_PASSWORD' is not defined
+(py3_venv) [niroshen@norn19a ex5]$ vi ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ cat ex5b.py
+from nornir import InitNornir
+from nornir_netmiko import netmiko_send_command
+#import os
+#from nornir.core.filter import F
+from nornir_utils.plugins.functions import print_result
+import random
+
+# Environment variable for automated testing purposes
+#if os.environ.get("NORNIR_PASSWORD", False):
+#   PASSWORD = os.environ["NORNIR_PASSWORD"]
+#else:
+#   PASSWORD = getpass()
+
+def uptime(task):
+
+    # pdbr.set_trace()
+
+    # Dynamically set the session_log to be unique per host
+#   filename = f"{task.host}-output.txt"
+#   group_object = task.host.groups[0]
+#   group_object.connection_options["netmiko"].extras["session_log"] = filename
+
+    cmd_mapper = {
+        "ios": "show clock",
+        "eos": "show clock",
+        "nxos": "show clock",
+        "junos": "show system uptime",
+    }
+    host = task.host
+    platform = host.platform
+    cmd = cmd_mapper[platform]
+    multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+    print_result(multi_result)
+
+
+def main():
+    nr = InitNornir(config_file="config.yaml")
+    BAD_PASSWORD = "wrong_password"
+    for host, data in nr.inventory.hosts.items():
+        if random.choice([True, False]):
+            data.password = BAD_PASSWORD
+
+
+    #nr = nr.filter(F(groups__contains="nxos"))
+    agg_result = nr.run(task=uptime)
+#   for hostname, multi_result in agg_result.items():
+#       print()
+#       print("-" * 40)
+#       print(f"{hostname}:")
+#       print(multi_result[1].result)
+#       print("-" * 40)
+#       print()
+
+
+if __name__ == "__main__":
+    main()
+
+(py3_venv) [niroshen@norn19a ex5]$ python ex5b.py
+vvvv cisco3: netmiko_send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+23:42:51.712 PST Thu Dec 31 2026
+^^^^ END netmiko_send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vvvv cisco4: netmiko_send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+23:42:52.567 PST Thu Dec 31 2026
+^^^^ END netmiko_send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vvvv nxos1: netmiko_send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+07:42:56.846 UTC Fri Jan 01 2027
+Time source is NTP
+
+^^^^ END netmiko_send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vvvv srx2: netmiko_send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+Current time: 2026-12-31 23:43:05 PST
+System booted: 2024-02-28 07:29:03 PST (148w1d 16:14 ago)
+Protocols started: 2024-02-28 07:31:32 PST (148w1d 16:11 ago)
+Last configured: 2026-09-17 11:53:11 PDT (15w0d 12:49 ago) by pyclass
+11:43PM  up 1037 days, 16:14, 1 user, load averages: 0.13, 0.15, 0.11
+
+^^^^ END netmiko_send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(py3_venv) [niroshen@norn19a ex5]$ vi ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ ### created a breakpoint on pdbr inside the custom task
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ python ex5b.py
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(24)uptime()
+     22
+     23     cmd_mapper = {
+---> 24         "ios": "show clock",
+     25         "eos": "show clock",
+     26         "nxos": "show clock",
+
+(Pdbr) dir()
+['pdbr', 'task']
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(25)uptime()
+     23     cmd_mapper = {
+     24         "ios": "show clock",
+---> 25         "eos": "show clock",
+     26         "nxos": "show clock",
+     27         "junos": "show system uptime",
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(26)uptime()
+     24         "ios": "show clock",
+     25         "eos": "show clock",
+---> 26         "nxos": "show clock",
+     27         "junos": "show system uptime",
+     28     }
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(27)uptime()
+     25         "eos": "show clock",
+     26         "nxos": "show clock",
+---> 27         "junos": "show system uptime",
+     28     }
+     29     host = task.host
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(23)uptime()
+     21 #   group_object.connection_options["netmiko"].extras["session_log"] = filename
+     22
+---> 23     cmd_mapper = {
+     24         "ios": "show clock",
+     25         "eos": "show clock",
+
+(Pdbr) dir()
+['pdbr', 'task']
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(29)uptime()
+     27         "junos": "show system uptime",
+     28     }
+---> 29     host = task.host
+     30     platform = host.platform
+     31     cmd = cmd_mapper[platform]
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(30)uptime()
+     28     }
+     29     host = task.host
+---> 30     platform = host.platform
+     31     cmd = cmd_mapper[platform]
+     32     multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(31)uptime()
+     29     host = task.host
+     30     platform = host.platform
+---> 31     cmd = cmd_mapper[platform]
+     32     multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+     33     print_result(multi_result)
+
+(Pdbr) dir()
+['cmd_mapper', 'host', 'pdbr', 'platform', 'task']
+(Pdbr) platform
+'ios'
+(Pdbr) cmd_mapper
+{'ios': 'show clock', 'eos': 'show clock', 'nxos': 'show clock', 'junos': 'show system uptime'}
+(Pdbr) host
+Host: cisco3
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(32)uptime()
+     30     platform = host.platform
+     31     cmd = cmd_mapper[platform]
+---> 32     multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+     33     print_result(multi_result)
+     34
+
+(Pdbr) cmd
+'show clock'
+(Pdbr) host.password
+'wrong_password'
+(Pdbr) n
+nornir.core.exceptions.NornirSubTaskError: Subtask: netmiko_send_command (failed)
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(32)uptime()
+     30     platform = host.platform
+     31     cmd = cmd_mapper[platform]
+---> 32     multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+     33     print_result(multi_result)
+     34
+
+(Pdbr) dir()
+['__exception__', 'cmd', 'cmd_mapper', 'host', 'pdbr', 'platform', 'task']
+(Pdbr) nornir.core.exceptions.NornirSubTaskError
+*** NameError: name 'nornir' is not defined
+(Pdbr) __exception__
+(<class 'nornir.core.exceptions.NornirSubTaskError'>, NornirSubTaskError())
+(Pdbr) NornirSubTaskError()
+*** NameError: name 'NornirSubTaskError' is not defined
+(Pdbr) dir(task)
+[
+    '__class__',
+    '__delattr__',
+    '__dict__',
+    '__dir__',
+    '__doc__',
+    '__eq__',
+    '__format__',
+    '__ge__',
+    '__getattribute__',
+    '__getstate__',
+    '__gt__',
+    '__hash__',
+    '__init__',
+    '__init_subclass__',
+    '__le__',
+    '__lt__',
+    '__module__',
+    '__ne__',
+    '__new__',
+    '__reduce__',
+    '__reduce_ex__',
+    '__repr__',
+    '__setattr__',
+    '__sizeof__',
+    '__str__',
+    '__subclasshook__',
+    '__weakref__',
+    'copy',
+    'global_dry_run',
+    'host',
+    'is_dry_run',
+    'name',
+    'nornir',
+    'params',
+    'parent_task',
+    'processors',
+    'results',
+    'run',
+    'severity_level',
+    'start',
+    'task'
+]
+(Pdbr) task.results
+MultiResult: [Result: "netmiko_send_command"]
+(Pdbr) task.results.result
+'Traceback (most recent call last):\n  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/base_connection.py", line 1139, in establish_connection\n
+self.remote_conn_pre.connect(**ssh_connect_params)\n  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/paramiko/client.py", line 483, in connect\n    self._auth(\n  File
+"/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/paramiko/client.py", line 814, in _auth\n    raise saved_exception\n  File
+"/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/paramiko/client.py", line 801, in _auth\n    self._transport.auth_password(username, password)\n  File
+"/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/paramiko/transport.py", line 1632, in auth_password\n    return self.auth_handler.wait_for_response(my_event)\n
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/paramiko/auth_handler.py", line 263, in wait_for_response\n    raise
+e\nparamiko.ssh_exception.AuthenticationException: Authentication failed.\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File
+"/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start\n    r = self.task(self, **self.params)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File
+"/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_netmiko/tasks/netmiko_send_command.py", line 26, in netmiko_send_command\n    net_connect = task.host.get_connection(CONNECTION_NAME,
+task.nornir.config)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/inventory.py", line 474,
+in get_connection\n    self.open_connection(\n  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/inventory.py", line 526, in open_connection\n    conn_obj.open(\n  File
+"/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_netmiko/connections/netmiko.py", line 59, in open\n    connection = ConnectHandler(**parameters)\n
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 516, in ConnectHandler\n    return ConnectionClass(*args, **kwargs)\n
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/base_connection.py", line 490, in __init__\n    self._open()\n  File
+"/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/base_connection.py", line 495, in _open\n    self.establish_connection()\n  File
+"/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/base_connection.py", line 1176, in establish_connection\n    raise
+NetmikoAuthenticationException(msg)\nnetmiko.exceptions.NetmikoAuthenticationException: Authentication to device failed.\n\nCommon causes of this problem are:\n1. Invalid username and password\n2. Incorrect
+SSH-key file\n3. Connecting to the wrong device\n\nDevice settings: cisco_ios cisco3.lasthop.io:22\n\n\nAuthentication failed.\n'
+(Pdbr) type(task.results.result)
+<class 'str'>
+(Pdbr) multi_result.result
+*** NameError: name 'multi_result' is not defined
+(Pdbr) dir()
+['__exception__', 'cmd', 'cmd_mapper', 'host', 'pdbr', 'platform', 'task']
+(Pdbr) quit()
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(24)uptime()
+     22
+     23     cmd_mapper = {
+---> 24         "ios": "show clock",
+     25         "eos": "show clock",
+     26         "nxos": "show clock",
+
+
+[1]+  Stopped                 python ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ vi ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ python ex5b.py
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(24)uptime()
+     22
+     23     cmd_mapper = {
+---> 24         "ios": "show clock",
+     25         "eos": "show clock",
+     26         "nxos": "show clock",
+
+
+[2]+  Stopped                 python ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$ python ex5b.py
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(24)uptime()
+     22
+     23     cmd_mapper = {
+---> 24         "ios": "show clock",
+     25         "eos": "show clock",
+     26         "nxos": "show clock",
+
+(Pdbr) host.password
+*** NameError: name 'host' is not defined
+(Pdbr) dir()
+['pdbr', 'task']
+(Pdbr) task.host.password
+'88newclass'
+(Pdbr) dir()
+['pdbr', 'task']
+(Pdbr) l
+  19 #   filename = f"{task.host}-output.txt"
+  20 #   group_object = task.host.groups[0]
+  21 #   group_object.connection_options["netmiko"].extras["session_log"] = filename
+  22
+  23     cmd_mapper = {
+❱ 24         "ios": "show clock",
+  25         "eos": "show clock",
+  26         "nxos": "show clock",
+  27         "junos": "show system uptime",
+  28     }
+  29     host = task.host
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(25)uptime()
+     23     cmd_mapper = {
+     24         "ios": "show clock",
+---> 25         "eos": "show clock",
+     26         "nxos": "show clock",
+     27         "junos": "show system uptime",
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(26)uptime()
+     24         "ios": "show clock",
+     25         "eos": "show clock",
+---> 26         "nxos": "show clock",
+     27         "junos": "show system uptime",
+     28     }
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(27)uptime()
+     25         "eos": "show clock",
+     26         "nxos": "show clock",
+---> 27         "junos": "show system uptime",
+     28     }
+     29     host = task.host
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(23)uptime()
+     21 #   group_object.connection_options["netmiko"].extras["session_log"] = filename
+     22
+---> 23     cmd_mapper = {
+     24         "ios": "show clock",
+     25         "eos": "show clock",
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(29)uptime()
+     27         "junos": "show system uptime",
+     28     }
+---> 29     host = task.host
+     30     platform = host.platform
+     31     cmd = cmd_mapper[platform]
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(30)uptime()
+     28     }
+     29     host = task.host
+---> 30     platform = host.platform
+     31     cmd = cmd_mapper[platform]
+     32     multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(31)uptime()
+     29     host = task.host
+     30     platform = host.platform
+---> 31     cmd = cmd_mapper[platform]
+     32     multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+     33     print_result(multi_result)
+
+(Pdbr) host.password
+'88newclass'
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(32)uptime()
+     30     platform = host.platform
+     31     cmd = cmd_mapper[platform]
+---> 32     multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+     33     print_result(multi_result)
+     34
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(33)uptime()
+     31     cmd = cmd_mapper[platform]
+     32     multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+---> 33     print_result(multi_result)
+     34
+     35     if  "NetMikoAuthenticationException" in task.results.result:
+
+(Pdbr) n
+vvvv cisco3: netmiko_send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+01:19:04.587 PST Fri Jan 1 2027
+^^^^ END netmiko_send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(35)uptime()
+     33     print_result(multi_result)
+     34
+---> 35     if  "NetMikoAuthenticationException" in task.results.result:
+     36         #raise ValueError("Bad things happening!")
+     37         print(f"Authentication error on {task.host}\n")
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(41)uptime()
+     39         task.results.pop()
+     40
+---> 41     GOOD_PASSWORD = "88newclass"
+     42     host.password = GOOD_PASSWORD
+     43     multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(42)uptime()
+     40
+     41     GOOD_PASSWORD = "88newclass"
+---> 42     host.password = GOOD_PASSWORD
+     43     multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+     44     print_result(multi_result)
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(43)uptime()
+     41     GOOD_PASSWORD = "88newclass"
+     42     host.password = GOOD_PASSWORD
+---> 43     multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+     44     print_result(multi_result)
+     45
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(44)uptime()
+     42     host.password = GOOD_PASSWORD
+     43     multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+---> 44     print_result(multi_result)
+     45
+     46
+
+
+[3]+  Stopped                 python ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$ vi ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ vi ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ python ex5b.py
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(34)uptime()
+     32     cmd = cmd_mapper[platform]
+     33     import pdbr; pdbr.set_trace()
+---> 34     multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+     35     print_result(multi_result)
+     36
+
+(Pdbr) dir()
+['GOOD_PASSWORD', 'cmd', 'cmd_mapper', 'host', 'pdbr', 'platform', 'task']
+(Pdbr) host.password
+'wrong_password'
+(Pdbr) l
+  29     GOOD_PASSWORD = "88newclass"
+  30     host = task.host
+  31     platform = host.platform
+  32     cmd = cmd_mapper[platform]
+  33     import pdbr; pdbr.set_trace()
+❱ 34     multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+  35     print_result(multi_result)
+  36
+  37     if  "NetMikoAuthenticationException" in task.results.result:
+  38         #raise ValueError("Bad things happening!")
+  39         print(f"Authentication error on {task.host}\n")
+(Pdbr) n
+nornir.core.exceptions.NornirSubTaskError: Subtask: netmiko_send_command (failed)
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(34)uptime()
+     32     cmd = cmd_mapper[platform]
+     33     import pdbr; pdbr.set_trace()
+---> 34     multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+     35     print_result(multi_result)
+     36
+
+(Pdbr) n
+None
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(34)uptime()
+     32     cmd = cmd_mapper[platform]
+     33     import pdbr; pdbr.set_trace()
+---> 34     multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+     35     print_result(multi_result)
+     36
+
+(Pdbr) n
+nornir.core.exceptions.NornirSubTaskError: Subtask: netmiko_send_command (failed)
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(102)start()
+    100         try:
+    101             logger.debug("Host %r: running task %r", self.host.name, self.name)
+--> 102             r = self.task(self, **self.params)
+    103             if not isinstance(r, Result):
+    104                 r = Result(host=host, result=r)
+
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(106)start()
+    104                 r = Result(host=host, result=r)
+    105
+--> 106         except NornirSubTaskError as e:
+    107             tb = traceback.format_exc()
+    108             logger.error(
+
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(107)start()
+    105
+    106         except NornirSubTaskError as e:
+--> 107             tb = traceback.format_exc()
+    108             logger.error(
+    109                 "Host %r: task %r failed with traceback:\n%s",
+
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(108)start()
+    106         except NornirSubTaskError as e:
+    107             tb = traceback.format_exc()
+--> 108             logger.error(
+    109                 "Host %r: task %r failed with traceback:\n%s",
+    110                 self.host.name,
+
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(109)start()
+    107             tb = traceback.format_exc()
+    108             logger.error(
+--> 109                 "Host %r: task %r failed with traceback:\n%s",
+    110                 self.host.name,
+    111                 self.name,
+
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(110)start()
+    108             logger.error(
+    109                 "Host %r: task %r failed with traceback:\n%s",
+--> 110                 self.host.name,
+    111                 self.name,
+    112                 tb,
+
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(111)start()
+    109                 "Host %r: task %r failed with traceback:\n%s",
+    110                 self.host.name,
+--> 111                 self.name,
+    112                 tb,
+    113             )
+
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(112)start()
+    110                 self.host.name,
+    111                 self.name,
+--> 112                 tb,
+    113             )
+    114             r = Result(host, exception=e, result=str(e), failed=True)
+
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(108)start()
+    106         except NornirSubTaskError as e:
+    107             tb = traceback.format_exc()
+--> 108             logger.error(
+    109                 "Host %r: task %r failed with traceback:\n%s",
+    110                 self.host.name,
+
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(114)start()
+    112                 tb,
+    113             )
+--> 114             r = Result(host, exception=e, result=str(e), failed=True)
+    115
+    116         except Exception as e:
+
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(126)start()
+    124             r = Result(host, exception=e, result=tb, failed=True)
+    125
+--> 126         r.name = self.name
+    127
+    128         if r.severity_level == DEFAULT_SEVERITY_LEVEL:
+
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(128)start()
+    126         r.name = self.name
+    127
+--> 128         if r.severity_level == DEFAULT_SEVERITY_LEVEL:
+    129             if r.failed:
+    130                 r.severity_level = logging.ERROR
+
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(129)start()
+    127
+    128         if r.severity_level == DEFAULT_SEVERITY_LEVEL:
+--> 129             if r.failed:
+    130                 r.severity_level = logging.ERROR
+    131             else:
+
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(130)start()
+    128         if r.severity_level == DEFAULT_SEVERITY_LEVEL:
+    129             if r.failed:
+--> 130                 r.severity_level = logging.ERROR
+    131             else:
+    132                 r.severity_level = self.severity_level
+
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(134)start()
+    132                 r.severity_level = self.severity_level
+    133
+--> 134         self.results.insert(0, r)
+    135
+    136         if self.parent_task is not None:
+
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(136)start()
+    134         self.results.insert(0, r)
+    135
+--> 136         if self.parent_task is not None:
+    137             self.processors.subtask_instance_completed(self, host, self.results)
+    138         else:
+
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(139)start()
+    137             self.processors.subtask_instance_completed(self, host, self.results)
+    138         else:
+--> 139             self.processors.task_instance_completed(self, host, self.results)
+    140         return self.results
+    141
+
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(140)start()
+    138         else:
+    139             self.processors.task_instance_completed(self, host, self.results)
+--> 140         return self.results
+    141
+    142     def run(self, task: Callable[..., Any], **kwargs: Any) -> MultiResult:
+
+(Pdbr) n
+MultiResult: ...send_command"]
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(140)start()
+    138         else:
+    139             self.processors.task_instance_completed(self, host, self.results)
+--> 140         return self.results
+    141
+    142     def run(self, task: Callable[..., Any], **kwargs: Any) -> MultiResult:
+
+(Pdbr) n
+--Call--
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/inventory.py(350)__getattribute__()
+    348             raise
+    349
+--> 350     def __getattribute__(self, name: str) -> Any:
+    351         if name not in ("hostname", "port", "username", "password", "platform"):
+    352             return object.__getattribute__(self, name)
+
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/inventory.py(351)__getattribute__()
+    349
+    350     def __getattribute__(self, name: str) -> Any:
+--> 351         if name not in ("hostname", "port", "username", "password", "platform"):
+    352             return object.__getattribute__(self, name)
+    353         v = object.__getattribute__(self, name)
+
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/inventory.py(352)__getattribute__()
+    350     def __getattribute__(self, name: str) -> Any:
+    351         if name not in ("hostname", "port", "username", "password", "platform"):
+--> 352             return object.__getattribute__(self, name)
+    353         v = object.__getattribute__(self, name)
+    354         if v is None:
+
+(Pdbr) n
+'cisco3'
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/inventory.py(352)__getattribute__()
+    350     def __getattribute__(self, name: str) -> Any:
+    351         if name not in ("hostname", "port", "username", "password", "platform"):
+--> 352             return object.__getattribute__(self, name)
+    353         v = object.__getattribute__(self, name)
+    354         if v is None:
+
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/plugins/runners/__init__.py(19)run()
+     17     def run(self, task: Task, hosts: list[Host]) -> AggregatedResult:
+     18         result = AggregatedResult(task.name)
+---> 19         for host in hosts:
+     20             result[host.name] = task.copy().start(host)
+     21         return result
+
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/plugins/runners/__init__.py(20)run()
+     18         result = AggregatedResult(task.name)
+     19         for host in hosts:
+---> 20             result[host.name] = task.copy().start(host)
+     21         return result
+     22
+
+(Pdbr) up
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/__init__.py(148)run()
+    146             logger.warning("Task %r has not been run – 0 hosts selected", run_task.name)
+    147
+--> 148         result = self.runner.run(run_task, run_on)
+    149
+    150         raise_on_error = (
+
+(Pdbr) up
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(57)main()
+     55
+     56     #nr = nr.filter(F(groups__contains="nxos"))
+---> 57     agg_result = nr.run(task=uptime)
+     58 #   for hostname, multi_result in agg_result.items():
+     59 #       print()
+
+
+[4]+  Stopped                 python ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$ vi ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ python ex5b.py
+vvvv cisco4: netmiko_send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+01:27:12.743 PST Fri Jan 1 2027
+^^^^ END netmiko_send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vvvv nxos1: netmiko_send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+09:27:17.684 UTC Fri Jan 01 2027
+Time source is NTP
+
+^^^^ END netmiko_send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vvvv arista2: netmiko_send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+Fri Jan  1 01:27:23 2027
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+^^^^ END netmiko_send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vvvv arista4: netmiko_send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+Fri Jan  1 01:27:25 2027
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+^^^^ END netmiko_send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(py3_venv) [niroshen@norn19a ex5]$ vi ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$ python ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$ vi ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ printenv | grep NORNIR
+NORNIR_PASSWORD=88newclass
+(py3_venv) [niroshen@norn19a ex5]$ python ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$ vi ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$ python ex5b.py
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(58)main()
+     56     nr = InitNornir(config_file="config.yaml")
+     57     import pdbr; pdbr.set_trace()
+---> 58     for host, data in nr.inventory.hosts.items():
+     59         if random.choice([True, False]):
+     60             data.password = BAD_PASSWORD
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(59)main()
+     57     import pdbr; pdbr.set_trace()
+     58     for host, data in nr.inventory.hosts.items():
+---> 59         if random.choice([True, False]):
+     60             data.password = BAD_PASSWORD
+     61
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(60)main()
+     58     for host, data in nr.inventory.hosts.items():
+     59         if random.choice([True, False]):
+---> 60             data.password = BAD_PASSWORD
+     61
+     62
+
+(Pdbr) random.choice
+<bound method Random.choice of <random.Random object at 0x5581555e2710>>
+(Pdbr) dir()
+['data', 'host', 'nr', 'pdbr']
+(Pdbr) data.password
+'88newclass'
+(Pdbr) print(random.choice)
+<bound method Random.choice of <random.Random object at 0x5581555e2710>>
+(Pdbr) l
+  55 def main():
+  56     nr = InitNornir(config_file="config.yaml")
+  57     import pdbr; pdbr.set_trace()
+  58     for host, data in nr.inventory.hosts.items():
+  59         if random.choice([True, False]):
+❱ 60             data.password = BAD_PASSWORD
+  61
+  62
+  63     #nr = nr.filter(F(groups__contains="nxos"))
+  64     agg_result = nr.run(task=uptime)
+  65 #   for hostname, multi_result in agg_result.items():
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(58)main()
+     56     nr = InitNornir(config_file="config.yaml")
+     57     import pdbr; pdbr.set_trace()
+---> 58     for host, data in nr.inventory.hosts.items():
+     59         if random.choice([True, False]):
+     60             data.password = BAD_PASSWORD
+
+(Pdbr) dir()
+['data', 'host', 'nr', 'pdbr']
+(Pdbr) data.password
+'wrong_password'
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(59)main()
+     57     import pdbr; pdbr.set_trace()
+     58     for host, data in nr.inventory.hosts.items():
+---> 59         if random.choice([True, False]):
+     60             data.password = BAD_PASSWORD
+     61
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(60)main()
+     58     for host, data in nr.inventory.hosts.items():
+     59         if random.choice([True, False]):
+---> 60             data.password = BAD_PASSWORD
+     61
+     62
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(58)main()
+     56     nr = InitNornir(config_file="config.yaml")
+     57     import pdbr; pdbr.set_trace()
+---> 58     for host, data in nr.inventory.hosts.items():
+     59         if random.choice([True, False]):
+     60             data.password = BAD_PASSWORD
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(59)main()
+     57     import pdbr; pdbr.set_trace()
+     58     for host, data in nr.inventory.hosts.items():
+---> 59         if random.choice([True, False]):
+     60             data.password = BAD_PASSWORD
+     61
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(60)main()
+     58     for host, data in nr.inventory.hosts.items():
+     59         if random.choice([True, False]):
+---> 60             data.password = BAD_PASSWORD
+     61
+     62
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(58)main()
+     56     nr = InitNornir(config_file="config.yaml")
+     57     import pdbr; pdbr.set_trace()
+---> 58     for host, data in nr.inventory.hosts.items():
+     59         if random.choice([True, False]):
+     60             data.password = BAD_PASSWORD
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(59)main()
+     57     import pdbr; pdbr.set_trace()
+     58     for host, data in nr.inventory.hosts.items():
+---> 59         if random.choice([True, False]):
+     60             data.password = BAD_PASSWORD
+     61
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(58)main()
+     56     nr = InitNornir(config_file="config.yaml")
+     57     import pdbr; pdbr.set_trace()
+---> 58     for host, data in nr.inventory.hosts.items():
+     59         if random.choice([True, False]):
+     60             data.password = BAD_PASSWORD
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(59)main()
+     57     import pdbr; pdbr.set_trace()
+     58     for host, data in nr.inventory.hosts.items():
+---> 59         if random.choice([True, False]):
+     60             data.password = BAD_PASSWORD
+     61
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(60)main()
+     58     for host, data in nr.inventory.hosts.items():
+     59         if random.choice([True, False]):
+---> 60             data.password = BAD_PASSWORD
+     61
+     62
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(58)main()
+     56     nr = InitNornir(config_file="config.yaml")
+     57     import pdbr; pdbr.set_trace()
+---> 58     for host, data in nr.inventory.hosts.items():
+     59         if random.choice([True, False]):
+     60             data.password = BAD_PASSWORD
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(59)main()
+     57     import pdbr; pdbr.set_trace()
+     58     for host, data in nr.inventory.hosts.items():
+---> 59         if random.choice([True, False]):
+     60             data.password = BAD_PASSWORD
+     61
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(60)main()
+     58     for host, data in nr.inventory.hosts.items():
+     59         if random.choice([True, False]):
+---> 60             data.password = BAD_PASSWORD
+     61
+     62
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(58)main()
+     56     nr = InitNornir(config_file="config.yaml")
+     57     import pdbr; pdbr.set_trace()
+---> 58     for host, data in nr.inventory.hosts.items():
+     59         if random.choice([True, False]):
+     60             data.password = BAD_PASSWORD
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(59)main()
+     57     import pdbr; pdbr.set_trace()
+     58     for host, data in nr.inventory.hosts.items():
+---> 59         if random.choice([True, False]):
+     60             data.password = BAD_PASSWORD
+     61
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(60)main()
+     58     for host, data in nr.inventory.hosts.items():
+     59         if random.choice([True, False]):
+---> 60             data.password = BAD_PASSWORD
+     61
+     62
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(58)main()
+     56     nr = InitNornir(config_file="config.yaml")
+     57     import pdbr; pdbr.set_trace()
+---> 58     for host, data in nr.inventory.hosts.items():
+     59         if random.choice([True, False]):
+     60             data.password = BAD_PASSWORD
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(59)main()
+     57     import pdbr; pdbr.set_trace()
+     58     for host, data in nr.inventory.hosts.items():
+---> 59         if random.choice([True, False]):
+     60             data.password = BAD_PASSWORD
+     61
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(58)main()
+     56     nr = InitNornir(config_file="config.yaml")
+     57     import pdbr; pdbr.set_trace()
+---> 58     for host, data in nr.inventory.hosts.items():
+     59         if random.choice([True, False]):
+     60             data.password = BAD_PASSWORD
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(59)main()
+     57     import pdbr; pdbr.set_trace()
+     58     for host, data in nr.inventory.hosts.items():
+---> 59         if random.choice([True, False]):
+     60             data.password = BAD_PASSWORD
+     61
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(58)main()
+     56     nr = InitNornir(config_file="config.yaml")
+     57     import pdbr; pdbr.set_trace()
+---> 58     for host, data in nr.inventory.hosts.items():
+     59         if random.choice([True, False]):
+     60             data.password = BAD_PASSWORD
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(64)main()
+     62
+     63     #nr = nr.filter(F(groups__contains="nxos"))
+---> 64     agg_result = nr.run(task=uptime)
+     65 #   for hostname, multi_result in agg_result.items():
+     66 #       print()
+
+(Pdbr) n
+None
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(64)main()
+     62
+     63     #nr = nr.filter(F(groups__contains="nxos"))
+---> 64     agg_result = nr.run(task=uptime)
+     65 #   for hostname, multi_result in agg_result.items():
+     66 #       print()
+
+(Pdbr) dir()
+['__return__', 'agg_result', 'data', 'host', 'nr', 'pdbr']
+(Pdbr) n
+None
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(75)<module>()
+     72
+     73
+     74 if __name__ == "__main__":
+---> 75     main()
+     76
+
+(Pdbr) n
+--Call--
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/colorama/ansitowin32.py(28)__getattr__()
+     26         self.__convertor = converter
+     27
+---> 28     def __getattr__(self, name):
+     29         return getattr(self.__wrapped, name)
+     30
+
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/colorama/ansitowin32.py(29)__getattr__()
+     27
+     28     def __getattr__(self, name):
+---> 29         return getattr(self.__wrapped, name)
+     30
+     31     def __enter__(self, *args, **kwargs):
+
+
+[5]+  Stopped                 python ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ vi ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$ python ex5b.py
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(38)uptime()
+     36     cmd = cmd_mapper[platform]
+     37     import pdbr; pdbr.set_trace()
+---> 38     multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+     39     print_result(multi_result)
+     40
+
+(Pdbr) dir()
+['GOOD_PASSWORD', 'cmd', 'cmd_mapper', 'host', 'pdbr', 'platform', 'task']
+(Pdbr) host.password
+'wrong_password'
+(Pdbr) n
+nornir.core.exceptions.NornirSubTaskError: Subtask: netmiko_send_command (failed)
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(38)uptime()
+     36     cmd = cmd_mapper[platform]
+     37     import pdbr; pdbr.set_trace()
+---> 38     multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+     39     print_result(multi_result)
+     40
+
+(Pdbr) dir()
+['GOOD_PASSWORD', '__exception__', 'cmd', 'cmd_mapper', 'host', 'pdbr', 'platform', 'task']
+(Pdbr) __exception__.result.exception
+*** AttributeError: 'tuple' object has no attribute 'result'
+
+[6]+  Stopped                 python ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ vi ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ python ex5b.py
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(37)uptime()
+     35     cmd = cmd_mapper[platform]
+     36     import pdbr; pdbr.set_trace()
+---> 37     try:
+     38         task.run(task=netmiko_send_command, command_string=cmd)
+     39     except NornirSubTaskError as e:
+
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(38)uptime()
+     36     import pdbr; pdbr.set_trace()
+     37     try:
+---> 38         task.run(task=netmiko_send_command, command_string=cmd)
+     39     except NornirSubTaskError as e:
+     40         if isinstance(e.result.exception, NetMikoAuthenticationException):
+
+(Pdbr) n
+None
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(38)uptime()
+     36     import pdbr; pdbr.set_trace()
+     37     try:
+---> 38         task.run(task=netmiko_send_command, command_string=cmd)
+     39     except NornirSubTaskError as e:
+     40         if isinstance(e.result.exception, NetMikoAuthenticationException):
+
+(Pdbr) dir()
+['__return__', 'cmd', 'cmd_mapper', 'host', 'pdbr', 'platform', 'task']
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(103)start()
+    101             logger.debug("Host %r: running task %r", self.host.name, self.name)
+    102             r = self.task(self, **self.params)
+--> 103             if not isinstance(r, Result):
+    104                 r = Result(host=host, result=r)
+    105
+
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(104)start()
+    102             r = self.task(self, **self.params)
+    103             if not isinstance(r, Result):
+--> 104                 r = Result(host=host, result=r)
+    105
+    106         except NornirSubTaskError as e:
+
+(Pdbr) dir()
+['host', 'r', 'self']
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(126)start()
+    124             r = Result(host, exception=e, result=tb, failed=True)
+    125
+--> 126         r.name = self.name
+    127
+    128         if r.severity_level == DEFAULT_SEVERITY_LEVEL:
+
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(128)start()
+    126         r.name = self.name
+    127
+--> 128         if r.severity_level == DEFAULT_SEVERITY_LEVEL:
+    129             if r.failed:
+    130                 r.severity_level = logging.ERROR
+
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(129)start()
+    127
+    128         if r.severity_level == DEFAULT_SEVERITY_LEVEL:
+--> 129             if r.failed:
+    130                 r.severity_level = logging.ERROR
+    131             else:
+
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(132)start()
+    130                 r.severity_level = logging.ERROR
+    131             else:
+--> 132                 r.severity_level = self.severity_level
+    133
+    134         self.results.insert(0, r)
+
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(134)start()
+    132                 r.severity_level = self.severity_level
+    133
+--> 134         self.results.insert(0, r)
+    135
+    136         if self.parent_task is not None:
+
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(136)start()
+    134         self.results.insert(0, r)
+    135
+--> 136         if self.parent_task is not None:
+    137             self.processors.subtask_instance_completed(self, host, self.results)
+    138         else:
+
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(139)start()
+    137             self.processors.subtask_instance_completed(self, host, self.results)
+    138         else:
+--> 139             self.processors.task_instance_completed(self, host, self.results)
+    140         return self.results
+    141
+
+(Pdbr) n
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(140)start()
+    138         else:
+    139             self.processors.task_instance_completed(self, host, self.results)
+--> 140         return self.results
+    141
+    142     def run(self, task: Callable[..., Any], **kwargs: Any) -> MultiResult:
+
+(Pdbr) n
+MultiResult: ...send_command"]
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py(140)start()
+    138         else:
+    139             self.processors.task_instance_completed(self, host, self.results)
+--> 140         return self.results
+    141
+    142     def run(self, task: Callable[..., Any], **kwargs: Any) -> MultiResult:
+
+(Pdbr) n
+--Call--
+> /home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/inventory.py(350)__getattribute__()
+    348             raise
+    349
+--> 350     def __getattribute__(self, name: str) -> Any:
+    351         if name not in ("hostname", "port", "username", "password", "platform"):
+    352             return object.__getattribute__(self, name)
+
+
+[7]+  Stopped                 python ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$ vi ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$ python ex5b.py
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(37)uptime()
+     35     cmd = cmd_mapper[platform]
+     36     import pdbr; pdbr.set_trace()
+---> 37     try:
+     38         task.run(task=netmiko_send_command, command_string=cmd)
+     39     except NornirSubTaskError as e:
+
+(Pdbr) host.password
+'wrong_password'
+(Pdbr) n
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(38)uptime()
+     36     import pdbr; pdbr.set_trace()
+     37     try:
+---> 38         task.run(task=netmiko_send_command, command_string=cmd)
+     39     except NornirSubTaskError as e:
+     40         if isinstance(e.result.exception, NetMikoAuthenticationException):
+
+(Pdbr) n
+nornir.core.exceptions.NornirSubTaskError: Subtask: netmiko_send_command (failed)
+> /home/niroshen/kirk-nor-notes/class6/exercise/ex5/ex5b.py(38)uptime()
+     36     import pdbr; pdbr.set_trace()
+     37     try:
+---> 38         task.run(task=netmiko_send_command, command_string=cmd)
+     39     except NornirSubTaskError as e:
+     40         if isinstance(e.result.exception, NetMikoAuthenticationException):
+
+(Pdbr) dir()
+['__exception__', 'cmd', 'cmd_mapper', 'host', 'pdbr', 'platform', 'task']
+(Pdbr) __exception__
+(<class 'nornir.core.exceptions.NornirSubTaskError'>, NornirSubTaskError())
+(Pdbr) dir(__exception__)
+[
+    '__add__',
+    '__class__',
+    '__class_getitem__',
+    '__contains__',
+    '__delattr__',
+    '__dir__',
+    '__doc__',
+    '__eq__',
+    '__format__',
+    '__ge__',
+    '__getattribute__',
+    '__getitem__',
+    '__getnewargs__',
+    '__getstate__',
+    '__gt__',
+    '__hash__',
+    '__init__',
+    '__init_subclass__',
+    '__iter__',
+    '__le__',
+    '__len__',
+    '__lt__',
+    '__mul__',
+    '__ne__',
+    '__new__',
+    '__reduce__',
+    '__reduce_ex__',
+    '__repr__',
+    '__rmul__',
+    '__setattr__',
+    '__sizeof__',
+    '__str__',
+    '__subclasshook__',
+    'count',
+    'index'
+]
+(Pdbr) __exception__[0]
+<class 'nornir.core.exceptions.NornirSubTaskError'>
+(Pdbr) __exception__[1]
+NornirSubTaskError()
+(Pdbr) p e = __exception__[1]
+*** SyntaxError: invalid syntax
+(Pdbr) !e = __exception__[1]
+(Pdbr) e
+NornirSubTaskError()
+(Pdbr) e.result.exception
+NetmikoAuthenticationException('Authentication to device failed.\n\nCommon causes of this problem are:\n1. Invalid username and password\n2. Incorrect SSH-key file\n3. Connecting to the wrong device\n\nDevice settings: cisco_ios
+cisco3.lasthop.io:22\n\n\nAuthentication failed.')
+
+[8]+  Stopped                 python ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ ### to achive the above debug result i had forced all the passwords to be wrong so that i don't have wait for the random wrong password
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ cat ex5b.py
+from nornir import InitNornir
+from nornir_netmiko import netmiko_send_command
+import os
+#from nornir.core.filter import F
+from nornir_utils.plugins.functions import print_result
+import random
+
+
+
+BAD_PASSWORD = "wrong_password"
+
+# Environment variable for automated testing purposes
+#if os.environ.get("NORNIR_PASSWORD", False):
+#   PASSWORD = os.environ["NORNIR_PASSWORD"]
+#else:
+#   PASSWORD = getpass()
+
+def uptime(task):
+
+
+    # Dynamically set the session_log to be unique per host
+#   filename = f"{task.host}-output.txt"
+#   group_object = task.host.groups[0]
+#   group_object.connection_options["netmiko"].extras["session_log"] = filename
+
+    cmd_mapper = {
+        "ios": "show clock",
+        "eos": "show clock",
+        "nxos": "show clock",
+        "junos": "show system uptime",
+    }
+
+    host = task.host
+    platform = host.platform
+    cmd = cmd_mapper[platform]
+    import pdbr; pdbr.set_trace()
+    try:
+        task.run(task=netmiko_send_command, command_string=cmd)
+    except NornirSubTaskError as e:
+        if isinstance(e.result.exception, NetMikoAuthenticationException):
+            # Remove the failed task (so ultimately the Nornir print output is cleaner)
+            task.results.pop()
+
+            # For failed devices reset the password to the correct value using environment var
+            task.host.password = os.environ["NORNIR_PASSWORD"]
+            # Try again (with the correct password)
+            task.run(task=netmiko_send_command, command_string=cmd)
+        else:
+            return f"Unhandled exception: {e}"
+
+### the following approch doesn't work
+#   if  "NetMikoAuthenticationException" in task.results.result:
+#       #import pdbr; pdbr.set_trace()
+#       #raise ValueError("Bad things happening!")
+#       print(f"Authentication error on {task.host}\n")
+#       print(task.results.result)
+#       task.results.pop()
+
+#       host.password = GOOD_PASSWORD
+#       multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+#       print_result(multi_result)
+
+
+def main():
+    nr = InitNornir(config_file="config.yaml")
+    #import pdbr; pdbr.set_trace()
+    for host, data in nr.inventory.hosts.items():
+        data.password = BAD_PASSWORD
+        #if random.choice([True, False]):
+            #data.password = BAD_PASSWORD
+
+
+    #nr = nr.filter(F(groups__contains="nxos"))
+    agg_result = nr.run(task=uptime)
+#   for hostname, multi_result in agg_result.items():
+#       print()
+#       print("-" * 40)
+#       print(f"{hostname}:")
+#       print(multi_result[1].result)
+#       print("-" * 40)
+#       print()
+
+
+if __name__ == "__main__":
+    main()
+
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ ### modifying it back to random password
+(py3_venv) [niroshen@norn19a ex5]$ ls
+arista1-output.txt  arista2-output.txt  arista3-output.txt  arista4-output.txt  cisco3-output.txt  cisco4-output.txt  config.yaml  ex5a.py  ex5b.py  nornir_log.txt  nxos1-output.txt  nxos2-output.txt  output.txt  output_ex4a.txt  srx2-output.txt
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ vi ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ vi ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ cat ex5b.py
+from nornir import InitNornir
+from nornir_netmiko import netmiko_send_command
+import os
+#from nornir.core.filter import F
+from nornir_utils.plugins.functions import print_result
+import random
+
+
+
+BAD_PASSWORD = "wrong_password"
+
+# Environment variable for automated testing purposes
+#if os.environ.get("NORNIR_PASSWORD", False):
+#   PASSWORD = os.environ["NORNIR_PASSWORD"]
+#else:
+#   PASSWORD = getpass()
+
+def uptime(task):
+
+
+    # Dynamically set the session_log to be unique per host
+#   filename = f"{task.host}-output.txt"
+#   group_object = task.host.groups[0]
+#   group_object.connection_options["netmiko"].extras["session_log"] = filename
+
+    cmd_mapper = {
+        "ios": "show clock",
+        "eos": "show clock",
+        "nxos": "show clock",
+        "junos": "show system uptime",
+    }
+
+    host = task.host
+    platform = host.platform
+    cmd = cmd_mapper[platform]
+    #import pdbr; pdbr.set_trace()
+    try:
+        task.run(task=netmiko_send_command, command_string=cmd)
+    except NornirSubTaskError as e:
+        if isinstance(e.result.exception, NetMikoAuthenticationException):
+            print(e.result.exception)
+            # Remove the failed task (so ultimately the Nornir print output is cleaner)
+            task.results.pop()
+
+            # For failed devices reset the password to the correct value using environment var
+            task.host.password = os.environ["NORNIR_PASSWORD"]
+            # Try again (with the correct password)
+            task.run(task=netmiko_send_command, command_string=cmd)
+        else:
+            return f"Unhandled exception: {e}"
+
+### the following approch doesn't work
+#   if  "NetMikoAuthenticationException" in task.results.result:
+#       #import pdbr; pdbr.set_trace()
+#       #raise ValueError("Bad things happening!")
+#       print(f"Authentication error on {task.host}\n")
+#       print(task.results.result)
+#       task.results.pop()
+
+#       host.password = GOOD_PASSWORD
+#       multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+#       print_result(multi_result)
+
+
+def main():
+    nr = InitNornir(config_file="config.yaml")
+    #import pdbr; pdbr.set_trace()
+    for host, data in nr.inventory.hosts.items():
+        #data.password = BAD_PASSWORD
+        if random.choice([True, False]):
+            data.password = BAD_PASSWORD
+
+
+    #nr = nr.filter(F(groups__contains="nxos"))
+    agg_result = nr.run(task=uptime)
+#   for hostname, multi_result in agg_result.items():
+#       print()
+#       print("-" * 40)
+#       print(f"{hostname}:")
+#       print(multi_result[1].result)
+#       print("-" * 40)
+#       print()
+
+
+if __name__ == "__main__":
+    main()
+
+(py3_venv) [niroshen@norn19a ex5]$ python ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$ vi ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$ vi ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$ python ex5b.py
+02:04:59.565 PST Fri Jan 1 2027
+10:05:03.414 UTC Fri Jan 01 2027
+Time source is NTP
+
+Fri Jan  1 02:05:07 2027
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+Fri Jan  1 02:05:09 2027
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+(py3_venv) [niroshen@norn19a ex5]$ vi ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ python ex5b.py
+
+cisco3
+--------------------------------------------------
+
+cisco4
+--------------------------------------------------
+02:07:45.623 PST Fri Jan 1 2027
+
+nxos1
+--------------------------------------------------
+
+nxos2
+--------------------------------------------------
+10:07:55.221 UTC Fri Jan 01 2027
+Time source is NTP
+
+
+arista1
+--------------------------------------------------
+
+arista2
+--------------------------------------------------
+Fri Jan  1 02:07:56 2027
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+
+arista3
+--------------------------------------------------
+
+arista4
+--------------------------------------------------
+
+srx2
+--------------------------------------------------
+Current time: 2027-01-01 02:08:00 PST
+System booted: 2024-02-28 07:29:03 PST (148w1d 18:38 ago)
+Protocols started: 2024-02-28 07:31:32 PST (148w1d 18:36 ago)
+Last configured: 2026-09-17 11:53:11 PDT (15w0d 15:14 ago) by pyclass
+ 2:08AM  up 1037 days, 18:39, 1 user, load averages: 0.26, 0.08, 0.02
+
+(py3_venv) [niroshen@norn19a ex5]$ vi ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ python ex5b.py
+
+cisco3
+--------------------------------------------------
+
+cisco4
+--------------------------------------------------
+02:09:04.731 PST Fri Jan 1 2027
+
+nxos1
+--------------------------------------------------
+
+nxos2
+--------------------------------------------------
+
+arista1
+--------------------------------------------------
+Fri Jan  1 02:09:11 2027
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+
+arista2
+--------------------------------------------------
+Fri Jan  1 02:09:13 2027
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+
+arista3
+--------------------------------------------------
+Fri Jan  1 02:09:15 2027
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+
+arista4
+--------------------------------------------------
+Fri Jan  1 02:09:17 2027
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+
+srx2
+--------------------------------------------------
+Current time: 2027-01-01 02:09:20 PST
+System booted: 2024-02-28 07:29:03 PST (148w1d 18:40 ago)
+Protocols started: 2024-02-28 07:31:32 PST (148w1d 18:37 ago)
+Last configured: 2026-09-17 11:53:11 PDT (15w0d 15:16 ago) by pyclass
+ 2:09AM  up 1037 days, 18:40, 1 user, load averages: 0.15, 0.08, 0.02
+
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ cat ex5b.py
+from nornir import InitNornir
+from nornir_netmiko import netmiko_send_command
+import os
+#from nornir.core.filter import F
+from nornir_utils.plugins.functions import print_result
+import random
+
+
+
+BAD_PASSWORD = "wrong_password"
+
+# Environment variable for automated testing purposes
+#if os.environ.get("NORNIR_PASSWORD", False):
+#   PASSWORD = os.environ["NORNIR_PASSWORD"]
+#else:
+#   PASSWORD = getpass()
+
+def uptime(task):
+
+
+    # Dynamically set the session_log to be unique per host
+#   filename = f"{task.host}-output.txt"
+#   group_object = task.host.groups[0]
+#   group_object.connection_options["netmiko"].extras["session_log"] = filename
+
+    cmd_mapper = {
+        "ios": "show clock",
+        "eos": "show clock",
+        "nxos": "show clock",
+        "junos": "show system uptime",
+    }
+
+    host = task.host
+    print()
+    print(host)
+    print("-" * 50)
+    platform = host.platform
+    cmd = cmd_mapper[platform]
+    #import pdbr; pdbr.set_trace()
+    try:
+        multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+        print(multi_result.result)
+    except NornirSubTaskError as e:
+        if isinstance(e.result.exception, NetMikoAuthenticationException):
+            print(task.results.result)
+            # Remove the failed task (so ultimately the Nornir print output is cleaner)
+            task.results.pop()
+
+            # For failed devices reset the password to the correct value using environment var
+            task.host.password = os.environ["NORNIR_PASSWORD"]
+            # Try again (with the correct password)
+            multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+            print(multi_result.result)
+        else:
+            return f"Unhandled exception: {e}"
+
+### the following approch doesn't work
+#   if  "NetMikoAuthenticationException" in task.results.result:
+#       #import pdbr; pdbr.set_trace()
+#       #raise ValueError("Bad things happening!")
+#       print(f"Authentication error on {task.host}\n")
+#       print(task.results.result)
+#       task.results.pop()
+
+#       host.password = GOOD_PASSWORD
+#       multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+#       print_result(multi_result)
+
+
+def main():
+    nr = InitNornir(config_file="config.yaml")
+    #import pdbr; pdbr.set_trace()
+    for host, data in nr.inventory.hosts.items():
+        #data.password = BAD_PASSWORD
+        if random.choice([True, False]):
+            data.password = BAD_PASSWORD
+
+
+    #nr = nr.filter(F(groups__contains="nxos"))
+    agg_result = nr.run(task=uptime)
+#   for hostname, multi_result in agg_result.items():
+#       print()
+#       print("-" * 40)
+#       print(f"{hostname}:")
+#       print(multi_result[1].result)
+#       print("-" * 40)
+#       print()
+
+
+if __name__ == "__main__":
+    main()
+
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ vi ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ #### imported nornir and netmiko exceptions
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ cat ex5b.py
+from nornir import InitNornir
+from nornir_netmiko import netmiko_send_command
+import os
+#from nornir.core.filter import F
+from nornir_utils.plugins.functions import print_result
+import random
+from netmiko.exceptions import NetmikoAuthenticationException
+from nornir.core.exceptions import NornirSubTaskError
+
+
+BAD_PASSWORD = "wrong_password"
+
+# Environment variable for automated testing purposes
+#if os.environ.get("NORNIR_PASSWORD", False):
+#   PASSWORD = os.environ["NORNIR_PASSWORD"]
+#else:
+#   PASSWORD = getpass()
+
+def uptime(task):
+
+
+    # Dynamically set the session_log to be unique per host
+#   filename = f"{task.host}-output.txt"
+#   group_object = task.host.groups[0]
+#   group_object.connection_options["netmiko"].extras["session_log"] = filename
+
+    cmd_mapper = {
+        "ios": "show clock",
+        "eos": "show clock",
+        "nxos": "show clock",
+        "junos": "show system uptime",
+    }
+
+    host = task.host
+    print()
+    print(host)
+    print("-" * 50)
+    platform = host.platform
+    cmd = cmd_mapper[platform]
+    #import pdbr; pdbr.set_trace()
+    try:
+        multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+        print(multi_result.result)
+    except NornirSubTaskError as e:
+        if isinstance(e.result.exception, NetMikoAuthenticationException):
+            print(task.results.result)
+            # Remove the failed task (so ultimately the Nornir print output is cleaner)
+            task.results.pop()
+
+            # For failed devices reset the password to the correct value using environment var
+            task.host.password = os.environ["NORNIR_PASSWORD"]
+            # Try again (with the correct password)
+            multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+            print(multi_result.result)
+        else:
+            return f"Unhandled exception: {e}"
+
+### the following approch doesn't work
+#   if  "NetMikoAuthenticationException" in task.results.result:
+#       #import pdbr; pdbr.set_trace()
+#       #raise ValueError("Bad things happening!")
+#       print(f"Authentication error on {task.host}\n")
+#       print(task.results.result)
+#       task.results.pop()
+
+#       host.password = GOOD_PASSWORD
+#       multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+#       print_result(multi_result)
+
+
+def main():
+    nr = InitNornir(config_file="config.yaml")
+    #import pdbr; pdbr.set_trace()
+    for host, data in nr.inventory.hosts.items():
+        #data.password = BAD_PASSWORD
+        if random.choice([True, False]):
+            data.password = BAD_PASSWORD
+
+
+    #nr = nr.filter(F(groups__contains="nxos"))
+    agg_result = nr.run(task=uptime)
+#   for hostname, multi_result in agg_result.items():
+#       print()
+#       print("-" * 40)
+#       print(f"{hostname}:")
+#       print(multi_result[1].result)
+#       print("-" * 40)
+#       print()
+
+
+if __name__ == "__main__":
+    main()
+
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ python ex5b.py
+
+cisco3
+--------------------------------------------------
+02:15:01.754 PST Fri Jan 1 2027
+
+cisco4
+--------------------------------------------------
+02:15:02.783 PST Fri Jan 1 2027
+
+nxos1
+--------------------------------------------------
+
+nxos2
+--------------------------------------------------
+10:15:10.247 UTC Fri Jan 01 2027
+Time source is NTP
+
+
+arista1
+--------------------------------------------------
+
+arista2
+--------------------------------------------------
+
+arista3
+--------------------------------------------------
+
+arista4
+--------------------------------------------------
+
+srx2
+--------------------------------------------------
+Current time: 2027-01-01 02:15:14 PST
+System booted: 2024-02-28 07:29:03 PST (148w1d 18:46 ago)
+Protocols started: 2024-02-28 07:31:32 PST (148w1d 18:43 ago)
+Last configured: 2026-09-17 11:53:11 PDT (15w0d 15:22 ago) by pyclass
+ 2:15AM  up 1037 days, 18:46, 1 user, load averages: 0.03, 0.06, 0.02
+
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ vi ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ cat ex5b.py
+from nornir import InitNornir
+from nornir_netmiko import netmiko_send_command
+import os
+#from nornir.core.filter import F
+from nornir_utils.plugins.functions import print_result
+import random
+from netmiko import NetmikoAuthenticationException
+from nornir.core.exceptions import NornirSubTaskError
+
+
+BAD_PASSWORD = "wrong_password"
+
+# Environment variable for automated testing purposes
+#if os.environ.get("NORNIR_PASSWORD", False):
+#   PASSWORD = os.environ["NORNIR_PASSWORD"]
+#else:
+#   PASSWORD = getpass()
+
+def uptime(task):
+
+
+    # Dynamically set the session_log to be unique per host
+#   filename = f"{task.host}-output.txt"
+#   group_object = task.host.groups[0]
+#   group_object.connection_options["netmiko"].extras["session_log"] = filename
+
+    cmd_mapper = {
+        "ios": "show clock",
+        "eos": "show clock",
+        "nxos": "show clock",
+        "junos": "show system uptime",
+    }
+
+    host = task.host
+    print()
+    print(host)
+    print("-" * 50)
+    platform = host.platform
+    cmd = cmd_mapper[platform]
+    #import pdbr; pdbr.set_trace()
+    try:
+        multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+        print(multi_result.result)
+    except NornirSubTaskError as e:
+        if isinstance(e.result.exception, NetMikoAuthenticationException):
+            print(task.results.result)
+            # Remove the failed task (so ultimately the Nornir print output is cleaner)
+            task.results.pop()
+
+            # For failed devices reset the password to the correct value using environment var
+            task.host.password = os.environ["NORNIR_PASSWORD"]
+            # Try again (with the correct password)
+            multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+            print(multi_result.result)
+        else:
+            return f"Unhandled exception: {e}"
+
+### the following approch doesn't work
+#   if  "NetMikoAuthenticationException" in task.results.result:
+#       #import pdbr; pdbr.set_trace()
+#       #raise ValueError("Bad things happening!")
+#       print(f"Authentication error on {task.host}\n")
+#       print(task.results.result)
+#       task.results.pop()
+
+#       host.password = GOOD_PASSWORD
+#       multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+#       print_result(multi_result)
+
+
+def main():
+    nr = InitNornir(config_file="config.yaml")
+    #import pdbr; pdbr.set_trace()
+    for host, data in nr.inventory.hosts.items():
+        #data.password = BAD_PASSWORD
+        if random.choice([True, False]):
+            data.password = BAD_PASSWORD
+
+
+    #nr = nr.filter(F(groups__contains="nxos"))
+    agg_result = nr.run(task=uptime)
+#   for hostname, multi_result in agg_result.items():
+#       print()
+#       print("-" * 40)
+#       print(f"{hostname}:")
+#       print(multi_result[1].result)
+#       print("-" * 40)
+#       print()
+
+
+if __name__ == "__main__":
+    main()
+
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ python ex5b.py
+
+cisco3
+--------------------------------------------------
+
+cisco4
+--------------------------------------------------
+
+nxos1
+--------------------------------------------------
+
+nxos2
+--------------------------------------------------
+
+arista1
+--------------------------------------------------
+
+arista2
+--------------------------------------------------
+
+arista3
+--------------------------------------------------
+
+arista4
+--------------------------------------------------
+
+srx2
+--------------------------------------------------
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ cat config.yaml
+runner:
+  #plugin: threaded
+  plugin: serial
+  #options:
+    #num_workers: 10
+
+inventory:
+  plugin: SimpleInventory
+  options:
+    host_file: "~/nornir_inventory/hosts.yaml"
+    group_file: "~/nornir_inventory/groups.yaml"
+    defaults_file: "~/nornir_inventory/defaults.yaml"
+
+logging:
+  enabled: True
+  level: DEBUG
+  log_file: nornir_log.txt
+  to_console: False
+(py3_venv) [niroshen@norn19a ex5]$ vi cla_ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ python cla_ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ vi cla_ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ cat cla_ex5b.py
+from nornir import InitNornir
+from nornir.core.exceptions import NornirSubTaskError
+from nornir_netmiko import netmiko_send_command
+from nornir_utils.plugins.functions import print_result
+from netmiko.exceptions import NetmikoAuthenticationException
+import os
+import random
+
+BAD_PASSWORD = "wrong_password"
+
+
+def uptime(task):
+    cmd_mapper = {
+        "ios": "show clock",
+        "eos": "show clock",
+        "nxos": "show clock",
+        "junos": "show system uptime",
+    }
+    cmd = cmd_mapper[task.host.platform]
+
+    try:
+        task.run(task=netmiko_send_command, command_string=cmd)
+    except NornirSubTaskError as e:
+        if not isinstance(e.result.exception, NetmikoAuthenticationException):
+            raise  # keep the host marked as failed
+
+        print(f"{task.host}: authentication failed\n{e.result.exception}")
+
+        # Remove the failed subtask result
+        task.results.pop()
+
+        # Retry with the correct password
+        task.host.password = os.environ["NORNIR_PASSWORD"]
+        task.run(task=netmiko_send_command, command_string=cmd)
+
+
+def main():
+    nr = InitNornir(config_file="config.yaml")
+    for data in nr.inventory.hosts.values():
+        if random.choice([True, False]):
+            data.password = BAD_PASSWORD
+
+    agg_result = nr.run(task=uptime)
+    print_result(agg_result)  # shows output AND any hidden exceptions
+
+if __name__ == "__main__":
+    main()
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ python cla_ex5b.py
+cisco4: authentication failed
+Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: cisco_ios cisco4.lasthop.io:22
+
+
+Authentication failed.
+nxos1: authentication failed
+Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: cisco_nxos nxos1.lasthop.io:22
+
+
+Authentication failed.
+arista1: authentication failed
+Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: arista_eos arista1.lasthop.io:22
+
+
+Bad authentication type; allowed types: ['publickey', 'keyboard-interactive']
+arista2: authentication failed
+Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: arista_eos arista2.lasthop.io:22
+
+
+Bad authentication type; allowed types: ['publickey', 'keyboard-interactive']
+arista4: authentication failed
+Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: arista_eos arista4.lasthop.io:22
+
+
+Bad authentication type; allowed types: ['publickey', 'keyboard-interactive']
+uptime**************************************************************************
+* arista1 ** changed : False ***************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+Fri Jan  1 02:21:07 2027
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista2 ** changed : False ***************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+Fri Jan  1 02:21:09 2027
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista3 ** changed : False ***************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+Fri Jan  1 02:21:11 2027
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista4 ** changed : False ***************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+Fri Jan  1 02:21:13 2027
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* cisco3 ** changed : False ****************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+02:20:49.506 PST Fri Jan 1 2027
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* cisco4 ** changed : False ****************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+02:20:52.821 PST Fri Jan 1 2027
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos1 ** changed : False *****************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+10:21:00.025 UTC Fri Jan 01 2027
+Time source is NTP
+
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos2 ** changed : False *****************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+10:21:05.523 UTC Fri Jan 01 2027
+Time source is NTP
+
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* srx2 ** changed : False ******************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+Current time: 2027-01-01 02:21:16 PST
+System booted: 2024-02-28 07:29:03 PST (148w1d 18:52 ago)
+Protocols started: 2024-02-28 07:31:32 PST (148w1d 18:49 ago)
+Last configured: 2026-09-17 11:53:11 PDT (15w0d 15:28 ago) by pyclass
+ 2:21AM  up 1037 days, 18:52, 1 user, load averages: 0.17, 0.10, 0.04
+
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ vi cla_ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ cat cla_ex5b.py
+from nornir import InitNornir
+from nornir.core.exceptions import NornirSubTaskError
+from nornir_netmiko import netmiko_send_command
+from nornir_utils.plugins.functions import print_result
+from netmiko.exceptions import NetmikoAuthenticationException
+import os
+import random
+
+BAD_PASSWORD = "wrong_password"
+
+
+def uptime(task):
+    cmd_mapper = {
+        "ios": "show clock",
+        "eos": "show clock",
+        "nxos": "show clock",
+        "junos": "show system uptime",
+    }
+    cmd = cmd_mapper[task.host.platform]
+
+    try:
+        task.run(task=netmiko_send_command, command_string=cmd)
+    except NornirSubTaskError as e:
+        if not isinstance(e.result.exception, NetmikoAuthenticationException):
+            print()
+            print(task.host)
+            print("-" * 50)
+            print(f"{task.host}: authentication failed\n{e.result.exception}")
+
+            # Remove the failed subtask result
+            task.results.pop()
+
+            # Retry with the correct password
+            task.host.password = os.environ["NORNIR_PASSWORD"]
+            task.run(task=netmiko_send_command, command_string=cmd)
+        else:
+            return f"Unhandled exception: {e}"
+
+
+def main():
+    nr = InitNornir(config_file="config.yaml")
+    for data in nr.inventory.hosts.values():
+        if random.choice([True, False]):
+            data.password = BAD_PASSWORD
+
+    agg_result = nr.run(task=uptime)
+    print_result(agg_result)  # shows output AND any hidden exceptions
+
+if __name__ == "__main__":
+    main()
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ python cla_ex5b.py
+uptime**************************************************************************
+* arista1 ** changed : False ***************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+Unhandled exception: Subtask: netmiko_send_command (failed)
+
+---- netmiko_send_command ** changed : False ----------------------------------- ERROR
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/paramiko/transport.py", line 1651, in auth_password
+    return self.auth_interactive(username, handler)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/paramiko/transport.py", line 1756, in auth_interactive
+    return self.auth_handler.wait_for_response(my_event)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/paramiko/auth_handler.py", line 263, in wait_for_response
+    raise e
+paramiko.ssh_exception.AuthenticationException: Authentication failed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/base_connection.py", line 1139, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/paramiko/client.py", line 483, in connect
+    self._auth(
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/paramiko/client.py", line 814, in _auth
+    raise saved_exception
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/paramiko/client.py", line 801, in _auth
+    self._transport.auth_password(username, password)
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/paramiko/transport.py", line 1654, in auth_password
+    raise e
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/paramiko/transport.py", line 1632, in auth_password
+    return self.auth_handler.wait_for_response(my_event)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/paramiko/auth_handler.py", line 263, in wait_for_response
+    raise e
+paramiko.ssh_exception.BadAuthenticationType: Bad authentication type; allowed types: ['publickey', 'keyboard-interactive']
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_netmiko/tasks/netmiko_send_command.py", line 26, in netmiko_send_command
+    net_connect = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/inventory.py", line 474, in get_connection
+    self.open_connection(
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/inventory.py", line 526, in open_connection
+    conn_obj.open(
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_netmiko/connections/netmiko.py", line 59, in open
+    connection = ConnectHandler(**parameters)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 516, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/base_connection.py", line 490, in __init__
+    self._open()
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/base_connection.py", line 495, in _open
+    self.establish_connection()
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/base_connection.py", line 1176, in establish_connection
+    raise NetmikoAuthenticationException(msg)
+netmiko.exceptions.NetmikoAuthenticationException: Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: arista_eos arista1.lasthop.io:22
+
+
+Bad authentication type; allowed types: ['publickey', 'keyboard-interactive']
+
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista2 ** changed : False ***************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+Fri Jan  1 02:28:04 2027
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista3 ** changed : False ***************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+Unhandled exception: Subtask: netmiko_send_command (failed)
+
+---- netmiko_send_command ** changed : False ----------------------------------- ERROR
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/paramiko/transport.py", line 1651, in auth_password
+    return self.auth_interactive(username, handler)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/paramiko/transport.py", line 1756, in auth_interactive
+    return self.auth_handler.wait_for_response(my_event)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/paramiko/auth_handler.py", line 263, in wait_for_response
+    raise e
+paramiko.ssh_exception.AuthenticationException: Authentication failed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/base_connection.py", line 1139, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/paramiko/client.py", line 483, in connect
+    self._auth(
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/paramiko/client.py", line 814, in _auth
+    raise saved_exception
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/paramiko/client.py", line 801, in _auth
+    self._transport.auth_password(username, password)
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/paramiko/transport.py", line 1654, in auth_password
+    raise e
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/paramiko/transport.py", line 1632, in auth_password
+    return self.auth_handler.wait_for_response(my_event)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/paramiko/auth_handler.py", line 263, in wait_for_response
+    raise e
+paramiko.ssh_exception.BadAuthenticationType: Bad authentication type; allowed types: ['publickey', 'keyboard-interactive']
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_netmiko/tasks/netmiko_send_command.py", line 26, in netmiko_send_command
+    net_connect = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/inventory.py", line 474, in get_connection
+    self.open_connection(
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/inventory.py", line 526, in open_connection
+    conn_obj.open(
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_netmiko/connections/netmiko.py", line 59, in open
+    connection = ConnectHandler(**parameters)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 516, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/base_connection.py", line 490, in __init__
+    self._open()
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/base_connection.py", line 495, in _open
+    self.establish_connection()
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/base_connection.py", line 1176, in establish_connection
+    raise NetmikoAuthenticationException(msg)
+netmiko.exceptions.NetmikoAuthenticationException: Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: arista_eos arista3.lasthop.io:22
+
+
+Bad authentication type; allowed types: ['publickey', 'keyboard-interactive']
+
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista4 ** changed : False ***************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+Fri Jan  1 02:28:06 2027
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* cisco3 ** changed : False ****************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+02:27:54.325 PST Fri Jan 1 2027
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* cisco4 ** changed : False ****************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+02:27:55.335 PST Fri Jan 1 2027
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos1 ** changed : False *****************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+10:27:59.789 UTC Fri Jan 01 2027
+Time source is NTP
+
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos2 ** changed : False *****************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+Unhandled exception: Subtask: netmiko_send_command (failed)
+
+---- netmiko_send_command ** changed : False ----------------------------------- ERROR
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/base_connection.py", line 1139, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/paramiko/client.py", line 483, in connect
+    self._auth(
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/paramiko/client.py", line 814, in _auth
+    raise saved_exception
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/paramiko/client.py", line 801, in _auth
+    self._transport.auth_password(username, password)
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/paramiko/transport.py", line 1632, in auth_password
+    return self.auth_handler.wait_for_response(my_event)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/paramiko/auth_handler.py", line 263, in wait_for_response
+    raise e
+paramiko.ssh_exception.AuthenticationException: Authentication failed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/task.py", line 102, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_netmiko/tasks/netmiko_send_command.py", line 26, in netmiko_send_command
+    net_connect = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/inventory.py", line 474, in get_connection
+    self.open_connection(
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir/core/inventory.py", line 526, in open_connection
+    conn_obj.open(
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/nornir_netmiko/connections/netmiko.py", line 59, in open
+    connection = ConnectHandler(**parameters)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 516, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/base_connection.py", line 490, in __init__
+    self._open()
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/base_connection.py", line 495, in _open
+    self.establish_connection()
+  File "/home/niroshen/VENV/py3_venv/lib64/python3.11/site-packages/netmiko/base_connection.py", line 1176, in establish_connection
+    raise NetmikoAuthenticationException(msg)
+netmiko.exceptions.NetmikoAuthenticationException: Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: cisco_nxos nxos2.lasthop.io:22
+
+
+Authentication failed.
+
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* srx2 ** changed : False ******************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+Current time: 2027-01-01 02:28:09 PST
+System booted: 2024-02-28 07:29:03 PST (148w1d 18:59 ago)
+Protocols started: 2024-02-28 07:31:32 PST (148w1d 18:56 ago)
+Last configured: 2026-09-17 11:53:11 PDT (15w0d 15:34 ago) by pyclass
+ 2:28AM  up 1037 days, 18:59, 1 user, load averages: 0.11, 0.11, 0.06
+
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ vi kirk_ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ python kirk_ex5b.py
+send_command********************************************************************
+* arista1 ** changed : False ***************************************************
+vvvv send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+Fri Jan  1 02:32:38 2027
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+^^^^ END send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista2 ** changed : False ***************************************************
+vvvv send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+Fri Jan  1 02:32:40 2027
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+^^^^ END send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista3 ** changed : False ***************************************************
+vvvv send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+Fri Jan  1 02:32:42 2027
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+^^^^ END send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista4 ** changed : False ***************************************************
+vvvv send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+Fri Jan  1 02:32:44 2027
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+^^^^ END send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* cisco3 ** changed : False ****************************************************
+vvvv send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+02:32:23.340 PST Fri Jan 1 2027
+^^^^ END send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* cisco4 ** changed : False ****************************************************
+vvvv send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+02:32:24.198 PST Fri Jan 1 2027
+^^^^ END send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos1 ** changed : False *****************************************************
+vvvv send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+10:32:31.459 UTC Fri Jan 01 2027
+Time source is NTP
+
+^^^^ END send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos2 ** changed : False *****************************************************
+vvvv send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+10:32:37.331 UTC Fri Jan 01 2027
+Time source is NTP
+
+^^^^ END send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* srx2 ** changed : False ******************************************************
+vvvv send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+Current time: 2027-01-01 02:32:47 PST
+System booted: 2024-02-28 07:29:03 PST (148w1d 19:03 ago)
+Protocols started: 2024-02-28 07:31:32 PST (148w1d 19:01 ago)
+Last configured: 2026-09-17 11:53:11 PDT (15w0d 15:39 ago) by pyclass
+ 2:32AM  up 1037 days, 19:04, 1 user, load averages: 0.22, 0.13, 0.08
+
+^^^^ END send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ vi cla_ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ mv ex5b.py ex5b_old.py
+(py3_venv) [niroshen@norn19a ex5]$ mv cla_ex5b.py ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$ ls
+arista1-output.txt  arista3-output.txt  cisco3-output.txt  config.yaml  ex5b.py      kirk_ex5b.py    nxos1-output.txt  output.txt       srx2-output.txt
+arista2-output.txt  arista4-output.txt  cisco4-output.txt  ex5a.py      ex5b_old.py  nornir_log.txt  nxos2-output.txt  output_ex4a.txt
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ cat ex5b.py
+from nornir import InitNornir
+from nornir.core.exceptions import NornirSubTaskError
+from nornir_netmiko import netmiko_send_command
+from nornir_utils.plugins.functions import print_result
+from netmiko.exceptions import NetmikoAuthenticationException
+import os
+import random
+
+BAD_PASSWORD = "wrong_password"
+
+
+def uptime(task):
+    cmd_mapper = {
+        "ios": "show clock",
+        "eos": "show clock",
+        "nxos": "show clock",
+        "junos": "show system uptime",
+    }
+    cmd = cmd_mapper[task.host.platform]
+
+    try:
+        task.run(task=netmiko_send_command, command_string=cmd)
+    except NornirSubTaskError as e:
+        if not isinstance(e.result.exception, NetmikoAuthenticationException):
+            raise  # keep the host marked as failed
+        print()
+        print(task.host)
+        print("-" * 50)
+        print(f"{task.host}: authentication failed\n{e.result.exception}")
+
+        # Remove the failed subtask result
+        task.results.pop()
+
+        # Retry with the correct password
+        task.host.password = os.environ["NORNIR_PASSWORD"]
+        task.run(task=netmiko_send_command, command_string=cmd)
+
+def main():
+    nr = InitNornir(config_file="config.yaml")
+    for data in nr.inventory.hosts.values():
+        if random.choice([True, False]):
+            data.password = BAD_PASSWORD
+
+    agg_result = nr.run(task=uptime)
+    print_result(agg_result)  # shows output AND any hidden exceptions
+
+if __name__ == "__main__":
+    main()
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ python ex5b.py
+
+arista4
+--------------------------------------------------
+arista4: authentication failed
+Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: arista_eos arista4.lasthop.io:22
+
+
+Bad authentication type; allowed types: ['publickey', 'keyboard-interactive']
+uptime**************************************************************************
+* arista1 ** changed : False ***************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+Fri Jan  1 02:36:55 2027
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista2 ** changed : False ***************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+Fri Jan  1 02:36:57 2027
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista3 ** changed : False ***************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+Fri Jan  1 02:36:59 2027
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista4 ** changed : False ***************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+Fri Jan  1 02:37:01 2027
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* cisco3 ** changed : False ****************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+02:36:43.000 PST Fri Jan 1 2027
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* cisco4 ** changed : False ****************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+02:36:44.052 PST Fri Jan 1 2027
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos1 ** changed : False *****************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+10:36:48.257 UTC Fri Jan 01 2027
+Time source is NTP
+
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos2 ** changed : False *****************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+10:36:54.138 UTC Fri Jan 01 2027
+Time source is NTP
+
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* srx2 ** changed : False ******************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+Current time: 2027-01-01 02:37:04 PST
+System booted: 2024-02-28 07:29:03 PST (148w1d 19:08 ago)
+Protocols started: 2024-02-28 07:31:32 PST (148w1d 19:05 ago)
+Last configured: 2026-09-17 11:53:11 PDT (15w0d 15:43 ago) by pyclass
+ 2:37AM  up 1037 days, 19:08, 1 user, load averages: 0.16, 0.11, 0.09
+
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ python ex5b.py
+
+nxos1
+--------------------------------------------------
+nxos1: authentication failed
+Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: cisco_nxos nxos1.lasthop.io:22
+
+
+Authentication failed.
+
+nxos2
+--------------------------------------------------
+nxos2: authentication failed
+Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: cisco_nxos nxos2.lasthop.io:22
+
+
+Authentication failed.
+
+arista2
+--------------------------------------------------
+arista2: authentication failed
+Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: arista_eos arista2.lasthop.io:22
+
+
+Bad authentication type; allowed types: ['publickey', 'keyboard-interactive']
+
+arista4
+--------------------------------------------------
+arista4: authentication failed
+Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: arista_eos arista4.lasthop.io:22
+
+
+Bad authentication type; allowed types: ['publickey', 'keyboard-interactive']
+
+srx2
+--------------------------------------------------
+srx2: authentication failed
+Authentication to device failed.
+
+Common causes of this problem are:
+1. Invalid username and password
+2. Incorrect SSH-key file
+3. Connecting to the wrong device
+
+Device settings: juniper_junos srx2.lasthop.io:22
+
+
+Authentication failed.
+uptime**************************************************************************
+* arista1 ** changed : False ***************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+Fri Jan  1 02:37:40 2027
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista2 ** changed : False ***************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+Fri Jan  1 02:37:42 2027
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista3 ** changed : False ***************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+Fri Jan  1 02:37:44 2027
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista4 ** changed : False ***************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+Fri Jan  1 02:37:47 2027
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* cisco3 ** changed : False ****************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+02:37:24.348 PST Fri Jan 1 2027
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* cisco4 ** changed : False ****************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+02:37:25.153 PST Fri Jan 1 2027
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos1 ** changed : False *****************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+10:37:32.103 UTC Fri Jan 01 2027
+Time source is NTP
+
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos2 ** changed : False *****************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+10:37:39.439 UTC Fri Jan 01 2027
+Time source is NTP
+
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* srx2 ** changed : False ******************************************************
+vvvv uptime ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+Current time: 2027-01-01 02:37:51 PST
+System booted: 2024-02-28 07:29:03 PST (148w1d 19:08 ago)
+Protocols started: 2024-02-28 07:31:32 PST (148w1d 19:06 ago)
+Last configured: 2026-09-17 11:53:11 PDT (15w0d 15:44 ago) by pyclass
+ 2:37AM  up 1037 days, 19:09, 1 user, load averages: 0.23, 0.12, 0.09
+
+^^^^ END uptime ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+

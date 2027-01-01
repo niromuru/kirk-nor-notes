@@ -1,0 +1,881 @@
+niroshen@norn19a.lasthop.io's password:
+    ┌──────────────────────────────────────────────────────────────────────┐
+    │                 • MobaXterm Personal Edition v26.2 •                 │
+    │               (SSH client, X server and network tools)               │
+    │                                                                      │
+    │ ⮞ SSH session to niroshen@norn19a.lasthop.io                         │
+    │   • Direct SSH      :  ✓                                             │
+    │   • SSH compression :  ✓                                             │
+    │   • SSH-browser     :  ✓                                             │
+    │   • X11-forwarding  :  ✗  (disabled or not supported by server)      │
+    │                                                                      │
+    │ ⮞ For more info, ctrl+click on help or visit our website.            │
+    └──────────────────────────────────────────────────────────────────────┘
+
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+Last login: Thu Dec 31 02:32:32 2026 from 62.56.17.140
+(py3_venv) [niroshen@norn19a ~]$ cd kirk-nor-notes/class6
+(py3_venv) [niroshen@norn19a class6]$ ls
+ansible_vault  enable_secret  environment_variables  exercise  failed_tasks  getpass_password  getpass_secret  logging  my_terminal_log  troubleshooting
+(py3_venv) [niroshen@norn19a class6]$ cd exercise/
+(py3_venv) [niroshen@norn19a exercise]$ ls
+ex1  ex2  ex3  ex4
+(py3_venv) [niroshen@norn19a exercise]$ cd ex3
+(py3_venv) [niroshen@norn19a ex3]$ ls
+config.yaml  ex3b.py  kirk_ex3a.py  output.txt  output_ex3b.py  output_kirk_ex3a.py
+(py3_venv) [niroshen@norn19a ex3]$ cat ex3b.py
+import logging
+from nornir import InitNornir
+
+logger = logging.getLogger("nornir")
+
+
+nr = InitNornir(config_file="config.yaml")
+logger.info("Test message")
+logger.info("Test message")
+logger.info("Test message")
+logger.info("Test message")
+
+logger.critical("Super critical")
+logger.error("Super error")
+logger.level = 10
+logger.debug("Hello!!!")
+logger.warning("Foo")
+
+(py3_venv) [niroshen@norn19a ex3]$ cat kirk_ex3a.py
+from getpass import getpass
+import os
+from nornir import InitNornir
+from nornir.core.filter import F
+from nornir_netmiko import netmiko_send_command
+from nornir_utils.plugins.functions import print_result
+
+
+# Environment variable for automated testing purposes
+if os.environ.get("NORNIR_PASSWORD", False):
+    PASSWORD = os.environ["NORNIR_PASSWORD"]
+else:
+    PASSWORD = getpass()
+
+
+def main():
+    nr = InitNornir(config_file="config.yaml")
+    nr = nr.filter(F(groups__contains="eos"))
+    for hostname, host_obj in nr.inventory.hosts.items():
+        host_obj.password = PASSWORD
+    agg_result = nr.run(task=netmiko_send_command, command_string="show mac address-table")
+    print_result(agg_result)
+
+if __name__ == "__main__":
+    main()
+(py3_venv) [niroshen@norn19a ex3]$ cd ..
+(py3_venv) [niroshen@norn19a exercise]$ cd ex2
+(py3_venv) [niroshen@norn19a ex2]$ ls
+config.yaml  ex2a.py  ex2b.py  ex2c.py  hosts.yaml  kirk_ex2b.py  nxos.j2  output.txt  output_ex2a.txt  output_ex2b.txt  output_ex2c.py
+(py3_venv) [niroshen@norn19a ex2]$ cat ex2a
+cat: ex2a: No such file or directory
+(py3_venv) [niroshen@norn19a ex2]$ cat ex2a.py
+from nornir import InitNornir
+from nornir_jinja2.plugins.tasks import template_file
+from nornir_jinja2.plugins.tasks import template_string  # noqa
+from nornir.core.filter import F
+from nornir_utils.plugins.functions import print_result
+
+
+def my_task(task):
+    #import pdbr; pdbr.set_trace()
+    render = task.run(
+        task=template_file, template="nxos.j2", path=".", **task.host
+    )
+    print(render[0].result)
+
+
+def main():
+    #nr = InitNornir(config_file="config.yaml", logging={"enabled": False})
+    nr = InitNornir(
+        config_file="config.yaml",
+        runner={"plugin": "serial", "options": {}}
+    )
+
+    nr = nr.filter(F(groups__contains="nxos"))
+    #import pdbr; pdbr.set_trace()
+
+    agg_result = nr.run(task=my_task)
+    #print_result(agg_result)
+
+
+if __name__ == "__main__":
+    main()
+
+(py3_venv) [niroshen@norn19a ex2]$ cat ex2b.py
+from nornir import InitNornir
+from nornir_jinja2.plugins.tasks import template_file
+from nornir_jinja2.plugins.tasks import template_string  # noqa
+from nornir.core.filter import F
+from nornir_utils.plugins.functions import print_result
+from nornir.core.exceptions import NornirSubTaskError
+
+def my_task(task):
+    #import pdbr; pdbr.set_trace()
+    try:
+        render = task.run(
+            task=template_file, template="nxos.j2", path=".", **task.host
+        )
+    except NornirSubTaskError:
+        return "Something bad is going on"
+
+    #print(render[0].result)
+
+
+def main():
+    #nr = InitNornir(config_file="config.yaml", logging={"enabled": False})
+    nr = InitNornir(
+        config_file="config.yaml",
+        runner={"plugin": "serial", "options": {}}
+    )
+
+    nr = nr.filter(F(groups__contains="nxos"))
+    #import pdbr; pdbr.set_trace()
+
+    agg_result = nr.run(task=my_task)
+    print_result(agg_result)
+
+
+if __name__ == "__main__":
+    main()
+
+(py3_venv) [niroshen@norn19a ex2]$ cat ex2c.py
+from nornir import InitNornir
+from nornir_jinja2.plugins.tasks import template_file
+from nornir_jinja2.plugins.tasks import template_string  # noqa
+from nornir.core.filter import F
+from nornir_utils.plugins.functions import print_result
+from nornir.core.exceptions import NornirSubTaskError
+from nornir.core.task import Result
+
+def my_task(task):
+    #import pdbr; pdbr.set_trace()
+    try:
+        render = task.run(
+            task=template_file, template="nxos.j2", path=".", **task.host
+        )
+    except NornirSubTaskError:
+        task.results.pop()
+        msg = "Encountered Jinja2 error"
+        return Result(
+            changed=False,
+            diff=None,
+            result=msg,
+            host=task.host,
+            failed=False,
+            exception=None,
+        )
+
+    #print(render[0].result)
+
+
+def main():
+    #nr = InitNornir(config_file="config.yaml", logging={"enabled": False})
+    nr = InitNornir(
+        config_file="config.yaml",
+        runner={"plugin": "serial", "options": {}}
+    )
+
+    nr = nr.filter(F(groups__contains="nxos"))
+    #import pdbr; pdbr.set_trace()
+
+    agg_result = nr.run(task=my_task)
+    import pdbr; pdbr.set_trace()
+    print_result(agg_result)
+
+
+if __name__ == "__main__":
+    main()
+
+(py3_venv) [niroshen@norn19a ex2]$ ls
+config.yaml  ex2a.py  ex2b.py  ex2c.py  hosts.yaml  kirk_ex2b.py  nxos.j2  output.txt  output_ex2a.txt  output_ex2b.txt  output_ex2c.py
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$
+(py3_venv) [niroshen@norn19a ex2]$ cd ..
+(py3_venv) [niroshen@norn19a exercise]$ cd ex4
+(py3_venv) [niroshen@norn19a ex4]$ ls
+config.yaml  ex4b.py  nxos1-output.txt  nxos2-output.txt  output.txt  output_ex4b.txt
+(py3_venv) [niroshen@norn19a ex4]$ cat ex4b.py
+from nornir import InitNornir
+from nornir_netmiko import netmiko_send_command
+import os
+from nornir import InitNornir
+from nornir.core.filter import F
+from nornir_netmiko import netmiko_send_command
+from nornir_utils.plugins.functions import print_result
+
+
+# Environment variable for automated testing purposes
+if os.environ.get("NORNIR_PASSWORD", False):
+    PASSWORD = os.environ["NORNIR_PASSWORD"]
+else:
+    PASSWORD = getpass()
+
+def uptime(task):
+
+    # pdbr.set_trace()
+
+    # Dynamically set the session_log to be unique per host
+    filename = f"{task.host}-output.txt"
+    group_object = task.host.groups[0]
+    group_object.connection_options["netmiko"].extras["session_log"] = filename
+
+    cmd_mapper = {
+        "ios": "show version | inc uptime",
+        "eos": "show version | inc Uptime",
+        "nxos": "show version | inc uptime",
+        "junos": "show system uptime | match System",
+    }
+    host = task.host
+    platform = host.platform
+    cmd = cmd_mapper[platform]
+    multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+    print(multi_result)
+
+
+def main():
+    nr = InitNornir(config_file="config.yaml")
+    nr = nr.filter(F(groups__contains="nxos"))
+    agg_result = nr.run(task=uptime)
+    for hostname, multi_result in agg_result.items():
+        print()
+        print("-" * 40)
+        print(f"{hostname}: {multi_result[1].result}")
+        print("-" * 40)
+        print()
+
+
+if __name__ == "__main__":
+    main()
+
+(py3_venv) [niroshen@norn19a ex4]$ cd ..
+(py3_venv) [niroshen@norn19a exercise]$ mkdir ex5
+(py3_venv) [niroshen@norn19a exercise]$ cp ex4/config.yaml ex5
+(py3_venv) [niroshen@norn19a exercise]$ cp ex4/ex4b.py ex5
+(py3_venv) [niroshen@norn19a exercise]$ cd ex5
+(py3_venv) [niroshen@norn19a ex5]$ ls
+config.yaml  ex4b.py
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ mv ex4b.py ex5a.py
+(py3_venv) [niroshen@norn19a ex5]$ cat config.yaml
+runner:
+  #plugin: threaded
+  plugin: serial
+  #options:
+    #num_workers: 10
+
+inventory:
+  plugin: SimpleInventory
+  options:
+    host_file: "~/nornir_inventory/hosts.yaml"
+    group_file: "~/nornir_inventory/groups.yaml"
+    defaults_file: "~/nornir_inventory/defaults.yaml"
+
+logging:
+  enabled: True
+  level: DEBUG
+  log_file: output.txt
+  to_console: False
+(py3_venv) [niroshen@norn19a ex5]$ vi ex5a.py
+(py3_venv) [niroshen@norn19a ex5]$ python ex5a.py
+vvvv nxos1: netmiko_send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+07:29:06.039 UTC Fri Jan 01 2027
+Time source is NTP
+
+^^^^ END netmiko_send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vvvv nxos2: netmiko_send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+07:29:12.022 UTC Fri Jan 01 2027
+Time source is NTP
+
+^^^^ END netmiko_send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+----------------------------------------
+nxos1:
+07:29:06.039 UTC Fri Jan 01 2027
+Time source is NTP
+
+----------------------------------------
+
+
+----------------------------------------
+nxos2:
+07:29:12.022 UTC Fri Jan 01 2027
+Time source is NTP
+
+----------------------------------------
+
+(py3_venv) [niroshen@norn19a ex5]$ cat ex5a.py
+from nornir import InitNornir
+from nornir_netmiko import netmiko_send_command
+import os
+from nornir import InitNornir
+from nornir.core.filter import F
+from nornir_netmiko import netmiko_send_command
+from nornir_utils.plugins.functions import print_result
+
+
+# Environment variable for automated testing purposes
+#if os.environ.get("NORNIR_PASSWORD", False):
+#   PASSWORD = os.environ["NORNIR_PASSWORD"]
+#else:
+#   PASSWORD = getpass()
+
+def uptime(task):
+
+    # pdbr.set_trace()
+
+    # Dynamically set the session_log to be unique per host
+    filename = f"{task.host}-output.txt"
+    group_object = task.host.groups[0]
+    group_object.connection_options["netmiko"].extras["session_log"] = filename
+
+    cmd_mapper = {
+        "ios": "show clock",
+        "eos": "show clock",
+        "nxos": "show clock",
+        "junos": "show system uptime",
+    }
+    host = task.host
+    platform = host.platform
+    cmd = cmd_mapper[platform]
+    multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+    print_result(multi_result)
+
+
+def main():
+    nr = InitNornir(config_file="config.yaml")
+    nr = nr.filter(F(groups__contains="nxos"))
+    agg_result = nr.run(task=uptime)
+    for hostname, multi_result in agg_result.items():
+        print()
+        print("-" * 40)
+        print(f"{hostname}:")
+        print(multi_result[1].result)
+        print("-" * 40)
+        print()
+
+
+if __name__ == "__main__":
+    main()
+
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ vi ex5a.py
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ cat ex5a.py
+from nornir import InitNornir
+from nornir_netmiko import netmiko_send_command
+import os
+from nornir import InitNornir
+from nornir.core.filter import F
+from nornir_netmiko import netmiko_send_command
+from nornir_utils.plugins.functions import print_result
+
+
+# Environment variable for automated testing purposes
+#if os.environ.get("NORNIR_PASSWORD", False):
+#   PASSWORD = os.environ["NORNIR_PASSWORD"]
+#else:
+#   PASSWORD = getpass()
+
+def uptime(task):
+
+    # pdbr.set_trace()
+
+    # Dynamically set the session_log to be unique per host
+    filename = f"{task.host}-output.txt"
+    group_object = task.host.groups[0]
+    group_object.connection_options["netmiko"].extras["session_log"] = filename
+
+    cmd_mapper = {
+        "ios": "show clock",
+        "eos": "show clock",
+        "nxos": "show clock",
+        "junos": "show system uptime",
+    }
+    host = task.host
+    platform = host.platform
+    cmd = cmd_mapper[platform]
+    multi_result = task.run(task=netmiko_send_command, command_string=cmd)
+    print_result(multi_result)
+
+
+def main():
+    nr = InitNornir(config_file="config.yaml")
+    #nr = nr.filter(F(groups__contains="nxos"))
+    agg_result = nr.run(task=uptime)
+    for hostname, multi_result in agg_result.items():
+        print()
+        print("-" * 40)
+        print(f"{hostname}:")
+        print(multi_result[1].result)
+        print("-" * 40)
+        print()
+
+
+if __name__ == "__main__":
+    main()
+
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ ### removed inventory filter
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ python ex5a.py
+vvvv cisco3: netmiko_send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+23:30:15.872 PST Thu Dec 31 2026
+^^^^ END netmiko_send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vvvv cisco4: netmiko_send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+23:30:16.915 PST Thu Dec 31 2026
+^^^^ END netmiko_send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vvvv nxos1: netmiko_send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+07:30:21.155 UTC Fri Jan 01 2027
+Time source is NTP
+
+^^^^ END netmiko_send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vvvv nxos2: netmiko_send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+07:30:26.770 UTC Fri Jan 01 2027
+Time source is NTP
+
+^^^^ END netmiko_send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vvvv arista1: netmiko_send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+Thu Dec 31 23:30:27 2026
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+^^^^ END netmiko_send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vvvv arista2: netmiko_send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+Thu Dec 31 23:30:29 2026
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+^^^^ END netmiko_send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vvvv arista3: netmiko_send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+Thu Dec 31 23:30:31 2026
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+^^^^ END netmiko_send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vvvv arista4: netmiko_send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+Thu Dec 31 23:30:33 2026
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+^^^^ END netmiko_send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vvvv srx2: netmiko_send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+Current time: 2026-12-31 23:30:36 PST
+System booted: 2024-02-28 07:29:03 PST (148w1d 16:01 ago)
+Protocols started: 2024-02-28 07:31:32 PST (148w1d 15:59 ago)
+Last configured: 2026-09-17 11:53:11 PDT (15w0d 12:37 ago) by pyclass
+11:30PM  up 1037 days, 16:02, 1 user, load averages: 0.19, 0.12, 0.09
+
+^^^^ END netmiko_send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+----------------------------------------
+cisco3:
+23:30:15.872 PST Thu Dec 31 2026
+----------------------------------------
+
+
+----------------------------------------
+cisco4:
+23:30:16.915 PST Thu Dec 31 2026
+----------------------------------------
+
+
+----------------------------------------
+nxos1:
+07:30:21.155 UTC Fri Jan 01 2027
+Time source is NTP
+
+----------------------------------------
+
+
+----------------------------------------
+nxos2:
+07:30:26.770 UTC Fri Jan 01 2027
+Time source is NTP
+
+----------------------------------------
+
+
+----------------------------------------
+arista1:
+Thu Dec 31 23:30:27 2026
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+----------------------------------------
+
+
+----------------------------------------
+arista2:
+Thu Dec 31 23:30:29 2026
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+----------------------------------------
+
+
+----------------------------------------
+arista3:
+Thu Dec 31 23:30:31 2026
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+----------------------------------------
+
+
+----------------------------------------
+arista4:
+Thu Dec 31 23:30:33 2026
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+----------------------------------------
+
+
+----------------------------------------
+srx2:
+Current time: 2026-12-31 23:30:36 PST
+System booted: 2024-02-28 07:29:03 PST (148w1d 16:01 ago)
+Protocols started: 2024-02-28 07:31:32 PST (148w1d 15:59 ago)
+Last configured: 2026-09-17 11:53:11 PDT (15w0d 12:37 ago) by pyclass
+11:30PM  up 1037 days, 16:02, 1 user, load averages: 0.19, 0.12, 0.09
+
+----------------------------------------
+
+(py3_venv) [niroshen@norn19a ex5]$ cp ex5a.py ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$ vi ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ ls
+arista1-output.txt  arista3-output.txt  cisco3-output.txt  config.yaml  ex5b.py           nxos2-output.txt  srx2-output.txt
+arista2-output.txt  arista4-output.txt  cisco4-output.txt  ex5a.py      nxos1-output.txt  output.txt
+(py3_venv) [niroshen@norn19a ex5]$ ls -ltr
+total 52
+-rw-r--r--. 1 niroshen niroshen  361 Dec 31 23:20 config.yaml
+-rw-r--r--. 1 niroshen niroshen 1428 Dec 31 23:29 ex5a.py
+-rw-r--r--. 1 niroshen niroshen  136 Dec 31 23:30 cisco3-output.txt
+-rw-r--r--. 1 niroshen niroshen  136 Dec 31 23:30 cisco4-output.txt
+-rw-r--r--. 1 niroshen niroshen 1820 Dec 31 23:30 nxos1-output.txt
+-rw-r--r--. 1 niroshen niroshen 1831 Dec 31 23:30 nxos2-output.txt
+-rw-r--r--. 1 niroshen niroshen  307 Dec 31 23:30 arista1-output.txt
+-rw-r--r--. 1 niroshen niroshen  307 Dec 31 23:30 arista2-output.txt
+-rw-r--r--. 1 niroshen niroshen  307 Dec 31 23:30 arista3-output.txt
+-rw-r--r--. 1 niroshen niroshen 2752 Dec 31 23:30 output.txt
+-rw-r--r--. 1 niroshen niroshen  307 Dec 31 23:30 arista4-output.txt
+-rw-r--r--. 1 niroshen niroshen 1463 Dec 31 23:30 srx2-output.txt
+-rw-r--r--. 1 niroshen niroshen 1562 Dec 31 23:33 ex5b.py
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ more *-output.txt
+::::::::::::::
+arista1-output.txt
+::::::::::::::
+Last login: Thu Dec 31 11:15:03 2026 from 54.214.14.39
+
+
+arista1#
+arista1#terminal width 511
+Width set to 511 columns.
+arista1#terminal length 0
+Pagination disabled.
+arista1#
+arista1#
+arista1#show clock
+Thu Dec 31 23:30:27 2026
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+arista1#
+::::::::::::::
+arista2-output.txt
+::::::::::::::
+Last login: Thu Dec 31 11:15:03 2026 from 54.214.14.39
+
+
+arista2#
+arista2#terminal width 511
+Width set to 511 columns.
+arista2#terminal length 0
+Pagination disabled.
+arista2#
+arista2#
+arista2#show clock
+Thu Dec 31 23:30:29 2026
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+arista2#
+::::::::::::::
+arista3-output.txt
+::::::::::::::
+Last login: Thu Dec 31 11:15:03 2026 from 54.214.14.39
+
+
+arista3#
+arista3#terminal width 511
+Width set to 511 columns.
+arista3#terminal length 0
+Pagination disabled.
+arista3#
+arista3#
+arista3#show clock
+Thu Dec 31 23:30:31 2026
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+arista3#
+::::::::::::::
+arista4-output.txt
+::::::::::::::
+Last login: Thu Dec 31 11:15:03 2026 from 54.214.14.39
+
+
+arista4#
+arista4#terminal width 511
+Width set to 511 columns.
+arista4#terminal length 0
+Pagination disabled.
+arista4#
+arista4#
+arista4#show clock
+Thu Dec 31 23:30:33 2026
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+arista4#
+::::::::::::::
+cisco3-output.txt
+::::::::::::::
+
+
+
+cisco3#
+cisco3#terminal width 511
+cisco3#terminal length 0
+cisco3#
+cisco3#
+cisco3#show clock
+23:30:15.872 PST Thu Dec 31 2026
+cisco3#
+::::::::::::::
+cisco4-output.txt
+::::::::::::::
+
+
+
+cisco4#
+cisco4#terminal width 511
+cisco4#terminal length 0
+cisco4#
+cisco4#
+cisco4#show clock
+23:30:16.915 PST Thu Dec 31 2026
+cisco4#
+::::::::::::::
+nxos1-output.txt
+::::::::::::::
+
+
+
+Cisco NX-OS Software
+Copyright (c) 2002-2019, Cisco Systems, Inc. All rights reserved.
+Nexus 9000v software ("Nexus 9000v Software") and related documentation,
+files or other reference materials ("Documentation") are
+the proprietary property and confidential information of Cisco
+Systems, Inc. ("Cisco") and are protected, without limitation,
+pursuant to United States and International copyright and trademark
+laws in the applicable jurisdiction which provide civil and criminal
+penalties for copying or distribution without Cisco's authorization.
+
+Any use or disclosure, in whole or in part, of the Nexus 9000v Software
+or Documentation to any third party for any purposes is expressly
+prohibited except as otherwise authorized by Cisco in writing.
+The copyrights to certain works contained herein are owned by other
+third parties and are used and distributed under license. Some parts
+of this software may be covered under the GNU Public License or the
+GNU Lesser General Public License. A copy of each such license is
+available at
+http://www.gnu.org/licenses/gpl.html and
+http://www.gnu.org/licenses/lgpl.html
+***************************************************************************
+*  Nexus 9000v is strictly limited to use for evaluation, demonstration   *
+*  and NX-OS education. Any use or disclosure, in whole or in part of     *
+*  the Nexus 9000v Software or Documentation to any third party for any   *
+*  purposes is expressly prohibited except as otherwise authorized by     *
+*  Cisco in writing.                                                      *
+***************************************************************************
+
+nxos1#
+nxos1# terminal width 511
+
+nxos1# terminal length 0
+nxos1#
+nxos1#
+nxos1#
+nxos1#
+nxos1# show clock
+07:30:21.155 UTC Fri Jan 01 2027
+Time source is NTP
+
+nxos1#
+::::::::::::::
+nxos2-output.txt
+::::::::::::::
+
+
+
+Cisco NX-OS Software
+Copyright (c) 2002-2019, Cisco Systems, Inc. All rights reserved.
+Nexus 9000v software ("Nexus 9000v Software") and related documentation,
+files or other reference materials ("Documentation") are
+the proprietary property and confidential information of Cisco
+Systems, Inc. ("Cisco") and are protected, without limitation,
+pursuant to United States and International copyright and trademark
+laws in the applicable jurisdiction which provide civil and criminal
+penalties for copying or distribution without Cisco's authorization.
+
+Any use or disclosure, in whole or in part, of the Nexus 9000v Software
+or Documentation to any third party for any purposes is expressly
+prohibited except as otherwise authorized by Cisco in writing.
+The copyrights to certain works contained herein are owned by other
+third parties and are used and distributed under license. Some parts
+of this software may be covered under the GNU Public License or the
+GNU Lesser General Public License. A copy of each such license is
+available at
+http://www.gnu.org/licenses/gpl.html and
+http://www.gnu.org/licenses/lgpl.html
+***************************************************************************
+*  Nexus 9000v is strictly limited to use for evaluation, demonstration   *
+*  and NX-OS education. Any use or disclosure, in whole or in part of     *
+*  the Nexus 9000v Software or Documentation to any third party for any   *
+*  purposes is expressly prohibited except as otherwise authorized by     *
+*  Cisco in writing.                                                      *
+***************************************************************************
+
+nxos2#
+nxos2# terminal width 511
+terminal length 0
+
+nxos2# terminal length 0
+nxos2#
+
+nxos2#
+nxos2#
+nxos2# show clock
+07:30:26.770 UTC Fri Jan 01 2027
+Time source is NTP
+
+nxos2#
+::::::::::::::
+srx2-output.txt
+::::::::::::::
+
+--- JUNOS 12.1X46-D35.1 built 2015-05-14 23:19:08 UTC
+
+***********************************************************************
+**                                                                   **
+**  WARNING: THIS DEVICE HAS BOOTED FROM THE BACKUP JUNOS IMAGE      **
+**                                                                   **
+**  It is possible that the primary copy of JUNOS failed to boot up  **
+**  properly, and so this device has booted from the backup copy.    **
+**                                                                   **
+**  Please re-install JUNOS to recover the primary copy in case      **
+**  it has been corrupted.                                           **
+**                                                                   **
+***********************************************************************
+
+pyclass@srx2>
+
+
+pyclass@srx2>
+
+pyclass@srx2> set cli screen-width 511
+Screen width set to 511
+
+pyclass@srx2> set cli complete-on-space off
+Disabling complete-on-space
+
+pyclass@srx2> set cli screen-length 0
+Screen length set to 0
+
+pyclass@srx2>
+
+pyclass@srx2>
+
+pyclass@srx2> show system uptime
+Current time: 2026-12-31 23:30:36 PST
+System booted: 2024-02-28 07:29:03 PST (148w1d 16:01 ago)
+Protocols started: 2024-02-28 07:31:32 PST (148w1d 15:59 ago)
+Last configured: 2026-09-17 11:53:11 PDT (15w0d 12:37 ago) by pyclass
+11:30PM  up 1037 days, 16:02, 1 user, load averages: 0.19, 0.12, 0.09
+
+pyclass@srx2>
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ ls
+arista1-output.txt  arista3-output.txt  cisco3-output.txt  config.yaml  ex5b.py           nxos2-output.txt  srx2-output.txt
+arista2-output.txt  arista4-output.txt  cisco4-output.txt  ex5a.py      nxos1-output.txt  output.txt
+(py3_venv) [niroshen@norn19a ex5]$ cat output.txt
+2026-12-31 23:29:00,635 -  nornir.core -     INFO -        run() - Running task 'uptime' with args {} on 2 hosts
+2026-12-31 23:29:00,635 - nornir.core.task -    DEBUG -      start() - Host 'nxos1': running task 'uptime'
+2026-12-31 23:29:00,635 - nornir.core.task -    DEBUG -      start() - Host 'nxos1': running task 'netmiko_send_command'
+2026-12-31 23:29:06,178 - nornir.core.task -    DEBUG -      start() - Host 'nxos2': running task 'uptime'
+2026-12-31 23:29:06,178 - nornir.core.task -    DEBUG -      start() - Host 'nxos2': running task 'netmiko_send_command'
+2026-12-31 23:30:14,976 -  nornir.core -     INFO -        run() - Running task 'uptime' with args {} on 9 hosts
+2026-12-31 23:30:14,976 - nornir.core.task -    DEBUG -      start() - Host 'cisco3': running task 'uptime'
+2026-12-31 23:30:14,976 - nornir.core.task -    DEBUG -      start() - Host 'cisco3': running task 'netmiko_send_command'
+2026-12-31 23:30:15,894 - nornir.core.task -    DEBUG -      start() - Host 'cisco4': running task 'uptime'
+2026-12-31 23:30:15,895 - nornir.core.task -    DEBUG -      start() - Host 'cisco4': running task 'netmiko_send_command'
+2026-12-31 23:30:16,937 - nornir.core.task -    DEBUG -      start() - Host 'nxos1': running task 'uptime'
+2026-12-31 23:30:16,937 - nornir.core.task -    DEBUG -      start() - Host 'nxos1': running task 'netmiko_send_command'
+2026-12-31 23:30:21,205 - nornir.core.task -    DEBUG -      start() - Host 'nxos2': running task 'uptime'
+2026-12-31 23:30:21,205 - nornir.core.task -    DEBUG -      start() - Host 'nxos2': running task 'netmiko_send_command'
+2026-12-31 23:30:26,826 - nornir.core.task -    DEBUG -      start() - Host 'arista1': running task 'uptime'
+2026-12-31 23:30:26,826 - nornir.core.task -    DEBUG -      start() - Host 'arista1': running task 'netmiko_send_command'
+2026-12-31 23:30:28,848 - nornir.core.task -    DEBUG -      start() - Host 'arista2': running task 'uptime'
+2026-12-31 23:30:28,848 - nornir.core.task -    DEBUG -      start() - Host 'arista2': running task 'netmiko_send_command'
+2026-12-31 23:30:30,796 - nornir.core.task -    DEBUG -      start() - Host 'arista3': running task 'uptime'
+2026-12-31 23:30:30,797 - nornir.core.task -    DEBUG -      start() - Host 'arista3': running task 'netmiko_send_command'
+2026-12-31 23:30:32,924 - nornir.core.task -    DEBUG -      start() - Host 'arista4': running task 'uptime'
+2026-12-31 23:30:32,924 - nornir.core.task -    DEBUG -      start() - Host 'arista4': running task 'netmiko_send_command'
+2026-12-31 23:30:34,849 - nornir.core.task -    DEBUG -      start() - Host 'srx2': running task 'uptime'
+2026-12-31 23:30:34,849 - nornir.core.task -    DEBUG -      start() - Host 'srx2': running task 'netmiko_send_command'
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+

@@ -1,0 +1,11 @@
+
+
+
+cisco3#
+cisco3#terminal width 511
+cisco3#terminal length 0
+cisco3#
+cisco3#
+cisco3#show clock
+23:30:15.872 PST Thu Dec 31 2026
+cisco3#

@@ -1,0 +1,15 @@
+Last login: Thu Dec 31 11:15:03 2026 from 54.214.14.39
+
+
+arista2#
+arista2#terminal width 511
+Width set to 511 columns.
+arista2#terminal length 0
+Pagination disabled.
+arista2#
+arista2#
+arista2#show clock
+Thu Dec 31 23:30:29 2026
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+arista2#
