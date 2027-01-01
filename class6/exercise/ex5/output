@@ -1,0 +1,200 @@
+(py3_venv) [niroshen@norn19a ex5]$ ## vault password is 123456
+(py3_venv) [niroshen@norn19a ex5]$ history | grep export
+  960  export NORNIR_PASSWORD="88newclass"
+ 1128  history | grep export
+(py3_venv) [niroshen@norn19a ex5]$ export NORNIR_VAULT_PASSWORD=123456
+(py3_venv) [niroshen@norn19a ex5]$ printenv VAULT
+(py3_venv) [niroshen@norn19a ex5]$ printenv | grep VAULT
+NORNIR_VAULT_PASSWORD=123456
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ vi import os
+import random                      printenv | grep VAULT
+                                   :q
+-bash: :q: command not found
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ vi kirk_ex5c.py
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ vi vaulted_password.yaml
+(py3_venv) [niroshen@norn19a ex5]$ vi vaulted_password.yaml
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ cat vaulted_password.yaml
+password : "88newclass"
+(py3_venv) [niroshen@norn19a ex5]$ ansible-vault encrypt vaulted_password.yaml
+New Vault password:
+Confirm New Vault password:
+Encryption successful
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ ##vault password 123456
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ cat vaulted_password.yaml
+$ANSIBLE_VAULT;1.1;AES256
+32346437306338613965626635636463643664303034376434343465663130653139613863333137
+6436343832313533383138656435383533373265323431360a363038643565666163616364313033
+64326433636433316564366266303037613662356239303566306430346438333364646466313936
+3032323233336362660a666562663831303533643934666361626334336161393361396133383631
+38666635636133353165373030616436623134643834373663333764633862623731
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ cat kirk_ex5c.py
+import os
+import random
+import yaml
+from ansible.parsing.vault import VaultLib, VaultSecret
+from ansible.cli import CLI
+from ansible.parsing.dataloader import DataLoader
+from netmiko import NetMikoAuthenticationException
+from nornir import InitNornir
+from nornir.core.exceptions import NornirSubTaskError
+from nornir_utils.plugins.functions import print_result
+from nornir_netmiko import netmiko_send_command
+
+
+BAD_PASSWORD = "bogus"
+# Encrypted YAML file
+VAULT_FILE = "vaulted_password.yaml"
+VAULT_PASSWORD = os.environ["NORNIR_VAULT_PASSWORD"]
+
+
+def decrypt_vault(
+    filename, vault_password=None, vault_password_file=None, vault_prompt=False
+):
+    """
+    filename: name of your encrypted file that needs decrypted.
+    vault_password: key that will decrypt the vault.
+    vault_password_file: file containing key that will decrypt the vault.
+    vault_prompt: Force vault to prompt for a password if everything else fails.
+    """
+
+    loader = DataLoader()
+    if vault_password:
+        vault_secret = [([], VaultSecret(vault_password.encode()))]
+    elif vault_password_file:
+        vault_secret = CLI.setup_vault_secrets(
+            loader=loader, vault_ids=[vault_password_file]
+        )
+    else:
+        vault_secret = CLI.setup_vault_secrets(
+            loader=loader, vault_ids=[], auto_prompt=vault_prompt
+        )
+
+    vault = VaultLib(vault_secret)
+
+    with open(filename) as f:
+        unencrypted_yaml = vault.decrypt(f.read())
+        unencrypted_yaml = yaml.safe_load(unencrypted_yaml)
+        return unencrypted_yaml
+
+
+def send_command(task):
+    command_mapper = {"junos": "show system uptime"}
+    cmd = command_mapper.get(task.host.platform, "show clock")
+    try:
+        task.run(task=netmiko_send_command, command_string=cmd)
+    except NornirSubTaskError as e:
+        if isinstance(e.result.exception, NetMikoAuthenticationException):
+            task.results.pop()
+            vault_contents = decrypt_vault(
+                filename=VAULT_FILE, vault_password=VAULT_PASSWORD
+            )
+            task.host.password = vault_contents["password"]
+            task.run(task=netmiko_send_command, command_string=cmd)
+        else:
+            return f"Unhandled exception: {e}"
+
+
+def main():
+    nr = InitNornir(config_file="config.yaml")
+    for hostname, host_obj in nr.inventory.hosts.items():
+        if random.choice([True, False]):
+            host_obj.password = BAD_PASSWORD
+    agg_result = nr.run(task=send_command)
+    print_result(agg_result)
+
+
+if __name__ == "__main__":
+    main()
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ python kirk_ex5c.py
+send_command********************************************************************
+* arista1 ** changed : False ***************************************************
+vvvv send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+Fri Jan  1 02:55:15 2027
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+^^^^ END send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista2 ** changed : False ***************************************************
+vvvv send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+Fri Jan  1 02:55:17 2027
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+^^^^ END send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista3 ** changed : False ***************************************************
+vvvv send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+Fri Jan  1 02:55:19 2027
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+^^^^ END send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* arista4 ** changed : False ***************************************************
+vvvv send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+Fri Jan  1 02:55:21 2027
+Timezone: America/Los_Angeles
+Clock source: NTP server (130.126.24.24)
+^^^^ END send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* cisco3 ** changed : False ****************************************************
+vvvv send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+02:55:00.318 PST Fri Jan 1 2027
+^^^^ END send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* cisco4 ** changed : False ****************************************************
+vvvv send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+02:55:03.884 PST Fri Jan 1 2027
+^^^^ END send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos1 ** changed : False *****************************************************
+vvvv send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+10:55:07.892 UTC Fri Jan 01 2027
+Time source is NTP
+
+^^^^ END send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* nxos2 ** changed : False *****************************************************
+vvvv send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+10:55:13.539 UTC Fri Jan 01 2027
+Time source is NTP
+
+^^^^ END send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* srx2 ** changed : False ******************************************************
+vvvv send_command ** changed : False vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv INFO
+---- netmiko_send_command ** changed : False ----------------------------------- INFO
+Current time: 2027-01-01 02:55:25 PST
+System booted: 2024-02-28 07:29:03 PST (148w1d 19:26 ago)
+Protocols started: 2024-02-28 07:31:32 PST (148w1d 19:23 ago)
+Last configured: 2026-09-17 11:53:11 PDT (15w0d 16:02 ago) by pyclass
+ 2:55AM  up 1037 days, 19:26, 1 user, load averages: 0.19, 0.13, 0.09
+
+^^^^ END send_command ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ printenv | grep VAULT
+NORNIR_VAULT_PASSWORD=123456
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$ printenv | grep NORNIR
+NORNIR_VAULT_PASSWORD=123456
+NORNIR_PASSWORD=88newclass
+(py3_venv) [niroshen@norn19a ex5]$
+(py3_venv) [niroshen@norn19a ex5]$
+
